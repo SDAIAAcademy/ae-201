@@ -1,0 +1,22 @@
+{
+ "T1": {
+  "scheme": "time-ordered",
+  "reason": "It is used on the future: train on the past, validate on later months."
+ },
+ "T2": {
+  "scheme": "grouped",
+  "reason": "Every scored patient is new: keep each patient entirely on one side of the split."
+ },
+ "T3": {
+  "scheme": "random",
+  "reason": "One row per patient, one period, the same process for labelled and unlabelled rows."
+ },
+ "T4": {
+  "scheme": "grouped",
+  "reason": "New doctors at use: group by doctor so that no doctor is on both sides."
+ },
+ "T5": {
+  "scheme": "time-ordered",
+  "reason": "A forecast: random folds would train on weeks after the ones scored."
+ }
+}

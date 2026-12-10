@@ -1,0 +1,27 @@
+{
+ "__frame__": {
+  "columns": [
+   "mean",
+   "spread"
+  ],
+  "index": [
+   "rule: channel and lead time",
+   "logistic regression, C = 0.1",
+   "boosted trees, 150"
+  ],
+  "data": [
+   [
+    0.2198714415,
+    0.0267365145
+   ],
+   [
+    0.3858536014,
+    0.0567316787
+   ],
+   [
+    0.3932308271,
+    0.0571603522
+   ]
+  ]
+ }
+}

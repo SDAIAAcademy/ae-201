@@ -1,0 +1,19 @@
+[
+ "appointment_id",
+ "patient_id",
+ "clinic",
+ "city",
+ "district",
+ "doctor_id",
+ "service",
+ "booking_channel",
+ "booked_at",
+ "appointment_at",
+ "age",
+ "sex",
+ "nationality_group",
+ "insurer",
+ "chronic_condition",
+ "sms_opt_in",
+ "distance_km"
+]

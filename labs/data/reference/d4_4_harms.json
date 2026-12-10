@@ -1,0 +1,4 @@
+{
+ "missed no-show": "The slot stays empty: the clinic loses the visit, and a patient on the waiting list loses an appointment they could have had; patients of a clinic where the model ranks badly carry more of this.",
+ "needless call": "A patient who was coming is interrupted and may feel distrusted; the desk spends a call it could have made to someone at risk; groups that are flagged more often get more of these calls."
+}

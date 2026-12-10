@@ -1,0 +1,39 @@
+{
+ "__frame__": {
+  "columns": [
+   "average_precision",
+   "roc_auc",
+   "recall_top_quarter",
+   "precision_top_quarter",
+   "saving_per_1000"
+  ],
+  "index": [
+   "call nobody",
+   "call a random quarter",
+   "rule: channel and lead time"
+  ],
+  "data": [
+   [
+    0.1952603471,
+    0.5,
+    0.0,
+    null,
+    0.0
+   ],
+   [
+    0.202935808,
+    0.5097198934,
+    0.260968661,
+    0.2038273253,
+    -706.9425901202
+   ],
+   [
+    0.2323235395,
+    0.5644496202,
+    0.3048433048,
+    0.2380952381,
+    -321.4285714286
+   ]
+  ]
+ }
+}

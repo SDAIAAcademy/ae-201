@@ -1,0 +1,17 @@
+{
+ "__series__": {
+  "name": "Brier score, months 19-20",
+  "index": [
+   "weighted, as trained",
+   "weighted, calibrated on months 17-18",
+   "boosted, as trained",
+   "always the base rate"
+  ],
+  "data": [
+   0.2090320362,
+   0.1368961004,
+   0.1366169866,
+   0.1580972215
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "__series__": {
+  "name": null,
+  "index": [
+   "prior_no_show_rate",
+   "service_dental",
+   "booking_channel_front_desk",
+   "lead_days",
+   "service_chronic_followup",
+   "booking_channel_phone",
+   "insurer_self_pay",
+   "insurer_INS-02"
+  ],
+  "data": [
+   0.48,
+   0.328,
+   -0.321,
+   0.253,
+   -0.227,
+   0.218,
+   0.174,
+   -0.164
+  ]
+ }
+}

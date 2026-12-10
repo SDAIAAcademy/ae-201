@@ -1,0 +1,32 @@
+{
+ "rule: channel and lead time": {
+  "average_precision": 0.263822,
+  "roc_auc": 0.59737,
+  "saving_top_quarter": 96.58
+ },
+ "logistic regression": {
+  "average_precision": 0.476924,
+  "roc_auc": 0.74491,
+  "saving_top_quarter": 1975.35
+ },
+ "boosted trees": {
+  "average_precision": 0.499801,
+  "roc_auc": 0.761783,
+  "saving_top_quarter": 2133.8
+ },
+ "base_rate": 0.212777,
+ "boosted trees, by clinic (roc_auc)": {
+  "DMM-1": 0.7179,
+  "DMM-2": 0.78,
+  "DMM-3": 0.7646,
+  "JED-1": 0.7597,
+  "JED-2": 0.7457,
+  "JED-3": 0.7941,
+  "RYD-1": 0.7557,
+  "RYD-2": 0.7536,
+  "RYD-3": 0.7326,
+  "RYD-4": 0.7754,
+  "TAF-1": 0.8048,
+  "TAF-2": 0.7634
+ }
+}

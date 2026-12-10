@@ -1,0 +1,9 @@
+{
+ "currency": "SAR",
+ "slot_lost": 150,
+ "reminder_call": 12,
+ "call_success": 0.3,
+ "calls_per_day_capacity": 220,
+ "minimum_saving_per_1000": 150,
+ "owner": "patient access manager"
+}

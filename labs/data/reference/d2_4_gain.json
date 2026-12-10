@@ -1,0 +1,19 @@
+{
+ "__series__": {
+  "name": null,
+  "index": [
+   "patient_no_show_rate",
+   "lead_days",
+   "booking_channel_front_desk",
+   "age",
+   "distance_km"
+  ],
+  "data": [
+   0.885,
+   0.032,
+   0.016,
+   0.008,
+   0.006
+  ]
+ }
+}

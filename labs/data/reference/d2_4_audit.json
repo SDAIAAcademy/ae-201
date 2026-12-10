@@ -1,0 +1,35 @@
+{
+ "__frame__": {
+  "columns": [
+   "leak",
+   "found with",
+   "score before",
+   "score after"
+  ],
+  "index": [
+   "leak 1",
+   "leak 2",
+   "leak 3"
+  ],
+  "data": [
+   [
+    "a column recorded after the visit: billed_sar",
+    "time stamps in the data dictionary",
+    0.9978541633,
+    0.9018428296
+   ],
+   [
+    "a future aggregate: patient_no_show_rate over all of the patient's rows",
+    "feature importance, then reading how the feature was built",
+    0.9018428296,
+    0.6795925143
+   ],
+   [
+    "repeated patients across the random splits (and patient_code as a feature)",
+    "an overlap check on patient_id",
+    0.6795925143,
+    0.6371851035
+   ]
+  ]
+ }
+}

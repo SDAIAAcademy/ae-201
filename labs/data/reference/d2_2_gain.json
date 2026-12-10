@@ -1,0 +1,21 @@
+{
+ "__series__": {
+  "name": null,
+  "index": [
+   "prior_no_show_rate",
+   "lead_days",
+   "age",
+   "distance_km",
+   "booking_channel_front_desk",
+   "service_dental"
+  ],
+  "data": [
+   0.377,
+   0.139,
+   0.083,
+   0.056,
+   0.037,
+   0.03
+  ]
+ }
+}

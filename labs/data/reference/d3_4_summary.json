@@ -1,0 +1,27 @@
+{
+ "__frame__": {
+  "columns": [
+   "roc_auc",
+   "saving_top_quarter"
+  ],
+  "index": [
+   "unchanged",
+   "change A: distance from district",
+   "change B: slot hour"
+  ],
+  "data": [
+   [
+    0.7365512531,
+    1360.8144192256
+   ],
+   [
+    0.7394522494,
+    1455.9412550067
+   ],
+   [
+    0.7443726384,
+    1536.0480640854
+   ]
+  ]
+ }
+}
