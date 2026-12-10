@@ -1,0 +1,37 @@
+{
+ "__frame__": {
+  "columns": [
+   "last value",
+   "seasonal naive",
+   "seasonal naive x growth"
+  ],
+  "index": [
+   "childhood_schedule",
+   "hepatitis_b",
+   "influenza",
+   "travel"
+  ],
+  "data": [
+   [
+    43.14,
+    7.92,
+    6.0
+   ],
+   [
+    7.2,
+    11.11,
+    11.38
+   ],
+   [
+    63.46,
+    9.92,
+    6.85
+   ],
+   [
+    61.78,
+    42.67,
+    57.13
+   ]
+  ]
+ }
+}

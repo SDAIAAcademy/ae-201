@@ -1,0 +1,22 @@
+{
+ "patient_id": [
+  false,
+  "a key for joining a patient's history, never a feature"
+ ],
+ "nationality_group": [
+  false,
+  "not needed to decide whom to remind; a protected attribute"
+ ],
+ "sex": [
+  false,
+  "no stated need for this purpose; left out unless a measured gain is justified and reviewed"
+ ],
+ "district": [
+  true,
+  "explains travel; coarse; checked on Day 3 as a possible proxy of nationality group"
+ ],
+ "sms_opt_in": [
+  true,
+  "the patient's own choice about reminders, tied to the purpose"
+ ]
+}

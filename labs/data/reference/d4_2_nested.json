@@ -1,0 +1,35 @@
+{
+ "__frame__": {
+  "columns": [
+   "chosen setting",
+   "best inner score",
+   "tuned, outer score",
+   "untuned, outer score"
+  ],
+  "index": [
+   1,
+   2,
+   3
+  ],
+  "data": [
+   [
+    "{'num_leaves': 7, 'min_child_samples': 100}",
+    0.3423228042,
+    0.4032707909,
+    0.4087084287
+   ],
+   [
+    "{'num_leaves': 7, 'min_child_samples': 20}",
+    0.3754863889,
+    0.4436785868,
+    0.4383679969
+   ],
+   [
+    "{'num_leaves': 7, 'min_child_samples': 20}",
+    0.4241075826,
+    0.4671053914,
+    0.4668600731
+   ]
+  ]
+ }
+}

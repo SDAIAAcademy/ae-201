@@ -1,0 +1,22 @@
+[
+ {
+  "id": "T1",
+  "task": "Predict tomorrow's no-shows for the call list. Most patients have visited before; the model is retrained each month on all past appointments."
+ },
+ {
+  "id": "T2",
+  "task": "Rayhan opens a clinic in a new city next year. The model must rank no-show risk for patients it has never seen."
+ },
+ {
+  "id": "T3",
+  "task": "A one-off audit: 3,000 scanned referral letters from last March, each from a different patient, are labelled complete or incomplete. A classifier will label the 40,000 remaining letters of the same month."
+ },
+ {
+  "id": "T4",
+  "task": "Predict waiting time from several readings per doctor per day; the model will be used for doctors who join the network later."
+ },
+ {
+  "id": "T5",
+  "task": "Forecast next week's number of bookings per clinic from three years of weekly counts."
+ }
+]

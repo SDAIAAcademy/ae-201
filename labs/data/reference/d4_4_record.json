@@ -1,0 +1,42 @@
+{
+ "folds": {
+  "rule: channel and lead time": {
+   "average_precision": [
+    0.223906,
+    0.177165,
+    0.223345,
+    0.223548,
+    0.251394
+   ],
+   "mean": 0.219871,
+   "spread": 0.026737,
+   "saving_top_quarter": -433.09
+  },
+  "logistic regression": {
+   "average_precision": [
+    0.32603,
+    0.333051,
+    0.385032,
+    0.429548,
+    0.454074
+   ],
+   "mean": 0.385547,
+   "spread": 0.056856,
+   "saving_top_quarter": 917.26
+  },
+  "boosted trees": {
+   "average_precision": [
+    0.337915,
+    0.338102,
+    0.408708,
+    0.438368,
+    0.46686
+   ],
+   "mean": 0.397991,
+   "spread": 0.058489,
+   "saving_top_quarter": 1033.58
+  }
+ },
+ "same_twice": 0.0,
+ "clean": 0.0
+}

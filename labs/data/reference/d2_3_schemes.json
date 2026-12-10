@@ -1,0 +1,39 @@
+{
+ "__frame__": {
+  "columns": [
+   "roc_auc"
+  ],
+  "index": [
+   "random folds, months 1-16",
+   "patient-grouped folds, months 1-16",
+   "time-ordered folds, months 1-16",
+   "  the latest of them (months 15-16)",
+   "what happened: months 17-20, all rows",
+   "  returning patients",
+   "  new patients"
+  ],
+  "data": [
+   [
+    0.6660166897
+   ],
+   [
+    0.6343753458
+   ],
+   [
+    0.6499674924
+   ],
+   [
+    0.635
+   ],
+   [
+    0.6598246483
+   ],
+   [
+    0.6666027145
+   ],
+   [
+    0.6058441956
+   ]
+  ]
+ }
+}

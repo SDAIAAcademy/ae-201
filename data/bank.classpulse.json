@@ -1,0 +1,2018 @@
+{
+  "format": "classpulse-bank",
+  "version": 1,
+  "course": {
+    "name": "Machine Learning Foundations and Model Evaluation",
+    "los": [
+      {
+        "code": "LO1",
+        "description": "Distinguish random, grouped and time-ordered validation and state which one each described prediction task requires, given five short task descriptions with their data-collection process"
+      },
+      {
+        "code": "LO2",
+        "description": "Prepare a feature pipeline that imputes, encodes and scales inside cross-validation so that no statistic is computed on held-out rows, given the clinic appointment table with missing values, dates and high-cardinality categories"
+      },
+      {
+        "code": "LO3",
+        "description": "Implement a baseline, a regularised linear model and a gradient-boosted tree model and score each on the same validation splits, given the prepared features and a time-ordered split"
+      },
+      {
+        "code": "LO4",
+        "description": "Analyse a dataset for target leakage and train-test contamination and remove each problem found, given the appointment data with three planted leaks: a column recorded after the visit, repeated patients across splits and a future aggregate"
+      },
+      {
+        "code": "LO5",
+        "description": "Compute ranking, threshold and calibration metrics and choose an operating threshold from a stated cost of each error type, given validation probabilities and the clinic's cost table for missed no-shows and needless reminder calls"
+      },
+      {
+        "code": "LO6",
+        "description": "Analyse errors by subgroup and slice to find where the model fails, then test one data or feature change aimed at the worst slice, given validation predictions joined to clinic, age band and booking channel"
+      },
+      {
+        "code": "LO7",
+        "description": "Evaluate whether a challenger model beats the baseline using a paired comparison with a confidence interval and a stated minimum effect, given two trained models, the validation folds and a minimum improvement set by the clinic"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "check-framing-q1",
+      "type": "single",
+      "prompt": "The desk builds tomorrow's call list each evening and can call a quarter of the patients. Which framing fits?",
+      "options": [
+        "One row per patient: will this patient miss any appointment this year?",
+        "One row per appointment, at check-in: has the patient arrived?",
+        "One row per appointment, the evening before: will the patient not come?",
+        "One row per clinic day: how many patients will not come?"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The unit and the moment come from the decision: one call per appointment, decided the evening before.",
+      "misconceptions": [
+        "Takes the patient as the unit: one patient has many appointments with different risks, and the desk decides call by call",
+        "Puts the moment at check-in: by then the slot is already lost or filled and no call can change it",
+        "",
+        "Predicts a total for planning staff, which is a different decision: the desk needs names, not a count"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000,
+      "slide": 14
+    },
+    {
+      "id": "check-accuracy-q1",
+      "type": "single",
+      "prompt": "A vendor reports that its no-show model is 82% accurate on Rayhan's months 17 to 20, where 19.5% of appointments were missed. What is the fair reading?",
+      "options": [
+        "Almost nothing: predicting \"comes\" for everyone scores 80.5%",
+        "It finds 82% of the no-shows",
+        "It is far better than chance, which is 50%",
+        "82% of its reminder calls reach a no-show"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The majority baseline is the floor of accuracy. Ask for a ranking score next to the base rate, and for the saving.",
+      "misconceptions": [
+        "",
+        "Reads accuracy as recall: 82% correct overall says nothing about how many no-shows were found",
+        "Compares with a coin flip: with a rare class the floor is the majority rate, not 50%",
+        "Treats the number as a hit rate of the call list: accuracy counts every correct 'comes' too"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000,
+      "slide": 24
+    },
+    {
+      "id": "check-scaler-q1",
+      "type": "single",
+      "prompt": "You validate on months 19 and 20 and train on months 1 to 18. A validation row has no age. Which median fills it?",
+      "options": [
+        "The median age of all 20 months",
+        "The median age of months 19 and 20",
+        "None: rows without an age are dropped",
+        "The median age of months 1 to 18"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The imputer is fitted on the training rows of the fold and applied, unchanged, to the held-out rows.",
+      "misconceptions": [
+        "Uses every row for a better estimate: the held-out rows then shape the value they are judged with",
+        "Fits the preparation on the rows being scored: tomorrow's patients are not available as a batch when one is scored",
+        "Avoids imputing by deleting: the desk still needs a prediction for a patient without an age",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000,
+      "slide": 37
+    },
+    {
+      "id": "check-history-q1",
+      "type": "single",
+      "prompt": "Four candidate features for an appointment on 14 May. Which one is available when the call list is made on 13 May?",
+      "options": [
+        "The patient's no-show rate over all appointments in the export",
+        "The patient's no-show rate over appointments before 13 May",
+        "The share of the clinic's patients who missed their slot on 14 May",
+        "Whether the patient missed the follow-up visit booked for June"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A history feature stops before the moment of prediction. Everything else is the future, however natural the column looks.",
+      "misconceptions": [
+        "Averages over the whole table: the average contains 14 May itself and everything after it",
+        "",
+        "Uses a clinic total that is only complete at the end of 14 May, after the outcome it predicts",
+        "Counts a later booking as history: on 13 May the June appointment has no outcome yet"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000,
+      "slide": 47
+    },
+    {
+      "id": "review-day1-q1",
+      "type": "single",
+      "prompt": "You spoiled half of a fold's held-out rows with absurd values. With the pipeline, no untouched held-out prediction moved. What does that show?",
+      "options": [
+        "The model is accurate on the held-out rows",
+        "No statistic used for a held-out row was computed from held-out rows",
+        "The model ignores impossible values",
+        "No feature reads the patient's future appointments"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "If held-out rows shaped a median, a scale or a category list, spoiling them would move their neighbours' predictions.",
+      "misconceptions": [
+        "Confuses a leakage test with a quality score: the test says nothing about how well the model ranks",
+        "",
+        "Reads it as robustness to bad input: the spoiled rows themselves did get different predictions",
+        "Mixes up the two tests of Day 1: the future of a patient is what the time-travel test of Lab 1.4 checks"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000,
+      "slide": 3
+    },
+    {
+      "id": "check-penalty-q1",
+      "type": "single",
+      "prompt": "A colleague fits five strengths. The training score is best at C = 10; the mean validation log loss is best at C = 0.01. Which one goes into the pipeline, and why?",
+      "options": [
+        "C = 10: it fits the data best",
+        "C = 1: a compromise between the two",
+        "C = 0.0001: the strongest penalty cannot overfit",
+        "C = 0.01: it is chosen on rows the fit did not see"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A setting is chosen on validation folds. The training score only says how flexible the model is.",
+      "misconceptions": [
+        "Chooses by the training score: it rises whenever the penalty is loosened, whether or not the model generalises",
+        "Averages the two candidates: a setting nobody validated has no evidence behind it",
+        "Assumes the strongest penalty is the safest: at 0.0001 the model underfits, and the validation loss shows it",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000,
+      "slide": 12
+    },
+    {
+      "id": "check-train-val-q1",
+      "type": "single",
+      "prompt": "A boosted model with 600 trees scores 0.532 on its training months and 0.426 on the next four months. With 100 trees it scored 0.399 and 0.446. What do you do?",
+      "options": [
+        "Keep 100 trees: beyond that, the extra trees fit the training months only",
+        "Keep 600 trees: 0.532 is the best score in the table",
+        "Train 1,200 trees: the training score is still rising",
+        "Drop boosting: a gap between the two scores means the model is broken"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Training up and validation down is variance. The setting is chosen where validation peaks.",
+      "misconceptions": [
+        "",
+        "Chooses by the training score: 0.532 measures memory of the training months, not use on later ones",
+        "Extrapolates the training curve: validation has already peaked and is falling, so more trees add variance",
+        "Blames the family for one setting: at 100 trees the same model has the best validation score of the table"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000,
+      "slide": 21
+    },
+    {
+      "id": "check-scheme-q1",
+      "type": "single",
+      "prompt": "A model predicts whether a wound photo shows an infection. There are 9,000 photos of 600 patients, all taken last month. It will be used on patients who join the service later this year. How do you validate?",
+      "options": [
+        "Random five-fold over the 9,000 photos",
+        "Time-ordered: train on the first three weeks, validate on the last",
+        "Grouped by patient: all photos of a patient on one side",
+        "No split: with 9,000 photos the training score is reliable"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "At use every patient is new, so no patient may be on both sides. One month of data gives time order nothing to test.",
+      "misconceptions": [
+        "Treats photos as independent rows: fifteen photos of one patient land on both sides, and the model is scored on people it knows",
+        "Orders by time inside one month: the photos of a patient still fall on both sides of every cut",
+        "",
+        "Uses no held-out rows at all: a training score cannot estimate use on new patients"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000,
+      "slide": 31
+    },
+    {
+      "id": "check-leak-q1",
+      "type": "single",
+      "prompt": "A model predicts, when a loan is granted, whether it will be repaid late. Which of these features leaks the target?",
+      "options": [
+        "The applicant's declared monthly salary",
+        "The number of reminder letters sent to the borrower",
+        "The number of the applicant's earlier loans that were closed before this application",
+        "The month in which the application was made"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Reminder letters are sent because a payment is late: the column is written after the outcome it would predict.",
+      "misconceptions": [
+        "Suspects a strong, legitimate feature: the salary is recorded in the application, before the decision",
+        "",
+        "Mistakes history for the future: loans closed before the application are known when it is scored",
+        "Confuses a calendar feature with a post-outcome one: the month of the application is known at the application"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000,
+      "slide": 41
+    },
+    {
+      "id": "review-day2-q1",
+      "type": "single",
+      "prompt": "Rayhan opens a clinic in a new city next year. Hadir must rank no-show risk for patients it has never seen. Which validation tells you what to expect there?",
+      "options": [
+        "Random five-fold over all appointments",
+        "Time-ordered folds, as for the daily call list",
+        "Folds grouped by patient, so that no patient is on both sides",
+        "The training score of the final model"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "At use every patient is new. In Lab 2.3 the grouped estimate was 0.634, and new patients then got 0.606.",
+      "misconceptions": [
+        "Uses the default: 84% of validation rows then belong to patients the model has trained on, and the new city has none",
+        "Answers the question of the call list: later months still contain mostly returning patients",
+        "",
+        "Trusts the training score: it measures memory of known patients, the opposite of this task"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000,
+      "slide": 3
+    },
+    {
+      "id": "check-metric-q1",
+      "type": "single",
+      "prompt": "At a threshold of 0.30 the model flags 1,429 appointments; 655 of them are no-shows. There are 1,755 no-shows in all. What are precision and recall?",
+      "options": [
+        "Precision 0.373, recall 0.458",
+        "Precision 0.458, recall 0.373",
+        "Precision 0.159, recall 0.373",
+        "Precision 0.458, recall 0.091"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Precision is 655 / 1,429: what you flagged. Recall is 655 / 1,755: what was there to find.",
+      "misconceptions": [
+        "Swaps the two denominators: 655 / 1,755 is the share of no-shows found, which is recall",
+        "",
+        "Divides the flagged by all 8,988 rows: that is the share of patients flagged, not a measure of being right",
+        "Divides the true positives by the attending patients: neither ratio uses that denominator"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000,
+      "slide": 12
+    },
+    {
+      "id": "check-calibration-q1",
+      "type": "single",
+      "prompt": "A model trained with balanced class weights has a ROC AUC of 0.74 and a mean prediction of 0.46, where 19.5% of patients do not come. The desk wants to call everyone above the break-even of 0.267. What do you say?",
+      "options": [
+        "Go ahead: a ROC AUC of 0.74 shows the model is good",
+        "The model is useless and must be retrained from nothing",
+        "Use a threshold of 0.5 instead, since the scores are about twice too high",
+        "Calibrate the scores on recent held-out months first, or cut by capacity"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A probability threshold needs calibrated scores; a capacity cut needs only the order.",
+      "misconceptions": [
+        "Applies a cost-based threshold to inflated scores: most patients would be above 0.267 and the calls would lose money",
+        "Discards a sound ranking: the order of the patients is intact, only the scale of the numbers is wrong",
+        "Shifts the threshold by guesswork: an inflated scale is not a constant offset, and nothing would check the result",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000,
+      "slide": 24
+    },
+    {
+      "id": "check-slices-q1",
+      "type": "single",
+      "prompt": "Overall ROC AUC: 0.737. Slice P: 40 rows, 0.61, interval 0.38 to 0.83. Slice Q: 522 rows, 0.515, interval 0.449 to 0.576. Slice R: 1,624 rows, 0.708, interval 0.675 to 0.739. What do you report?",
+      "options": [
+        "Q is a real failure; P needs more data; R is within noise of the overall score",
+        "P and Q are both failures, since both are well below 0.737",
+        "All three are failures: none reaches the overall score",
+        "None: slices are too small to say anything"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A failure is a gap whose whole interval lies below the others. A wide interval asks for more rows.",
+      "misconceptions": [
+        "",
+        "Reads the point values only: with 40 rows the interval of P runs from far below to far above the overall score",
+        "Demands that every slice equal the average: the interval of R contains 0.737, so its gap can be chance",
+        "Dismisses slices because one of them is small: the interval of Q is narrow and lies entirely below the rest"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000,
+      "slide": 33
+    },
+    {
+      "id": "check-fix-q1",
+      "type": "single",
+      "prompt": "A change aimed at one clinic lifts its ROC AUC from 0.52 to 0.70. Overall the score rises by 0.004. For patients aged 65 and over it falls from 0.725 to 0.650. What do you report?",
+      "options": [
+        "Keep it: the target slice and the overall score both improved",
+        "Keep it: what matters is that the overall score did not fall",
+        "Not yet: report the fall for older patients and look for its cause before deciding",
+        "Drop it and do not mention it: it harmed a slice"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A gain for one group paid for by another is a decision for the owner, made with the full table.",
+      "misconceptions": [
+        "Reads the target slice and the average only: the fall for older patients is hidden by both",
+        "Lets the average decide: a gain of 0.004 overall is compatible with a serious loss for one group",
+        "",
+        "Drops the evidence with the change: the gain at the clinic is real and the report must say so"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000,
+      "slide": 42
+    },
+    {
+      "id": "review-day3-q1",
+      "type": "single",
+      "prompt": "A call costs SAR 12. A call to a would-be no-show rescues a SAR 150 slot three times in ten. Above which no-show probability does a call pay, and what must be true of the model's scores?",
+      "options": [
+        "Above 0.5; nothing else is needed",
+        "Above 0.08; the scores must rank well",
+        "Above 0.267; the scores must rank well",
+        "Above 0.267; the scores must be calibrated probabilities"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "12 / (0.30 × 150) = 0.267. A threshold on a probability is only as good as the probability.",
+      "misconceptions": [
+        "Uses the default of the libraries: 0.5 ignores both costs and would flag 4% of patients",
+        "Forgets that only three calls in ten succeed: 12 / 150 would be right if every call rescued the slot",
+        "Has the right arithmetic and the wrong condition: a good ranking with inflated scores puts most patients above the cut",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000,
+      "slide": 3
+    },
+    {
+      "id": "check-interval-q1",
+      "type": "single",
+      "prompt": "A challenger saves SAR 90 more per 1,000 than the baseline, with a 95% interval of SAR +60 to +120. The owner's minimum effect is SAR 150. What do you report?",
+      "options": [
+        "The challenger is better, and not by enough: keep the baseline",
+        "Adopt the challenger: the interval does not contain zero",
+        "Undecided: collect more data",
+        "There is no difference between the two models"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO7"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "\"Better than zero\" and \"better by enough to act\" are separate claims. Here the first is true and the second is false.",
+      "misconceptions": [
+        "",
+        "Stops at zero: the interval excludes zero, and it also lies entirely below the SAR 150 that a change must earn",
+        "Calls it undecided although the whole interval is below the minimum: more data would not change the verdict",
+        "Denies a difference the interval shows: the whole interval is above zero, so the challenger is better"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000,
+      "slide": 12
+    },
+    {
+      "id": "check-nested-q1",
+      "type": "single",
+      "prompt": "A colleague tries 60 settings on five validation folds. The best setting scores 0.412; the untuned model scored 0.398 on the same folds. What may the report say?",
+      "options": [
+        "Tuning raises the score from 0.398 to 0.412",
+        "Tuning has no effect; 0.412 is pure luck",
+        "Nothing yet about the gain: score the chosen setting on folds the search never saw",
+        "Score all 60 settings on the test months and report the best"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO7"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The folds that chose the winner cannot also price it. Nested validation, or one untouched block, gives the estimate.",
+      "misconceptions": [
+        "Reports the maximum of 60 tries as an estimate: it contains the luck of the winner on those folds",
+        "Assumes tuning cannot help: the gain may be partly real, and only fresh rows can say how much",
+        "",
+        "Opens the test set to settle a choice: the test months would then be spent and could no longer be reported"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000,
+      "slide": 21
+    },
+    {
+      "id": "check-regression-q1",
+      "type": "single",
+      "prompt": "A model predicts delivery time with a mean absolute error of 9 minutes on time-ordered folds. Always predicting the median of the training months gives 9.4 minutes. What do you conclude?",
+      "options": [
+        "The model is good: 9 minutes is a small error",
+        "It barely beats a constant: the features carry little signal, or the frame is wrong",
+        "Report the squared error instead, where the model may look better",
+        "Use a larger model: the error will fall"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "An error is read next to its baseline, on the same folds and with the same measure, exactly as on Day 1.",
+      "misconceptions": [
+        "Judges the error without a floor: 9 minutes says nothing until it is set against what a constant achieves",
+        "",
+        "Changes the measure to change the answer: the baseline must be scored with the same measure, whatever it is",
+        "Reaches for capacity before diagnosis: if the features do not carry the signal, a larger model fits noise"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000,
+      "slide": 32
+    },
+    {
+      "id": "check-reproduce-q1",
+      "type": "single",
+      "prompt": "A reviewer clones your repository, runs your script with your seed and gets an average precision of 0.391 where your README says 0.398. Your own two runs agree exactly. What do you check first?",
+      "options": [
+        "Whether the reviewer installed from the lock file, and whether every input is in the repository",
+        "The seed: randomness explains a difference of this size",
+        "Nothing: change the README to 0.391",
+        "The model: boosted trees are unstable"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO7"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Same code and same seed leave two differences between your folder and a clone: the versions and the files.",
+      "misconceptions": [
+        "",
+        "Blames randomness the seed already fixed: your two runs with that seed agree to the last digit",
+        "Edits the claim to fit one run: the cause is unknown, so neither number is yet the right one",
+        "Treats the model as the suspect: the same code and seed gave you the same numbers twice"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000,
+      "slide": 42
+    },
+    {
+      "id": "q-lo1-new-branch",
+      "type": "single",
+      "prompt": "A bank trains a model on five years of loans to score applicants at branches it will open next year in cities it has never served. Several loans per customer are in the data. Which validation scheme matches that use?",
+      "options": [
+        "Folds that keep each city entirely on one side",
+        "Random five-fold over all loans",
+        "Time-ordered folds by loan date only",
+        "A random 80/20 holdout of customers"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The model will meet cities it has never seen, so validation must hold out whole cities.",
+      "misconceptions": [
+        "",
+        "Mixes every city into training: the score answers for cities the model already knows",
+        "Respects time and still trains on the same cities it validates on: the new-city question stays unanswered",
+        "Separates customers and still shares cities between the two sides: a city's pattern leaks across"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo1-weekly-forecast",
+      "type": "single",
+      "prompt": "A team forecasts next month's emergency visits per hospital from four years of monthly counts and validates with shuffled five-fold cross-validation. What is wrong?",
+      "options": [
+        "Five folds are too few for monthly data",
+        "The folds should be stratified by hospital size",
+        "Shuffling changes the base rate of each fold",
+        "Training folds contain months after the validated ones"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A forecast is used on the future; shuffled folds let the model train on later months than those it is scored on.",
+      "misconceptions": [
+        "Treats the number of folds as the problem: more shuffled folds repeat the same mistake",
+        "Reaches for stratification: balanced folds still mix past and future",
+        "Looks for a base-rate effect: counts have no base rate, and the fault is the order in time",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo1-one-row-each",
+      "type": "single",
+      "prompt": "A one-off study has 6,000 scanned forms, each from a different applicant, all received in the same week. A classifier trained on 1,000 labelled forms will label the other 5,000. Which scheme fits?",
+      "options": [
+        "Random folds over the labelled forms",
+        "Folds grouped by applicant",
+        "Time-ordered folds by scan time",
+        "Folds grouped by scanner"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "One row per applicant, one period, and the unlabelled rows come from the same process: random folds imitate the use.",
+      "misconceptions": [
+        "",
+        "Groups where every group has one row: it changes nothing and suggests a structure that is not there",
+        "Orders within one week of one process: there is no future to protect",
+        "Invents a grouping the task does not mention: the forms to label come from the same scanners"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo1-gap-reading",
+      "type": "single",
+      "prompt": "One model scores ROC AUC 0.67 under random folds and 0.62 under patient-grouped folds. In later months it scores 0.67 on returning patients and 0.60 on new ones. What did the random folds estimate?",
+      "options": [
+        "The score on returning patients",
+        "The score on new patients",
+        "The score on all future patients",
+        "The score after the next retraining"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "With random folds almost every validation patient is also in training, so the estimate is for patients the model already knows.",
+      "misconceptions": [
+        "",
+        "Swaps the two schemes: grouped folds are the ones that imitate unseen patients",
+        "Takes the highest number as the general truth: it holds only where the patient was seen before",
+        "Reads a validation score as a promise about a future model: no scheme estimates a model that does not exist yet"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo2-scaler-all-rows",
+      "type": "single",
+      "prompt": "A notebook standardises every numeric column with the mean and spread of the full table, then runs five-fold cross-validation. Which statement describes the result?",
+      "options": [
+        "Each held-out row helped to set the statistics it is scored with",
+        "The fold scores are unbiased, because scaling does not use the target",
+        "The scores are too low, because the scaler saw too much data",
+        "Only tree models are affected by this order of steps"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Any statistic learnt from the full table has seen the held-out rows; the scaler belongs inside the pipeline.",
+      "misconceptions": [
+        "",
+        "Believes only target-reading steps can leak: held-out feature values also shape the mean and the spread",
+        "Gets the direction wrong: information from held-out rows makes scores optimistic, not pessimistic",
+        "Reverses the dependence: trees ignore scaling, and penalised linear models are the ones that depend on it"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo2-new-category",
+      "type": "single",
+      "prompt": "In production a booking arrives from a district that never appeared in training. The pipeline one-hot encodes the district with rare values grouped. What should happen?",
+      "options": [
+        "The row is dropped before scoring",
+        "The encoder is refitted to add the district",
+        "The district falls into the group of rare values",
+        "The pipeline raises an error and stops the batch"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "An encoder set to treat unknown values as infrequent sends the new district to the rare group, and the row is scored.",
+      "misconceptions": [
+        "Avoids the problem by losing the patient: the desk still needs a prediction for that appointment",
+        "Refits a fitted step at scoring time: the model's columns would no longer match the ones it was trained on",
+        "",
+        "Accepts the default failure: it is what an encoder does when unknown values were not planned for"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo2-serving-width",
+      "type": "single",
+      "prompt": "Training built the model's input with pd.get_dummies(train). At serving time a script builds it with pd.get_dummies(batch) on each evening's batch. One evening only two of the four booking channels appear. What happens?",
+      "options": [
+        "Nothing: dummy columns are fixed",
+        "The two absent channels are filled with zeros for you",
+        "The batch has fewer columns than the model expects",
+        "The model scores the batch with the channel left out"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "get_dummies makes columns from the values present in the rows it is given; only an encoder fitted on the training rows fixes the width the model expects.",
+      "misconceptions": [
+        "Believes the columns are fixed in advance: they are derived from whatever values the batch contains",
+        "Expects get_dummies to line up the columns with training: only a fitted encoder knows the training columns",
+        "",
+        "Expects the model to adapt to a missing input: it cannot score rows whose columns differ from training"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo2-missing-flag",
+      "type": "single",
+      "prompt": "Distance is missing for 6% of patients at eleven clinics and for 63% at one clinic. The pipeline fills the median and adds a 0/1 flag for 'was missing'. What does the flag give the model?",
+      "options": [
+        "The true distance of the patients without one",
+        "A reason to drop the distance column",
+        "A guarantee that the imputation does not leak",
+        "A way to learn that a missing value is itself informative"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Where missingness depends on something (here, the clinic's form), the fact that a value is missing carries information.",
+      "misconceptions": [
+        "Expects imputation to recover the value: the median is a placeholder, not the patient's distance",
+        "Reads uneven missingness as a reason to discard: the column still informs for most patients",
+        "Confuses the flag with where the median is fitted: leakage is prevented by fitting on training rows",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo2-missing-informative",
+      "type": "single",
+      "prompt": "A no-show model has two columns with gaps. Where last_lab_date is missing (22% of rows) 31% of patients miss the appointment, against 15% where it is present. Where height_cm is missing (12%) the rate is 18%, the same as where it is present. Both intervals are narrow. What should the pipeline do?",
+      "options": [
+        "Drop every row where either value is missing",
+        "Impute both, and flag the gaps in last_lab_date",
+        "Impute both with the median and add no flag",
+        "Flag height_cm only, because its gaps look random at first"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The gaps in last_lab_date carry the outcome, so a flag beside the imputed value lets the model use them; the gaps in height_cm carry nothing.",
+      "misconceptions": [
+        "Throws away the patients who most need a call: the gap itself is the signal, and the desk needs a score for them",
+        "",
+        "Hides the signal: the median puts the patients without a recent test in the middle of the normal range",
+        "Reverses the rule: a gap unrelated to the outcome is the one a flag cannot use"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo2-target-encoding",
+      "type": "single",
+      "prompt": "A colleague replaces each district by its no-show rate computed on the whole development table, then cross-validates. The score rises sharply. Why distrust it?",
+      "options": [
+        "Rates are numbers, and districts are categories",
+        "The rate should have been scaled first",
+        "Each row's own outcome is inside the rate it is given",
+        "Districts with few rows get a rate of zero"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A target statistic computed on all rows contains the outcome of the row being scored; it must be fitted on training folds only.",
+      "misconceptions": [
+        "Objects to the data type: turning a category into a number is the purpose of an encoding",
+        "Looks for a scaling fault: scaling changes nothing about where the rate came from",
+        "",
+        "Names a real weakness of small groups that would lower the score, not raise it"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo3-same-folds",
+      "type": "single",
+      "prompt": "A results table reports a rule baseline scored on last month, a logistic model on a random split and a boosted model on five time-ordered folds. What must change before the table can be read?",
+      "options": [
+        "All three must be scored on the same validation rows",
+        "The baseline must be removed once a model beats it",
+        "Each model must be given its best split",
+        "The boosted model must be scored on more folds"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Scores compare only when the rows are the same; otherwise the table compares rows, not methods.",
+      "misconceptions": [
+        "",
+        "Drops the reference point: the baseline is what gives the other numbers a meaning",
+        "Lets each model choose its own examination: the differences would then be differences between splits",
+        "Adds precision to one line: more folds for one model do not make it comparable with the others"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo3-forest-gap",
+      "type": "single",
+      "prompt": "A random forest scores 0.67 average precision on its training rows and 0.44 on validation rows. A colleague calls it badly overfitted and wants to discard it. What is the sound reading?",
+      "options": [
+        "The gap proves the forest memorised and cannot be used",
+        "The training score is the forest's real quality",
+        "The forest should be compared on its training score",
+        "A large gap is normal for a forest; judge it on validation"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Each tree of a forest fits its sample closely, so training scores are high by construction; the validation score is the estimate.",
+      "misconceptions": [
+        "Applies the single-tree lesson to an average of trees: the average generalises although each tree overfits",
+        "Reads the flattering number as the truth: training rows were seen by the model",
+        "Compares models on rows they were fitted on: every flexible model wins that comparison",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo3-more-trees",
+      "type": "single",
+      "prompt": "A boosted model's validation score is 0.446 with 100 trees, 0.442 with 150 and 0.426 with 600, while its training score keeps rising. Which setting do you take forward?",
+      "options": [
+        "600 trees, the highest training score",
+        "About 100 to 150 trees, where validation peaks",
+        "600 trees with a higher learning rate",
+        "25 trees, to be safe against overfitting"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Validation stops improving after about 100 trees; later trees only fit the training rows more closely.",
+      "misconceptions": [
+        "Chooses on the rows the model was fitted on: that score rises with every tree by construction",
+        "",
+        "Pushes further in the direction that already hurts: a higher rate overfits sooner",
+        "Over-corrects: far fewer trees leave validation score unused"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo3-strong-penalty",
+      "type": "single",
+      "prompt": "With a very strong penalty a logistic regression's log loss gets clearly worse while its average precision hardly moves. What explains the pair of results?",
+      "options": [
+        "The penalty reorders the patients at random",
+        "Average precision cannot be computed for linear models",
+        "The weights shrink together: the order survives, the probabilities flatten",
+        "The model has started to overfit the training folds"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Shrinking every weight pulls all probabilities towards the base rate (worse log loss) and keeps nearly the same ranking.",
+      "misconceptions": [
+        "Expects a strong penalty to scramble the ranking: proportional shrinking preserves most of the order",
+        "Blames the metric: average precision is defined for any scores",
+        "",
+        "Names the opposite failure: a strong penalty underfits"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo3-importance",
+      "type": "single",
+      "prompt": "In a boosted model, distance has a high gain importance and a permutation importance near zero on validation rows. Which reading fits both numbers?",
+      "options": [
+        "Distance causes no-shows, and the validation rows are wrong",
+        "The trees split on distance often, and those splits carry little on new rows",
+        "Permutation importance is unreliable for numeric columns",
+        "Distance should get a larger weight in the model"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Gain counts what the trees used on training rows; permutation measures what the validation score needs. A continuous column can be used a lot and matter little.",
+      "misconceptions": [
+        "Reads importance as cause and blames the data for disagreeing",
+        "",
+        "Dismisses the measure that looks at new rows: it is the one closer to what matters",
+        "Treats importance as a dial to set: importance is read from a model, not given to it"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo3-seasonal-naive",
+      "type": "single",
+      "prompt": "A pharmacy chain forecasts monthly units of inhalers per region for each month of next year, at the end of December, from three years of history. Units grow about 8% a year and peak each winter. Which baseline should a forecasting model have to beat?",
+      "options": [
+        "Same month last year, scaled by last year's growth",
+        "December's value, repeated for every month",
+        "The mean of all thirty-six months",
+        "Same month last year, divided by last year's growth"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The same month a year earlier carries the season, and a growth factor computed from history carries the trend; both are known in December.",
+      "misconceptions": [
+        "",
+        "Ignores the season: a winter peak and a summer low get the same number",
+        "Averages away both the trend and the season: every month gets one middle value",
+        "Reverses the trend: units grow, so dividing by the growth moves every forecast the wrong way"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo4-discharge-code",
+      "type": "single",
+      "prompt": "A model predicts, at admission, which patients will be readmitted within 30 days. One feature is the discharge summary code. The model scores 0.97. What is the first thing to check?",
+      "options": [
+        "Whether the code exists at the moment of prediction",
+        "Whether the code has too many categories",
+        "Whether the model needs more trees",
+        "Whether the score holds on the training rows"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A discharge code is written at the end of the stay; at admission it does not exist, so it leaks the future.",
+      "misconceptions": [
+        "",
+        "Treats it as an encoding question: the fault is in time, not in cardinality",
+        "Tunes a model whose input is the problem",
+        "Looks at training rows, where a leaking feature scores even better"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo4-hidden-second",
+      "type": "single",
+      "prompt": "You remove a column recorded after the outcome and the score falls from 0.998 to 0.905. Honest baselines for this task score near 0.70. What do you do next?",
+      "options": [
+        "Report 0.905: the leak has been removed",
+        "Put the column back: the model was better with it",
+        "Keep auditing: 0.905 is still implausible for this task",
+        "Switch to a simpler model to lower the score"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A leak can hide behind a bigger one; the audit ends when the score is in the range honest baselines make plausible.",
+      "misconceptions": [
+        "Stops at the first finding: nothing says a pipeline has only one leak",
+        "Judges by the score alone: a column that does not exist at prediction time cannot be used",
+        "",
+        "Lowers the number without finding its cause: the leak would still be in the features"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo4-future-aggregate",
+      "type": "single",
+      "prompt": "A feature gives each order the customer's average basket value over all of the customer's orders in the table. The target is whether the order is returned. What kind of problem is it?",
+      "options": [
+        "None: the average is a property of the customer",
+        "A scaling problem: baskets vary in size",
+        "A sampling problem: big customers dominate",
+        "A future aggregate: it contains orders placed after the one scored"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "An aggregate over all of an entity's rows includes rows later than the one being scored; history must stop before the moment of prediction.",
+      "misconceptions": [
+        "Sees a stable trait where there is a time-dependent statistic: the average changes with every later order",
+        "Looks at units: scaling does not change which rows were averaged",
+        "Notices skew and misses time: who dominates is beside the point",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo4-untouched-test",
+      "type": "single",
+      "prompt": "A team checks its test-set score after each of twelve feature experiments and keeps the experiments that raise it. What has the test set become?",
+      "options": [
+        "A larger training set",
+        "A second validation set whose score is now optimistic",
+        "A calibration set for the final model",
+        "An unbiased estimate, because no model was fitted on it"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Choices made after looking at the test score fit the test rows; an honest estimate needs rows that took no part in any choice.",
+      "misconceptions": [
+        "Thinks using the score means training on the rows: no fitting happened, and the damage is done by selection",
+        "",
+        "Renames the misuse: calibration is a different step, and it too needs rows kept apart",
+        "Holds that only fitting contaminates: selecting on a score is fitting by hand"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo5-by-hand",
+      "type": "single",
+      "prompt": "At a threshold, a call list of 200 patients contains 80 who would not have come. In total 250 patients did not come. What are precision and recall?",
+      "options": [
+        "Precision 32%, recall 40%",
+        "Precision 80%, recall 32%",
+        "Precision 40%, recall 32%",
+        "Precision 40%, recall 80%"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Precision is 80 of 200 called (40%); recall is 80 of 250 no-shows (32%).",
+      "misconceptions": [
+        "Swaps the two denominators: precision divides by the flagged, recall by the actual no-shows",
+        "Reads the count of hits as a percentage",
+        "",
+        "Uses the count of hits as the recall"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo5-roc-flatters",
+      "type": "single",
+      "prompt": "On data where 3% of transactions are fraud, a model has ROC AUC 0.95 and average precision 0.30. A manager reads 0.95 as 'almost perfect'. What should she hear?",
+      "options": [
+        "Average precision is the wrong metric for rare outcomes",
+        "The two numbers contradict each other, so one is a bug",
+        "The model is almost perfect at every threshold",
+        "Most alerts will still be false: rank is good, the list is not pure"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "With a rare outcome ROC AUC is lifted by the many easy negatives; precision shows how pure the flagged list is.",
+      "misconceptions": [
+        "Dismisses the metric that looks at the flagged list: it is the one built for rare outcomes",
+        "Expects the two to agree: they answer different questions and often differ under imbalance",
+        "Reads a ranking score as accuracy at any operating point",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo5-class-weights",
+      "type": "single",
+      "prompt": "A model trained with balanced class weights predicts 0.52 on average where 20% of patients miss. Its ROC AUC equals the unweighted model's. The desk calls everyone above 0.27. What happens?",
+      "options": [
+        "Far too many patients are called, because the probabilities are inflated",
+        "Nothing changes: equal ROC AUC means equal decisions",
+        "Too few patients are called, because weights lower the scores",
+        "The threshold adapts by itself to the class weights"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Class weights inflate probabilities; a cost threshold applied to them calls too many. Calibrate first, or the threshold means nothing.",
+      "misconceptions": [
+        "",
+        "Equates ranking with decisions: a threshold reads the value of a probability, not its rank",
+        "Gets the direction wrong: weighting the rare class raises its predicted probability",
+        "Hopes the mismatch corrects itself: a threshold is a fixed number"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo5-threshold-from-costs",
+      "type": "single",
+      "prompt": "A reminder costs SAR 10. It prevents a no-show one time in four. An empty slot costs SAR 200. With calibrated probabilities, from which no-show probability is a reminder worth sending?",
+      "options": [
+        "0.05",
+        "0.20",
+        "0.50",
+        "0.25"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Expected gain is p × 0.25 × 200 = 50p; it exceeds the cost of 10 when p is above 0.20.",
+      "misconceptions": [
+        "Divides the cost by the slot value and forgets that the reminder works one time in four",
+        "",
+        "Falls back on the default threshold of libraries",
+        "Takes the success rate of the reminder as the threshold"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo5-calibration-rows",
+      "type": "single",
+      "prompt": "A team calibrates a model's probabilities on the same rows the model was trained on and finds them 'already perfect'. Why is that check empty?",
+      "options": [
+        "Calibration needs at least a million rows",
+        "Isotonic regression cannot be fitted on training rows",
+        "A model is over-confident on rows it has seen; held-out rows are needed",
+        "Calibration only matters for linear models"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Calibration is judged and fitted on rows the model was not trained on, preferably recent ones.",
+      "misconceptions": [
+        "Invents a size requirement: a few thousand held-out rows are enough",
+        "Thinks the method refuses the rows: it fits, and what it fits is misleading",
+        "",
+        "Limits the issue to one family: boosted trees and weighted models need the check as much"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo5-logit-threshold",
+      "type": "single",
+      "prompt": "A colleague's code sets risk = model.decision_function(X) for a logistic regression and calls every patient with risk above 0.267, the break-even probability. The risk values run from -4.5 to 2.1. What is wrong?",
+      "options": [
+        "Nothing: 0.267 is the break-even, so the rule holds",
+        "The cut should be 0.5, the usual one for a classifier",
+        "Some scores are negative, so use their absolute values first",
+        "The scores are logits; apply the sigmoid before the cut"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "decision_function returns the weighted sum before the squeeze. A probability threshold applies only after the sigmoid; 0.267 on logits is a cut at probability 0.566.",
+      "misconceptions": [
+        "Reads any score as a probability: values below 0 and above 1 cannot be probabilities",
+        "Changes the cut and keeps the wrong scale: 0.5 on logits is still not a probability",
+        "Treats the sign as noise: a negative logit is a low risk, and folding it makes low risks look high",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo5-f1",
+      "type": "single",
+      "prompt": "A team picks the threshold that maximises F1. A missed case costs twelve times as much as a false alarm. What is the weakness of the choice?",
+      "options": [
+        "F1 cannot be computed when classes are imbalanced",
+        "F1 weighs the two errors equally; the costs do not",
+        "F1 always selects the threshold 0.5",
+        "F1 ignores the true positives"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "F1 is the harmonic mean of precision and recall, with equal weight; a cost-based threshold uses the stated costs.",
+      "misconceptions": [
+        "Thinks imbalance breaks the formula: F1 is defined, it is just not the decision's yardstick",
+        "",
+        "Confuses F1 with the default threshold: the F1-optimal threshold varies with the data",
+        "Misreads the formula: true positives are in both of its terms"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo6-low-recall-slice",
+      "type": "single",
+      "prompt": "Recall is 22% for patients over 65 and 55% for patients aged 18 to 29. Inside each band the model ranks equally well (ROC AUC 0.72). Over-65s miss far fewer appointments. What follows?",
+      "options": [
+        "The model is failing older patients and needs a fix",
+        "Recall differs because the base rates differ; the ranking is equally good",
+        "The threshold should be lowered for older patients only",
+        "The age column should be removed from the features"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A group with few no-shows has few patients above the threshold; equal ranking inside the bands says the model works equally well.",
+      "misconceptions": [
+        "Reads lower recall as failure without checking the base rate or the ranking",
+        "",
+        "Sets a group-specific threshold to equalise one number: it would call patients whose risk is below break-even",
+        "Removes a legitimate predictor because the outcome differs by group"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo6-small-slice",
+      "type": "single",
+      "prompt": "A slice of 110 appointments has ROC AUC 0.61; its bootstrap interval is 0.47 to 0.74. The overall score is 0.72. What do you report?",
+      "options": [
+        "The slice fails: 0.61 is far below 0.72",
+        "The slice is fine: the interval includes 0.72",
+        "The model is random on this slice",
+        "The slice is too small to judge; collect more rows before acting"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The interval contains both chance (0.5) and the overall score, so the data cannot tell failure from noise.",
+      "misconceptions": [
+        "Compares two point estimates and ignores the width of the interval",
+        "Reads 'not shown to differ' as 'shown to be the same'",
+        "Picks the lower end of the interval as the finding",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo6-fix-other-slices",
+      "type": "single",
+      "prompt": "A new feature raises ROC AUC at the worst clinic from 0.51 to 0.71. Before proposing it, what else must the report show?",
+      "options": [
+        "Its effect on every other slice and on the overall score",
+        "Its importance rank in the new model",
+        "The training score of the new model",
+        "A second feature that helps the same clinic"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A fix aimed at one slice can cost another; it is finished when every slice has been measured.",
+      "misconceptions": [
+        "",
+        "Offers an importance table: it says what the model uses, not who gained or lost",
+        "Offers the flattering score: training rows show nothing about other slices",
+        "Adds more changes before the first is fully measured"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo6-plausible-cause",
+      "type": "single",
+      "prompt": "At one clinic the model fails, and distance is missing for most of its patients. Filling distance from the district leaves the clinic's score unchanged. What is the right conclusion?",
+      "options": [
+        "The fill was implemented wrongly and should be retried until it helps",
+        "Distance should be removed from the model everywhere",
+        "The clinic cannot be modelled",
+        "Missing distance was not the cause; test the next hypothesis"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A plausible story is a hypothesis; the measurement rejected it, so move to the next candidate.",
+      "misconceptions": [
+        "Keeps adjusting until the expected result appears: that is fitting the story, not testing it",
+        "Punishes the column for not explaining one slice",
+        "Gives up after one failed hypothesis",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo6-proxy",
+      "type": "single",
+      "prompt": "Nationality is excluded from a model on purpose. The data protection officer asks whether the district could stand in for it. Which check answers her?",
+      "options": [
+        "Whether the district has a high feature importance",
+        "Whether the district has missing values",
+        "Whether nationality can be predicted from the district better than by chance",
+        "Whether the district improves the validation score"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A proxy is a feature from which the protected attribute can be recovered; test that directly.",
+      "misconceptions": [
+        "Measures usefulness for the target, which says nothing about what else the column encodes",
+        "Checks data quality in place of what the column reveals",
+        "",
+        "Measures usefulness again: a proxy can be useful and still be a proxy"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo7-paired",
+      "type": "single",
+      "prompt": "Two models are scored on the same five folds. Each model's score varies by 0.06 between folds; their difference varies by 0.005. Why is the difference so much steadier?",
+      "options": [
+        "The folds are too similar to each other",
+        "Both models were trained with the same seed",
+        "The difference is always smaller than the scores",
+        "What makes a fold hard is hard for both models; pairing removes it"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO7"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Fold difficulty is shared noise. Comparing on the same rows cancels it, which is why paired intervals are narrow.",
+      "misconceptions": [
+        "Contradicts the first number: the scores vary a lot between folds",
+        "Credits the seed: the effect comes from sharing rows, not random numbers",
+        "States an arithmetic habit that does not hold in general",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo7-minimum-effect",
+      "type": "single",
+      "prompt": "A challenger saves SAR 90 more per 1,000 appointments than the baseline, 95% interval SAR 20 to 160. The clinic's minimum effect is SAR 150. What is the verdict?",
+      "options": [
+        "Adopt: the interval excludes zero",
+        "Undecided: better than zero, not shown to reach the minimum",
+        "Keep the baseline: 90 is below 150",
+        "Adopt: the upper end exceeds the minimum"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO7"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The interval lies above zero and straddles the minimum effect, so the data do not settle whether the change is worth making.",
+      "misconceptions": [
+        "Stops at statistical difference and forgets the size that would justify a change",
+        "",
+        "Compares the point estimate only: the interval still allows 160",
+        "Uses the favourable end of the interval as if it were the estimate"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo7-twenty-challengers",
+      "type": "single",
+      "prompt": "A team compares twenty challengers with the baseline, each with a 95% interval. One interval excludes zero, and that challenger is announced as the winner. What is the concern?",
+      "options": [
+        "Twenty challengers are too few to find a winner",
+        "The baseline was scored twenty times",
+        "About one in twenty such intervals excludes zero by chance alone",
+        "The intervals should have been 99% intervals"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO7"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "With many comparisons a 'significant' result is expected by chance; confirm the candidate on fresh rows.",
+      "misconceptions": [
+        "Wants more candidates: more comparisons make chance winners likelier",
+        "Sees repetition as the fault: reusing the baseline is how a paired comparison works",
+        "",
+        "Names one possible remedy as if the level were the concern: the point is the number of looks"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo7-best-of-search",
+      "type": "single",
+      "prompt": "A search over 200 settings reports its best cross-validation score, 0.47, as the model's expected performance. Which number should have been reported?",
+      "options": [
+        "The mean score of all 200 settings",
+        "The chosen setting's score on folds the search never used",
+        "The best score minus one standard deviation",
+        "The training score of the chosen setting"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO7"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The maximum of many noisy scores is optimistic; nested validation scores the winner on rows that took no part in choosing it.",
+      "misconceptions": [
+        "Averages over settings nobody will ship",
+        "",
+        "Applies a rule-of-thumb discount in place of a measurement",
+        "Moves to an even more optimistic number"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    },
+    {
+      "id": "q-lo7-reproduce",
+      "type": "single",
+      "prompt": "A reviewer clones a repository, runs the documented command and gets numbers that differ in the second decimal from the memo. Which cause is checked first?",
+      "options": [
+        "The reviewer's computer is slower",
+        "A file or change that was never committed",
+        "The memo used too many decimals",
+        "The folds were time-ordered"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO7"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A clean clone holds only what was committed; a helper, a data file or an edit left in the working folder is the commonest cause.",
+      "misconceptions": [
+        "Blames speed: timing does not change results",
+        "",
+        "Treats the symptom: fewer decimals hide a difference without explaining it",
+        "Suspects a deterministic choice: time-ordered folds are the same on every machine"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796832196000,
+      "updatedAt": 1796832196000
+    }
+  ]
+}

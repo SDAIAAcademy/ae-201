@@ -1,0 +1,21 @@
+column,meaning,recorded
+appointment_id,identifier of the appointment,at booking
+patient_id,pseudonymous identifier of the patient,at booking
+clinic,clinic code (12 clinics),at booking
+city,city of the clinic,at booking
+district,"district of the patient's address, from the registration form",at registration
+doctor_id,doctor booked,at booking
+service,service booked,at booking
+booking_channel,"app, phone, front_desk or referral",at booking
+booked_at,moment the booking was made,at booking
+appointment_at,moment the appointment is planned for,at booking
+age,age in years,at registration
+sex,F or M,at registration
+nationality_group,saudi or non_saudi,at registration
+insurer,"insurer code, or self_pay",at registration
+chronic_condition,1 when the record lists a chronic condition,at registration
+sms_opt_in,1 when the patient agreed to text messages,at registration
+distance_km,road distance from the address to the clinic,at registration
+no_show,1 when the patient did not come and did not cancel,after the appointment
+billed_sar,amount billed for the visit,after the appointment
+waiting_minutes,minutes between arrival and the start of the consultation,after the appointment
