@@ -1,5 +1,5 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Open with yesterday's bar: the rule card's calls lose SAR 321 per 1,000 appointments. Ask who expects a boosted model to beat a linear one by a wide margin today; write the guesses down and come back to them after Lab 2.2. Same rhythm: concepts, one checkpoint, a 25-minute lab. Breaks are yours: press B.</p></aside>
+  <aside class="notes"><p>Open with yesterday's bar: the rule card's calls lose SAR 321 per 1,000 appointments. Ask who expects a boosted model to beat a linear one by a wide margin today; write the guesses down and come back to them after Lab 2.2. The afternoon's split matters more than the morning's model. Same rhythm: concepts, one checkpoint, a 25-minute lab. Breaks are yours: press B.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -8,7 +8,7 @@
   <div class="kicker">Review of Day 1</div>
   <h2>What did the leakage test of Lab 1.3 prove?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">You spoiled half of a fold's held-out rows with absurd values. With the pipeline, no untouched held-out prediction moved. What does that show?</p>
+    <p class="lead">You spoiled half of a fold's held-out rows. With the pipeline, no untouched held-out prediction moved. What does that show?</p>
     <div class="opts">
       <div class="opt" data-why="Confuses a leakage test with a quality score: the test says nothing about how well the model ranks">The model is accurate on the held-out rows</div>
       <div class="opt" data-ok>No statistic used for a held-out row was computed from held-out rows</div>
@@ -24,13 +24,12 @@
   <div class="kicker">Today</div>
   <h2>The features are fixed; today the model and the split change</h2>
   <div class="ladder" style="--n:4">
-    <div class="rung c-teal off"><b>Frame and prepare</b>Decision, baseline, pipeline, history<small>Day 1</small></div>
-    <div class="rung c-cyan on"><b>Models and validation</b>Linear, boosted, three schemes, leaks<small>Day 2</small></div>
-    <div class="rung c-coral off"><b>Metrics and errors</b>Curves, calibration, threshold, slices<small>Day 3</small></div>
-    <div class="rung c-purple off"><b>Compare and report</b>Intervals, nested search, model card<small>Day 4</small></div>
+    <div class="rung c-teal off"><b>Frame and prepare</b>Decision, task type, baseline, pipeline, history<small>Day 1</small></div>
+    <div class="rung c-cyan on"><b>Models and validation</b>Linear, boosted, honest search, schemes, leaks<small>Day 2</small></div>
+    <div class="rung c-coral off"><b>Metrics, errors and labels</b>Curves, calibration, slices, label agreement<small>Day 3</small></div>
+    <div class="rung c-purple off"><b>Compare, adopt and report</b>Intervals, challengers, use, model card<small>Day 4</small></div>
   </div>
-  <p class="lead mt">Every model today goes into yesterday's pipeline and is scored on the same folds as the rule card.</p>
-  <aside class="notes"><p>The morning is about the model family, the afternoon about the split. The afternoon matters more: a wrong split makes every score of the morning meaningless.</p></aside>
+  <aside class="notes"><p>Every model today goes into yesterday's pipeline and is scored on the same folds as the rule card. The morning is about the model family and its settings, the afternoon about the split. The afternoon matters more: a wrong split makes every score of the morning meaningless.</p></aside>
 </section>
 
 <!-- Session 1 -->
@@ -41,18 +40,17 @@
   <div class="kicker">The linear model</div>
   <h2>Logistic regression is a weighted sum, squeezed into a probability</h2>
   <div class="flow">
-    <div class="step c-teal"><b>1 · Weigh</b>Each prepared column is multiplied by its coefficient</div>
+    <div class="step c-teal"><b>1 · Weigh</b>Each prepared column times its coefficient</div>
     <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Add</b>The products and one constant are summed into a score</div>
+    <div class="step c-cyan"><b>2 · Add</b>The products and a constant make a score</div>
     <div class="arrow">→</div>
-    <div class="step c-coral"><b>3 · Squeeze</b>The score becomes a probability between 0 and 1</div>
+    <div class="step c-coral"><b>3 · Squeeze</b>The score becomes a probability</div>
   </div>
   <ul class="bullets mt">
-    <li>A positive coefficient raises the risk of a no-show; a negative one lowers it</li>
-    <li>Each column acts by itself: the model cannot say "late slots matter only in one clinic"</li>
-    <li>That limit is also its strength: few ways to go wrong, and a table anyone can read</li>
+    <li>Each column acts by itself: no "late slots matter only in one clinic"</li>
+    <li>That limit is also its strength: a table anyone can read</li>
   </ul>
-  <aside class="notes"><p>FN-105 fitted this model once. New today: what the sizes of the coefficients mean, and the one setting that matters. The sentence about late slots in one clinic is planted: it is exactly what Day 3 finds.</p></aside>
+  <aside class="notes"><p>FN-105 fitted this model once. New today: what the sizes of the coefficients mean, and the one setting that matters. A positive coefficient raises the risk; a negative one lowers it. The sentence about late slots in one clinic is planted: it is exactly what Day 3 finds. How the squeeze works, and its cousin for several classes, is AE-202's.</p></aside>
 </section>
 
 <section class="slide" id="coefficients" data-lo="LO3">
@@ -65,15 +63,13 @@
       <tr><td><code>service</code>: dental</td><td class="num">+0.328</td></tr>
       <tr><td><code>booking_channel</code>: front desk</td><td class="num">-0.321</td></tr>
       <tr><td><code>lead_days</code></td><td class="num">+0.253</td></tr>
-      <tr><td><code>service</code>: chronic follow-up</td><td class="num">-0.227</td></tr>
     </table>
     <ul class="bullets">
-      <li>A numeric column is in units of its own spread, so +0.480 and +0.253 compare</li>
-      <li>A category's coefficient is read against the other categories of its column</li>
+      <li>Numeric columns are in units of their spread, so they compare</li>
       <li>A coefficient is an association in these rows, not a cause</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 2.1, at the chosen strength. Ask: would booking everyone at the front desk reduce no-shows? No: the patients who walk to the desk differ from those who use the app. The model describes; it does not advise.</p></aside>
+  <aside class="notes"><p>From Lab 2.1, at the chosen strength. A category's coefficient is read against the other categories of its column. Ask: would booking everyone at the front desk reduce no-shows? No: the patients who walk to the desk differ from those who use the app. The model describes; it does not advise.</p></aside>
 </section>
 
 <section class="slide" id="why-penalty" data-lo="LO3">
@@ -81,15 +77,13 @@
   <h2>With 253 columns, some weights fit the noise of the training months</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>A district with 160 rows gets its own coefficient</li>
-      <li>Its training rate may be 30% by chance; the model believes it</li>
-      <li><b>Regularisation</b> adds a price for every large coefficient</li>
-      <li>A weight then has to earn its size with evidence</li>
+      <li>A district with 160 rows may show 30% by chance; the model believes it</li>
+      <li><b>Regularisation</b> charges a price for every large coefficient</li>
     </ul>
-    <div class="card c-teal"><h4>One setting: <code>C</code></h4><p class="small mb0">In scikit-learn, <code>C</code> is the inverse of the price. A small <code>C</code> is a strong penalty: weights shrink toward zero. A large <code>C</code> lets them grow.</p></div>
+    <div class="card c-teal"><h4>One setting: <code>C</code></h4><p class="small mb0">The inverse of the price. Small <code>C</code>: strong penalty, weights shrink. Large <code>C</code>: they grow.</p></div>
   </div>
   <div class="callout warn mt"><b>What goes wrong.</b> Reading <code>C</code> the wrong way round. Smaller <code>C</code>, simpler model.</div>
-  <aside class="notes"><p>253 is the number of prepared columns when the pipeline is fitted on months 1 to 16 with the history features. Scaling matters here: the price is charged on the size of a coefficient, and without scaling a column in kilometres pays a different price from a column in days. That is the stretch item of the lab.</p></aside>
+  <aside class="notes"><p>253 is the number of prepared columns when the pipeline is fitted on months 1 to 16 with the history features. A weight then has to earn its size with evidence. Scaling matters here: without it a column in kilometres pays a different price from a column in days. That is the stretch item of the lab.</p></aside>
 </section>
 
 <section class="slide" id="strength-curve" data-lo="LO3">
@@ -103,8 +97,8 @@
     <tr><td>0.1</td><td></td><td class="num">0.4184</td><td class="num">0.386</td></tr>
     <tr><td>10</td><td>almost none</td><td class="num">0.4200</td><td class="num">0.382</td></tr>
   </table>
-  <div class="callout tip mt"><b>Choose on validation folds, never on the training score.</b> The training score improves with every loosening of the penalty and would always pick the largest <code>C</code>.</div>
-  <aside class="notes"><p>From Lab 2.1: means over the five time-ordered folds. Log loss punishes confident wrong probabilities and moves more than average precision here. The honest reading of this table: between 0.001 and 10 almost nothing changes. A flat curve is a result, and a common one.</p></aside>
+  <div class="callout tip mt"><b>Choose on validation folds.</b> The training score improves with every loosening and would always pick the largest <code>C</code>. When settings tie, a rule fixed in advance picks the simplest.</div>
+  <aside class="notes"><p>From Lab 2.1: means over the five time-ordered folds. Log loss punishes confident wrong probabilities. Between 0.001 and 10 almost nothing changes: a flat curve is a result, and a common one. The rule used in the lab: among strengths within 0.001 of the best log loss, take the strongest penalty, here C = 0.01. The course keeps U.logistic() at C = 0.1, fixed in Lab 1.3 before the curve existed: whether 0.4184 against 0.4169 is a difference needs an interval, which Day 4 gives.</p></aside>
 </section>
 
 <section class="slide" id="l1-l2" data-lo="LO3">
@@ -117,31 +111,19 @@
       <div class="row"><span>L1, C = 0.1</span><div class="bar c-teal" style="--w:22%"></div><span class="val">55 of 253</span></div>
     </div>
     <ul class="bullets">
-      <li><b>L2</b> (the default) charges the square of each weight: all shrink, none vanish</li>
-      <li><b>L1</b> charges the absolute size: weak columns drop to exactly zero</li>
-      <li>L1 gives a shorter model to read and to maintain</li>
+      <li><b>L2</b> (the default): all shrink, none vanish</li>
+      <li><b>L1</b>: weak columns drop to exactly zero</li>
       <li>Which columns survive can change from fold to fold</li>
     </ul>
   </div>
-  <aside class="notes"><p>Coefficients kept by an L1 penalty, from Lab 2.1. Thirteen columns carry almost all the signal the linear model can use. Do not present L1 as feature selection you can trust blindly: of two correlated columns it keeps one, more or less at random.</p></aside>
-</section>
-
-<section class="slide" id="tolerance" data-lo="LO3">
-  <div class="kicker">Choosing on a flat curve</div>
-  <h2>When several settings tie, take the simplest and say so</h2>
-  <div class="cols cols-2">
-    <div class="card c-teal"><h4>A rule fixed in advance</h4><p class="small mb0">Among the strengths within 0.001 of the best log loss, take the strongest penalty. Here: <code>C = 0.01</code>.</p></div>
-    <div class="card c-coral"><h4>What the course keeps</h4><p class="small mb0"><code>U.logistic()</code> stays at <code>C = 0.1</code>, fixed in Lab 1.3 before the curve existed. Log loss 0.4184 against 0.4169: is that worth a change?</p></div>
-  </div>
-  <div class="callout note mt"><b>A question for Day 4.</b> A difference of 0.0015 between two settings needs an interval before it is called a difference.</div>
-  <aside class="notes"><p>The rule matters more than the value: written before the curve is seen, it stops you from picking by eye. Keeping C at 0.1 is deliberate: Day 4 shows how to decide whether such a difference is real.</p></aside>
+  <aside class="notes"><p>Coefficients kept by an L1 penalty, from Lab 2.1. L2 charges the square of each weight, L1 its absolute size. Thirteen columns carry almost all the signal the linear model can use. Do not present L1 as feature selection to trust blindly: of two correlated columns it keeps one, more or less at random.</p></aside>
 </section>
 
 <section class="slide" id="check-penalty" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
   <h2>Which strength do you report?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">A colleague fits five strengths. The training score is best at <code>C = 10</code>; the mean validation log loss is best at <code>C = 0.01</code>. Which one goes into the pipeline, and why?</p>
+    <p class="lead">Five strengths: the training score is best at <code>C = 10</code>, the mean validation log loss at <code>C = 0.01</code>. Which goes into the pipeline?</p>
     <div class="opts">
       <div class="opt" data-why="Chooses by the training score: it rises whenever the penalty is loosened, whether or not the model generalises"><code>C = 10</code>: it fits the data best</div>
       <div class="opt" data-why="Averages the two candidates: a setting nobody validated has no evidence behind it"><code>C = 1</code>: a compromise between the two</div>
@@ -150,7 +132,7 @@
     </div>
     <div class="callout tip why"><b>Why.</b> A setting is chosen on validation folds. The training score only says how flexible the model is.</div>
   </div>
-  <aside class="notes"><p>Answer: the last option. Follow-up: and the score you then report for C = 0.01? It was used to choose, so it is slightly optimistic. Session 4.2 deals with that.</p></aside>
+  <aside class="notes"><p>Answer: the last option. Follow-up: and the score you then report for C = 0.01? It was used to choose, so it is slightly optimistic. The next session deals with that.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-1" data-auto="lab" data-lab="2.1">
@@ -166,46 +148,27 @@
   <h2>A tree asks yes-or-no questions until the rows in a leaf look alike</h2>
   <div class="cols cols-2 mid">
     <ul class="bullets">
-      <li>Each split is one question about one column: "lead time above 7 days?"</li>
-      <li>A leaf predicts the no-show rate of its training rows</li>
-      <li>Splits combine: "late slot <b>and</b> this clinic" needs no extra feature</li>
-      <li>No scaling needed; missing values get their own branch</li>
+      <li>Each split is one question about one column</li>
+      <li>Splits combine: "late slot <b>and</b> this clinic"</li>
+      <li>No scaling; missing values get their own branch</li>
     </ul>
     <div>
       <div class="stat center"><div class="big">1.000</div><div class="lbl">average precision of one unlimited tree on its training rows</div></div>
       <div class="stat center"><div class="big">0.222</div><div class="lbl">on months 17 to 20, where the floor is 0.195</div></div>
     </div>
   </div>
-  <aside class="notes"><p>From Lab 2.2. An unlimited tree splits until every leaf holds one outcome: it has memorised 29,431 appointments. On new rows it is barely above the floor. This is the cleanest picture of overfitting in the course.</p></aside>
+  <aside class="notes"><p>From Lab 2.2. A leaf predicts the no-show rate of its training rows. An unlimited tree splits until every leaf holds one outcome: it has memorised 29,431 appointments. On new rows it is barely above the floor: the cleanest picture of overfitting in the course.</p></aside>
 </section>
 
 <section class="slide" id="bias-variance" data-lo="LO3">
   <div class="kicker">Two kinds of error</div>
-  <h2>A model can be wrong the same way every time, or differently every time</h2>
+  <h2>Wrong the same way every time, or differently every time</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Bias</h4><p class="small mb0">The model is too simple for the pattern. Trained on other months, it would make the same mistakes. Example: a linear model facing an interaction.</p></div>
-    <div class="card c-coral"><h4>Variance</h4><p class="small mb0">The model follows the accidents of its training rows. Trained on other months, it would give other answers. Example: the unlimited tree.</p></div>
+    <div class="card c-teal"><h4>Bias</h4><p class="small mb0">Too simple for the pattern: a linear model facing an interaction.</p></div>
+    <div class="card c-coral"><h4>Variance</h4><p class="small mb0">Follows the accidents of its training rows: the unlimited tree.</p></div>
   </div>
-  <div class="callout tip mt"><b>The reading that tells them apart.</b> Training and validation both low: bias. Training high and validation low: variance.</div>
-  <aside class="notes"><p>Keep it this concrete: no formula is needed. Every model of today is then placed on this slide by its two scores.</p></aside>
-</section>
-
-<section class="slide" id="bagging" data-lo="LO3">
-  <div class="kicker">Many trees, in parallel</div>
-  <h2>A random forest averages trees that disagree</h2>
-  <div class="flow">
-    <div class="step c-teal"><b>1 · Resample</b>Each tree gets its own random draw of the training rows</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Restrict</b>Each split may choose among a random few columns only</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>3 · Average</b>The forest's prediction is the mean over all trees</div>
-  </div>
-  <ul class="bullets mt">
-    <li>This is <b>bagging</b>: each tree overfits in its own way, and the average cancels much of it</li>
-    <li>It lowers variance and leaves bias where it was</li>
-    <li>Forest: 0.674 on training rows, 0.441 on months 17 to 20</li>
-  </ul>
-  <aside class="notes"><p>From Lab 2.2. From 0.222 to 0.441 with the same kind of tree: averaging did that. The gap between 0.674 and 0.441 is still large and is harmless here: a forest's training score is always flattering.</p></aside>
+  <div class="callout tip mt"><b>Read the two scores.</b> Training and validation both low: bias. Training high, validation low: variance.</div>
+  <aside class="notes"><p>Keep it concrete: no formula is needed. Trained on other months, a biased model makes the same mistakes; a high-variance one gives other answers. A random forest lowers variance by averaging many deep trees that disagree; boosting, next, lowers bias by adding small trees in sequence.</p></aside>
 </section>
 
 <section class="slide" id="boosting" data-lo="LO3">
@@ -222,13 +185,25 @@
       <tr><td class="num">600</td><td class="num">0.532</td><td class="num">0.426</td></tr>
     </table>
     <ul class="bullets">
-      <li>Each tree is small (15 leaves) and takes a small step (learning rate 0.05)</li>
-      <li>It lowers bias first; with too many trees, variance returns</li>
+      <li>Small trees (15 leaves), small steps (0.05)</li>
       <li>Training keeps rising; validation peaks and falls</li>
       <li>The number of trees is the setting to watch</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 2.2, average precision, LightGBM. The course's boosted model, U.boosted(), uses 150 trees. Validation is higher than training at 25 trees because the two blocks have different base rates (0.165 and 0.195): compare each column with itself, not across.</p></aside>
+  <aside class="notes"><p>From Lab 2.2, average precision, LightGBM: it lowers bias first; with too many trees, variance returns. The course's boosted model, U.boosted(), uses 150 trees. Validation is higher than training at 25 trees because the two blocks have different base rates (0.165 and 0.195): compare each column with itself, not across.</p></aside>
+</section>
+
+<section class="slide" id="beyond-the-range" data-lo="LO3">
+  <div class="kicker">Outside the training range</div>
+  <h2>A tree cannot predict beyond what its leaves have seen</h2>
+  <table class="t small">
+    <tr><th>Appointments booked that day</th><th class="num">4</th><th class="num">8</th><th class="num">10</th><th class="num">14</th><th class="num">16</th></tr>
+    <tr><td>Actual mean wait, minutes</td><td class="num">19.5</td><td class="num">22.6</td><td class="num">24.1</td><td class="num">27.2</td><td class="num">26.7</td></tr>
+    <tr><td>Linear, trained on loads up to 10</td><td class="num">19.4</td><td class="num">23.0</td><td class="num">24.8</td><td class="num">28.4</td><td class="num">30.2</td></tr>
+    <tr class="hl"><td>Boosted, trained on loads up to 10</td><td class="num">19.5</td><td class="num">22.6</td><td class="num">24.1</td><td class="num">24.1</td><td class="num">24.1</td></tr>
+  </table>
+  <p class="lead mt">Beyond the last split, every tree answers with its last leaf: flat. A line keeps going, right or wrong.</p>
+  <aside class="notes"><p>Computed by labs/_tools/slide_figures.py: waiting time of attended appointments against the number booked ahead for that clinic and day, one feature, trained on days with at most 10. Neither answer is safe outside the range: the line assumes the trend continues, the tree assumes it stops. What to do: check whether tomorrow's inputs fall inside the training range (a cheap monitoring check), and say in the model card which ranges the model was trained on. The same holds for time: a tree never predicts a trend into new months.</p></aside>
 </section>
 
 <section class="slide" id="same-folds-table" data-lo="LO3">
@@ -240,49 +215,84 @@
     <tr><td>Logistic regression, C = 0.1</td><td class="num">0.386</td><td class="num">0.057</td></tr>
     <tr class="hl"><td>Boosted trees, 150</td><td class="num">0.393</td><td class="num">0.057</td></tr>
   </table>
-  <div class="cols cols-2 mt">
-    <div class="card c-teal"><h4>Both models beat the card</h4><p class="small mb0">By 0.17: far more than the spread. Most of it comes from the history features of Lab 1.4.</p></div>
-    <div class="card c-coral"><h4>Boosted against linear</h4><p class="small mb0">+0.007, with a spread of 0.057. Better in every fold, by very little. Day 4 asks whether that is a difference.</p></div>
-  </div>
-  <aside class="notes"><p>From Lab 2.2. Return to the guesses of the morning. On tabular data with good features a linear model is often this close. The spread is large because the base rate rises over the folds; the paired comparison of Day 4 removes that.</p></aside>
+  <p class="lead mt">Both beat the card by 0.17. Boosted against linear: +0.007, better in every fold, by very little.</p>
+  <aside class="notes"><p>From Lab 2.2. Most of the lead over the card comes from the history features of Lab 1.4. Return to the guesses of the morning: on tabular data with good features a linear model is often this close. The spread is large because the base rate rises over the folds; the paired comparison of Day 4 removes that and asks whether +0.007 is a difference.</p></aside>
 </section>
 
-<section class="slide" id="importance" data-lo="LO3">
-  <div class="kicker">What the model uses</div>
-  <h2>Two importances, two questions</h2>
+<section class="slide" id="winners-curse" data-lo="LO3 LO4">
+  <div class="kicker">The trap in every search</div>
+  <h2>The best of forty equal models looks better than it is</h2>
+  <div class="cols cols-2 mid">
+    <table class="t small">
+      <tr><th></th><th class="num">Winner</th><th class="num">Average of forty</th><th class="num">Lead</th></tr>
+      <tr><td>Months 17-18, used to choose</td><td class="num">0.4367</td><td class="num">0.4240</td><td class="num">+0.0127</td></tr>
+      <tr><td>Months 19-20, fresh</td><td class="num">0.4359</td><td class="num">0.4399</td><td class="num">-0.0039</td></tr>
+    </table>
+    <ul class="bullets">
+      <li>Forty noisy copies of one model: equally good by construction</li>
+      <li>On fresh rows the winner's lead is gone: it was <b>selection</b>, not skill</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>From Lab 2.2, average precision. 0.013 is larger than the gap between the boosted and the linear model: selection alone can manufacture a "gain" as large as a genuine one. A search over settings, a grid over thresholds, a choice among features: every choice made by the maximum of noisy scores does this. The more you try, the larger the effect.</p></aside>
+</section>
+
+<section class="slide" id="score-used-twice" data-lo="LO4">
+  <div class="kicker">Rows that chose are spent</div>
+  <h2>A score used to choose can no longer be used to report</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>Tuning on the test set</h4><p class="small mb0">"We tuned and report the best score": the one figure known to be flattering.</p></div>
+    <div class="card c-coral"><h4>Re-reading the test set</h4><p class="small mb0">Each look that changes a feature or a threshold turns the test set into validation.</p></div>
+  </div>
+  <div class="callout tip mt"><b>The rule.</b> The estimate comes from rows that took no part in any choice. The test months stay closed until Lab 4.4, and are opened once.</div>
+  <aside class="notes"><p>Test-set reuse is the slow version of the winner's curse: ten small decisions each made "after a quick look" at the test months add up to a search on them. If a test set has been used, say so in the report and collect a fresh one before the next claim. The same rule returns on Day 3 (calibrate on one block, check on the next) and Day 4 (the test months, opened once).</p></aside>
+</section>
+
+<section class="slide" id="nested" data-lo="LO3">
+  <div class="kicker">The honest design</div>
+  <h2>Nested validation: the search runs inside each training block</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>1 · Outer fold</b>Set aside a later block; the search never sees it</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>2 · Inner folds</b>Search inside the training months; pick the winner</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>3 · Score once</b>Refit the winner; score the outer block</div>
+  </div>
+  <p class="lead mt">The outer scores estimate the <b>procedure</b> "search, then fit", not one setting.</p>
+  <aside class="notes"><p>Repeat for each outer fold: the winner may differ from fold to fold. The cost is the number of inner fits times the number of outer folds. Lab 2.2 searches four settings (7 or 31 leaves; at least 20 or 100 rows per leaf) with three outer and two inner folds, to stay within a laptop's patience. Three rules for any search: fix the budget first and report it; keep the untuned model in the table on the same outer folds; the test set is never an outer fold.</p></aside>
+</section>
+
+<section class="slide" id="nested-result" data-lo="LO3">
+  <div class="kicker">The result</div>
+  <h2>The search chose the same setting three times, and gained nothing</h2>
   <table class="t small">
-    <tr><th>Column</th><th class="num">Share of gain</th><th class="num">Fall in average precision when shuffled</th></tr>
-    <tr><td><code>prior_no_show_rate</code></td><td class="num">0.377</td><td class="num">0.198</td></tr>
-    <tr><td><code>lead_days</code></td><td class="num">0.139</td><td class="num">0.029</td></tr>
-    <tr><td><code>age</code></td><td class="num">0.083</td><td class="num">0.011</td></tr>
-    <tr><td><code>distance_km</code></td><td class="num">0.056</td><td class="num">below 0.006</td></tr>
-    <tr><td><code>sms_opt_in</code></td><td class="num">below 0.030</td><td class="num">0.025</td></tr>
+    <tr><th>Outer fold</th><th>Chosen: leaves, minimum rows</th><th class="num">Tuned, outer score</th><th class="num">Untuned, outer score</th></tr>
+    <tr><td>Months 15-16</td><td>7 leaves, 100 rows</td><td class="num">0.399</td><td class="num">0.403</td></tr>
+    <tr><td>Months 17-18</td><td>7 leaves, 100 rows</td><td class="num">0.437</td><td class="num">0.433</td></tr>
+    <tr><td>Months 19-20</td><td>7 leaves, 100 rows</td><td class="num">0.460</td><td class="num">0.460</td></tr>
+    <tr><th>Mean</th><th></th><th class="num">0.432</th><th class="num">0.432</th></tr>
   </table>
-  <div class="cols cols-2 mt">
-    <div class="card c-teal"><h4>Gain</h4><p class="small mb0">How much the splits on a column improved the fit <b>on training rows</b>. Favours numeric columns with many possible splits.</p></div>
-    <div class="card c-cyan"><h4>Permutation</h4><p class="small mb0">How far the validation score falls when the column is shuffled. Slower; splits credit oddly between correlated columns.</p></div>
-  </div>
-  <aside class="notes"><p>From Lab 2.2. The two lists agree on the first two columns and then part: age and distance take many splits and matter little to the score. Neither importance says in which direction a column acts, and neither is a cause. One use to remember for this afternoon: a column with a huge share of gain is a suspect.</p></aside>
+  <div class="callout note mt"><b>The course keeps the untuned settings.</b> Tuned minus untuned on the same outer rows: -0.004, +0.003 and 0.000; the folds differ from each other by 0.06.</div>
+  <aside class="notes"><p>From Lab 2.2, average precision. A consistent choice is not a gain: the search preferred small, cautious trees on every outer fold, and they score the same as the defaults on rows the search never saw. This is a common and under-reported result on tabular data with sensible defaults. A null result is a finding: it saves the next engineer a week. Whether a small difference is real needs Day 4's paired interval.</p></aside>
 </section>
 
-<section class="slide" id="check-train-val" data-lo="LO3">
+<section class="slide" id="check-nested" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
-  <h2>What do these two scores tell you?</h2>
+  <h2>Which number goes into the report?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">A boosted model with 600 trees scores 0.532 on its training months and 0.426 on the next four months. With 100 trees it scored 0.399 and 0.446. What do you do?</p>
+    <p class="lead">A colleague tries 60 settings on five validation folds. The best scores 0.412; the untuned model scored 0.398 on the same folds. What may the report say?</p>
     <div class="opts">
-      <div class="opt" data-ok>Keep 100 trees: beyond that, the extra trees fit the training months only</div>
-      <div class="opt" data-why="Chooses by the training score: 0.532 measures memory of the training months, not use on later ones">Keep 600 trees: 0.532 is the best score in the table</div>
-      <div class="opt" data-why="Extrapolates the training curve: validation has already peaked and is falling, so more trees add variance">Train 1,200 trees: the training score is still rising</div>
-      <div class="opt" data-why="Blames the family for one setting: at 100 trees the same model has the best validation score of the table">Drop boosting: a gap between the two scores means the model is broken</div>
+      <div class="opt" data-why="Reports the maximum of 60 tries as an estimate: it contains the luck of the winner on those folds">Tuning raises the score from 0.398 to 0.412</div>
+      <div class="opt" data-why="Assumes tuning cannot help: the gain may be partly real, and only fresh rows can say how much">Tuning has no effect; 0.412 is pure luck</div>
+      <div class="opt" data-ok>Nothing yet about the gain: score the chosen setting on folds the search never saw</div>
+      <div class="opt" data-why="Opens the test set to settle a choice: the test months would then be spent and could no longer be reported">Score all 60 settings on the test months and report the best</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Training up and validation down is variance. The setting is chosen where validation peaks.</div>
+    <div class="callout tip why"><b>Why.</b> The folds that chose the winner cannot also price it. Nested validation, or one untouched block, gives the estimate.</div>
   </div>
-  <aside class="notes"><p>Answer: the first option. The stretch item of the lab does this automatically: early stopping on a validation block.</p></aside>
+  <aside class="notes"><p>Answer: the third option. Both extreme readings are wrong: the gain is neither established nor refuted until it is measured on rows that took no part in the choice.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2">
-  <aside class="notes"><p>The slowest lab of the day in full mode: the tree-by-tree curve refits six boosted models. Quick mode is fine for anyone on a slow laptop; the pattern is the same. Typical problem: comparing a training score with a validation score across models and calling the larger gap "worse". The lab stands alone: it builds the table with the helper.</p></aside>
+  <aside class="notes"><p>The slowest lab of the day in full mode: the nested search fits 4 settings × 2 inner folds × 3 outer folds. Start task 5 early; quick mode is fine on a slow laptop, the pattern is the same. Typical problems: scoring the inner winner on the inner folds again; comparing an inner score with an outer one. The lab stands alone: it builds the table with the helper.</p></aside>
 </section>
 
 <!-- Session 3 -->
@@ -295,13 +305,11 @@
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Held-out rows stand for the rows the model will meet in use</li>
-      <li>How they differ from the training rows is the whole question</li>
-      <li>Later in time? New patients? A new clinic? The split must differ the same way</li>
-      <li>The model is identical under every scheme; only the estimate changes</li>
+      <li>Later in time? New patients? The split must differ the same way</li>
     </ul>
-    <div class="card c-teal"><h4>Two facts about Rayhan's data</h4><p class="small mb0">The 60,000 appointments belong to 12,164 patients: rows repeat people. And they span 24 months in which the clinics changed.</p></div>
+    <div class="card c-teal"><h4>Two facts about the data</h4><p class="small mb0">60,000 appointments of 12,164 patients: rows repeat people. 24 months in which the clinics changed.</p></div>
   </div>
-  <aside class="notes"><p>This is the central session of the course and the first course outcome. FN-105 used one random split on independent tickets, which was right there. Here both assumptions behind a random split fail: rows are not independent, and time matters.</p></aside>
+  <aside class="notes"><p>This is the central session of the course and the first course outcome. The model is identical under every scheme; only the estimate changes. FN-105 used one random split on independent tickets, which was right there. Here both assumptions behind a random split fail: rows are not independent, and time matters.</p></aside>
 </section>
 
 <section class="slide" id="three-schemes" data-lo="LO1">
@@ -309,11 +317,11 @@
   <h2>Random, grouped and time-ordered splits ask three different questions</h2>
   <table class="t small">
     <tr><th>Scheme</th><th>How rows are held out</th><th>The question it answers</th></tr>
-    <tr><td><b>Random</b></td><td>Any row, by chance</td><td>How good is the model on more rows like these, from the same people and the same months?</td></tr>
-    <tr><td><b>Grouped</b></td><td>All rows of a patient on one side</td><td>How good is it for people it has never seen?</td></tr>
-    <tr><td><b>Time-ordered</b></td><td>Train on earlier months, validate on later ones</td><td>How good is it on the months after training?</td></tr>
+    <tr><td><b>Random</b></td><td>Any row, by chance</td><td>More rows from the same people and months?</td></tr>
+    <tr><td><b>Grouped</b></td><td>All rows of a patient on one side</td><td>People it has never seen?</td></tr>
+    <tr><td><b>Time-ordered</b></td><td>Train earlier, validate later</td><td>The months after training?</td></tr>
   </table>
-  <div class="callout tip mt"><b>The scheme is read off the task.</b> Ask how the rows at use differ from the rows in hand: by entity, by time, or not at all.</div>
+  <div class="callout tip mt"><b>Read the scheme off the task:</b> how do the rows at use differ from the rows in hand?</div>
   <aside class="notes"><p>The grouping key is whatever repeats and will be new at use: patients, doctors, devices, customers. The time key is the moment of prediction. A task can need both.</p></aside>
 </section>
 
@@ -328,12 +336,10 @@
     </div>
     <ul class="bullets">
       <li>Share of validation rows whose patient is also in training</li>
-      <li>A flexible model can recognise a patient by age, district and insurer</li>
-      <li>In use, 79% is real: most of tomorrow's patients have been seen before</li>
-      <li>The overlap check is two lines of code: run it on every split</li>
+      <li>In use, 79% is real: most patients have been seen before</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 2.3, months 1 to 16. Overlap is not wrong by itself: for the call list it is the truth of the task. It is wrong when the model will be used on new people, and it becomes poison when a feature carries the patient's identity or outcome, which Lab 2.4 shows.</p></aside>
+  <aside class="notes"><p>From Lab 2.3, months 1 to 16. A flexible model can recognise a patient by age, district and insurer. Overlap is not wrong by itself: for the call list it is the truth of the task. It is wrong when the model will be used on new people, and it becomes poison when a feature carries the patient's identity or outcome, which Lab 2.4 shows. The overlap check is two lines: run it on every split.</p></aside>
 </section>
 
 <section class="slide" id="three-scores" data-lo="LO1">
@@ -347,13 +353,11 @@
       <div class="row"><span>The latest of them, months 15-16</span><div class="bar c-navy" style="--w:68%"></div><span class="val">0.635</span></div>
     </div>
     <ul class="bullets">
-      <li>ROC AUC, boosted model, booking columns, months 1 to 16</li>
+      <li>ROC AUC, boosted model, booking columns</li>
       <li>Random against grouped: 0.032 is the value of having met the patient</li>
-      <li>Time-ordered folds vary from 0.663 to 0.635: something changed late</li>
-      <li>None of the three is "the" score: each answers its own question</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 2.3. The history features are left out in this lab so that the effect of the split is not mixed with the effect of the features. Be honest about sizes: these gaps are a few hundredths. They become tenths as soon as a feature leaks, as the next session shows.</p></aside>
+  <aside class="notes"><p>From Lab 2.3, months 1 to 16. The history features are left out so that the effect of the split is not mixed with the effect of the features. Time-ordered folds vary from 0.663 to 0.635: something changed late. None of the three is "the" score: each answers its own question. These gaps are a few hundredths; they become tenths as soon as a feature leaks.</p></aside>
 </section>
 
 <section class="slide" id="drift" data-lo="LO1">
@@ -365,12 +369,8 @@
     <tr><td>8 to 14</td><td class="num">16.9</td><td class="num">18.3</td><td class="num">17.0</td><td class="num">11.7</td><td class="num">25.2</td></tr>
     <tr><td>15 or more</td><td class="num">32.6</td><td class="num">32.3</td><td class="num">32.4</td><td class="num">23.2</td><td class="num">29.5</td></tr>
   </table>
-  <ul class="bullets mt">
-    <li>For 14 months, a short-notice app booking was a safe one; then it was not</li>
-    <li>A random split mixes months 15 and 16 into training and never shows the break</li>
-    <li>Only folds in time order let you see a score change with the calendar</li>
-  </ul>
-  <aside class="notes"><p>From Lab 2.3. In the story of the case, the app was opened to new patients without a deposit in month 15. In real work you rarely know the cause when you see the break; you see the fold score fall and go looking.</p></aside>
+  <p class="lead mt">A random split mixes months 15 and 16 into training and never shows the break.</p>
+  <aside class="notes"><p>From Lab 2.3. For 14 months a short-notice app booking was a safe one; then it was not. In the story, the app was opened to new patients without a deposit in month 15. In real work you rarely know the cause when you see the break; you see the fold score fall and go looking. Only folds in time order show a score change with the calendar.</p></aside>
 </section>
 
 <section class="slide" id="what-happened" data-lo="LO1">
@@ -382,24 +382,34 @@
     <tr><td>Time-ordered folds</td><td class="num">0.650</td><td>All rows</td><td class="num">0.660</td></tr>
     <tr><td>Patient-grouped folds</td><td class="num">0.634</td><td>New patients (11% of rows)</td><td class="num">0.606</td></tr>
   </table>
-  <div class="cols cols-2 mt">
-    <div class="card c-teal"><h4>For the call list</h4><p class="small mb0">Time-ordered: within 0.010 of what happened, and it showed the break. Every score from now on uses <code>U.time_folds</code>.</p></div>
-    <div class="card c-coral"><h4>For a new clinic</h4><p class="small mb0">Neither random nor time-ordered warns you. Grouped says 0.634; new patients got 0.606.</p></div>
-  </div>
-  <aside class="notes"><p>From Lab 2.3: the model trained on months 1 to 16 and scored on 17 to 20. Do not oversell: random folds landed close to the overall number here too. The argument for time order is that it asks the right question and exposes change, not that it always wins by the number. The new-patient row is the one a random split would never have predicted.</p></aside>
+  <p class="lead mt">For the call list, time order: close, and it showed the break. For a new clinic, only grouping warns you.</p>
+  <aside class="notes"><p>From Lab 2.3: the model trained on months 1 to 16 and scored on 17 to 20. Every score from now on uses U.time_folds. Do not oversell: random folds landed close to the overall number here too. The argument for time order is that it asks the right question and exposes change, not that it always wins by the number. The new-patient row is the one a random split would never have predicted.</p></aside>
+</section>
+
+<section class="slide" id="small-holdout" data-lo="LO1">
+  <div class="kicker">Few rows</div>
+  <h2>A small holdout gives a noisy score; repeated folds steady it</h2>
+  <table class="t small">
+    <tr><th>One model, months 17 to 20</th><th>Average precision: 90% of draws between</th></tr>
+    <tr><td>A random holdout of 300 rows</td><td>0.348 and 0.561</td></tr>
+    <tr><td>A random holdout of 3,000 rows</td><td>0.414 and 0.472</td></tr>
+    <tr class="hl"><td>The mean of five folds of 300</td><td>0.417 and 0.496</td></tr>
+  </table>
+  <p class="lead mt">With few rows and no time order, repeat k-fold with new shuffles and report the mean and spread. In time order, use more and shorter validation blocks.</p>
+  <aside class="notes"><p>Computed by labs/_tools/slide_figures.py from the supplied predictions: no model is refitted, only the rows that judge it change. All rows give 0.442. A difference between two models smaller than the width of the first line is invisible on 300 rows. scikit-learn's RepeatedStratifiedKFold repeats k-fold with new shuffles; the folds are not independent, so the spread of a repeated mean understates its uncertainty: use it to compare, not as a confidence interval.</p></aside>
 </section>
 
 <section class="slide" id="choose-scheme" data-lo="LO1">
   <div class="kicker">From a task to a scheme</div>
   <h2>Two questions choose the scheme</h2>
   <div class="flow">
-    <div class="step c-teal"><b>1 · Later?</b>Will the model score rows from after its training period? Then validate in time order</div>
+    <div class="step c-teal"><b>1 · Later?</b>Rows from after training: time order</div>
     <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · New entities?</b>Will it score people, doctors or sites it has never seen? Then group by them</div>
+    <div class="step c-cyan"><b>2 · New entities?</b>People or sites never seen: group by them</div>
     <div class="arrow">→</div>
-    <div class="step c-coral"><b>3 · Neither?</b>One period, independent rows, the same process at use: random is right</div>
+    <div class="step c-coral"><b>3 · Neither?</b>One period, independent rows: random</div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> Random five-fold by habit, because it is the default of every library. The default is right only in the third case.</div>
+  <div class="callout warn mt"><b>What goes wrong.</b> Random five-fold by habit, because every library defaults to it.</div>
   <aside class="notes"><p>Lab 2.3 ends with five task descriptions in data/validation_tasks.json; the participant's table of scheme and reason is the evidence for the first course outcome (four of five must match). A random split is correct for one of the five: say so, to stop the room from concluding that random is always wrong.</p></aside>
 </section>
 
@@ -407,7 +417,7 @@
   <div class="kicker">Checkpoint</div>
   <h2>Which scheme does this task need?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">A model predicts whether a wound photo shows an infection. There are 9,000 photos of 600 patients, all taken last month. It will be used on patients who join the service later this year. How do you validate?</p>
+    <p class="lead">A model predicts whether a wound photo shows an infection: 9,000 photos of 600 patients, all from last month. It will be used on patients who join later this year. How do you validate?</p>
     <div class="opts">
       <div class="opt" data-why="Treats photos as independent rows: fifteen photos of one patient land on both sides, and the model is scored on people it knows">Random five-fold over the 9,000 photos</div>
       <div class="opt" data-why="Orders by time inside one month: the photos of a patient still fall on both sides of every cut">Time-ordered: train on the first three weeks, validate on the last</div>
@@ -432,14 +442,12 @@
   <h2>Leakage: the model reads something at training that it cannot have in use</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>The validation score is then about a task that does not exist</li>
       <li>Nothing crashes: the only symptom is a score that is too good</li>
       <li>It is found in production, by the people who trusted the number</li>
-      <li>Every team produces it; careful teams look for it</li>
     </ul>
-    <div class="card c-coral"><h4>The received notebook</h4><p class="small mb0">The operations analyst's first model of no-shows reports a ROC AUC of <b>0.998</b>. Your honest models are near 0.72. The medical director asks which number to believe.</p></div>
+    <div class="card c-coral"><h4>The received notebook</h4><p class="small mb0">The analyst's first model reports ROC AUC <b>0.998</b>. Your honest models are near 0.72. Which number does the director believe?</p></div>
   </div>
-  <aside class="notes"><p>Be kind to the analyst in the story: each of his three mistakes is a natural line of code, and the room has probably written all three. The audit is about the pipeline, not the person.</p></aside>
+  <aside class="notes"><p>The validation score is then about a task that does not exist. Every team produces leakage; careful teams look for it. Be kind to the analyst in the story: each of the three mistakes is a natural line of code, and the room has probably written all three. The audit is about the pipeline, not the person.</p></aside>
 </section>
 
 <section class="slide" id="leak-kinds" data-lo="LO4">
@@ -447,10 +455,10 @@
   <h2>Four doors, and you have already closed one</h2>
   <table class="t small">
     <tr><th>Kind</th><th>What happens</th><th>In the received notebook</th></tr>
-    <tr><td><b>A column from after the outcome</b></td><td>A feature is written once the target is known</td><td><code>billed_sar</code></td></tr>
-    <tr><td><b>A future aggregate</b></td><td>A feature summarises rows that include the outcome or come after it</td><td><code>patient_no_show_rate</code> over all rows</td></tr>
-    <tr><td><b>Contamination across the split</b></td><td>The same entity, or the same row, is on both sides</td><td>Random folds, and <code>patient_code</code> as a feature</td></tr>
-    <tr><td>Preparation fitted on all rows</td><td>A statistic is computed before the split</td><td>Closed by the pipeline of Lab 1.3</td></tr>
+    <tr><td><b>A column from after the outcome</b></td><td>Written once the target is known</td><td><code>billed_sar</code></td></tr>
+    <tr><td><b>A future aggregate</b></td><td>Summarises rows that include the outcome</td><td><code>patient_no_show_rate</code> over all rows</td></tr>
+    <tr><td><b>Contamination across the split</b></td><td>The same entity on both sides</td><td>Random folds, <code>patient_code</code> as a feature</td></tr>
+    <tr><td>Preparation fitted on all rows</td><td>A statistic computed before the split</td><td>Closed by the pipeline of Lab 1.3</td></tr>
   </table>
   <p class="lead mt">The first two are <b>target leakage</b>; the third is <b>train-test contamination</b>.</p>
   <aside class="notes"><p>The terms vary between books; the doors do not. For each one the question is the same: at the moment of prediction, for a row the model has never seen, would this value exist?</p></aside>
@@ -460,12 +468,12 @@
   <div class="kicker">How to look</div>
   <h2>Three moves find most leaks</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>1 · Time stamps</h4><p class="small mb0">For every feature, find when it is recorded. Anything recorded after the moment of prediction goes. The data dictionary is the tool.</p></div>
-    <div class="card c-cyan"><h4>2 · Importance</h4><p class="small mb0">One feature with most of the gain is a suspect. Read the code that built it, line by line.</p></div>
-    <div class="card c-coral"><h4>3 · Overlap</h4><p class="small mb0">Count the validation rows whose entity is also in training. Compare with the share expected in use.</p></div>
+    <div class="card c-teal"><h4>1 · Time stamps</h4><p class="small mb0">When is each feature recorded? After the moment: it goes.</p></div>
+    <div class="card c-cyan"><h4>2 · Importance</h4><p class="small mb0">One feature with most of the gain is a suspect. Read its code.</p></div>
+    <div class="card c-coral"><h4>3 · Overlap</h4><p class="small mb0">Validation rows whose entity is in training, against use.</p></div>
   </div>
-  <div class="callout tip mt"><b>One at a time, with the score before and after.</b> Removing three things at once tells you nothing about any of them.</div>
-  <aside class="notes"><p>The order matters only for the report. A fourth, cheap move is the stretch item: shuffle the target and refit. A score clearly above chance on a shuffled target means the split itself leaks.</p></aside>
+  <div class="callout tip mt"><b>One at a time, with the score before and after.</b></div>
+  <aside class="notes"><p>Gain importance: how much the splits on a column improved the fit on training rows. Removing three things at once tells you nothing about any of them. A fourth, cheap move is the stretch item: shuffle the target and refit. A score clearly above chance on a shuffled target means the split itself leaks.</p></aside>
 </section>
 
 <section class="slide" id="leak-one-two" data-lo="LO4">
@@ -478,67 +486,47 @@
       <div class="row"><span>Without the patient rate</span><div class="bar c-cyan" style="--w:36%"></div><span class="val">0.680</span></div>
     </div>
     <ul class="bullets">
-      <li>The bill is found in a minute from the dictionary; 0.902 still looks excellent</li>
-      <li>Then one feature holds 88.5% of the gain: <code>patient_no_show_rate</code></li>
-      <li>For a patient seen once, it equals the row's own outcome in 100% of rows</li>
-      <li>Removing it costs 0.222: the second leak was more than twice the first</li>
+      <li>The bill is found in a minute; 0.902 still looks excellent</li>
+      <li>Then <code>patient_no_show_rate</code> holds 88.5% of the gain</li>
+      <li>Removing it costs 0.222</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 2.4, ROC AUC under the notebook's own random five-fold. Most audits stop after the first find, pleased with 0.902. The habit to build: after each removal ask again whether the score is plausible for this problem.</p></aside>
+  <aside class="notes"><p>From Lab 2.4, ROC AUC under the notebook's own random five-fold. For a patient seen once, the rate equals the row's own outcome. Most audits stop after the first find, pleased with 0.902. The habit: after each removal ask again whether the score is plausible for this problem.</p></aside>
 </section>
 
 <section class="slide" id="leak-three" data-lo="LO4">
   <div class="kicker">Leak 3</div>
   <h2>The third leak is in the split, not in a column</h2>
   <div class="cols cols-2 mid">
-    <div class="stat center"><div class="big">89%</div><div class="lbl">of validation rows have their patient in the training rows too</div></div>
+    <div class="stat center"><div class="big">89%</div><div class="lbl">of validation rows have their patient in training too</div></div>
     <ul class="bullets">
-      <li>The notebook also feeds a numeric <code>patient_code</code> to the model</li>
-      <li>A tree can then learn "patient 4,117 misses appointments"</li>
-      <li>Patients on one side and the code dropped: 0.680 becomes 0.637</li>
+      <li>A numeric <code>patient_code</code> lets a tree learn "patient 4,117 misses"</li>
+      <li>Patients on one side, code dropped: 0.680 becomes 0.637</li>
       <li>An identifier is never a feature</li>
     </ul>
   </div>
-  <div class="callout note mt"><b>Grouping here is a diagnostic.</b> It measures how much of the score was recognition of patients. The scheme for the call list stays time-ordered.</div>
-  <aside class="notes"><p>From Lab 2.4. This is where the small gap of Lab 2.3 becomes visible as a mechanism: overlap turns into inflation as soon as a column lets the model recognise the patient.</p></aside>
-</section>
-
-<section class="slide" id="honest-rebuild" data-lo="LO4">
-  <div class="kicker">After the audit</div>
-  <h2>The honest pipeline beats the cleaned notebook</h2>
-  <div class="cols cols-2 mid">
-    <div class="bars">
-      <div class="row"><span>Received notebook</span><div class="bar c-coral" style="--w:100%"></div><span class="val">0.998</span></div>
-      <div class="row"><span>Notebook, three leaks removed</span><div class="bar c-navy" style="--w:28%"></div><span class="val">0.637</span></div>
-      <div class="row"><span>Your pipeline, time-ordered folds</span><div class="bar c-teal" style="--w:45%"></div><span class="val">0.723</span></div>
-    </div>
-    <ul class="bullets">
-      <li>The patient's history is real signal; the leak was in how it was computed</li>
-      <li>History from the past only gives 0.723, and it exists the evening before</li>
-      <li>The answer for the director: believe 0.72, and here is the evidence</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>From Lab 2.4. An audit that only deletes leaves value on the table. The good features are often the leaking ones rebuilt honestly: yesterday's Lab 1.4 was the repair for today's second leak.</p></aside>
+  <aside class="notes"><p>From Lab 2.4. Grouping here is a diagnostic: it measures how much of the score was recognition of patients. The scheme for the call list stays time-ordered. Overlap turns into inflation as soon as a column lets the model recognise the patient.</p></aside>
 </section>
 
 <section class="slide" id="audit-note" data-lo="LO4">
   <div class="kicker">What you hand over</div>
-  <h2>A leakage audit note has one line per leak</h2>
+  <h2>A leakage audit note has one line per leak, and the honest rebuild</h2>
   <table class="t small">
     <tr><th>Leak</th><th>Found with</th><th class="num">Before</th><th class="num">After</th></tr>
-    <tr><td>A column recorded after the visit: <code>billed_sar</code></td><td>Time stamps in the data dictionary</td><td class="num">0.998</td><td class="num">0.902</td></tr>
-    <tr><td>A future aggregate: <code>patient_no_show_rate</code></td><td>Importance, then reading how it was built</td><td class="num">0.902</td><td class="num">0.680</td></tr>
-    <tr><td>Repeated patients across the split</td><td>An overlap check on <code>patient_id</code></td><td class="num">0.680</td><td class="num">0.637</td></tr>
+    <tr><td>A column recorded after the visit: <code>billed_sar</code></td><td>The data dictionary</td><td class="num">0.998</td><td class="num">0.902</td></tr>
+    <tr><td>A future aggregate: <code>patient_no_show_rate</code></td><td>Importance, then the code</td><td class="num">0.902</td><td class="num">0.680</td></tr>
+    <tr><td>Repeated patients across the split</td><td>An overlap check</td><td class="num">0.680</td><td class="num">0.637</td></tr>
+    <tr class="hl"><td>Your pipeline, history from the past only</td><td>Time-ordered folds</td><td class="num"></td><td class="num">0.723</td></tr>
   </table>
-  <div class="callout tip mt"><b>The capstone asks for exactly this table.</b> Each supplied dataset has two planted leaks; an approved public one has whatever its authors left in.</div>
-  <aside class="notes"><p>The note of Lab 2.4 is the evidence for the fourth course outcome. Insist on the two score columns: "we removed a suspicious column" without numbers is not an audit.</p></aside>
+  <div class="callout tip mt"><b>The answer for the director:</b> believe 0.72, and here is the evidence.</div>
+  <aside class="notes"><p>The note of Lab 2.4 is the evidence for the fourth course outcome. Insist on the two score columns: "we removed a suspicious column" without numbers is not an audit. An audit that only deletes leaves value on the table: the patient's history is real signal, and Lab 1.4 was the repair for today's second leak. The capstone asks for exactly this table; each supplied dataset has two planted leaks.</p></aside>
 </section>
 
 <section class="slide" id="check-leak" data-lo="LO4">
   <div class="kicker">Checkpoint</div>
   <h2>Which feature leaks?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">A model predicts, when a loan is granted, whether it will be repaid late. Which of these features leaks the target?</p>
+    <p class="lead">When a loan is granted, a model predicts whether it will be repaid late. Which feature leaks the target?</p>
     <div class="opts">
       <div class="opt" data-why="Suspects a strong, legitimate feature: the salary is recorded in the application, before the decision">The applicant's declared monthly salary</div>
       <div class="opt" data-ok>The number of reminder letters sent to the borrower</div>
@@ -560,20 +548,16 @@
   <div class="kicker">Day 2</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Validation chooses</h4><p class="small mb0">The penalty and the number of trees are chosen where the validation score is best. The training score only shows how flexible a model is.</p></div>
-    <div class="card c-cyan"><h4>The task chooses the split</h4><p class="small mb0">Later in time: time-ordered. New entities: grouped. Neither: random. One model scored 0.666, 0.634 and 0.650.</p></div>
-    <div class="card c-coral"><h4>Too good is a finding</h4><p class="small mb0">0.998 became 0.637 in three removals, each with a before and an after. The honest rebuild reached 0.723.</p></div>
+    <div class="card c-teal"><h4>Validation chooses</h4><p class="small mb0">Settings are chosen on folds the fit did not see, and priced on folds the search did not see.</p></div>
+    <div class="card c-cyan"><h4>The task chooses the split</h4><p class="small mb0">Later: time order. New entities: grouped. Neither: random.</p></div>
+    <div class="card c-coral"><h4>Too good is a finding</h4><p class="small mb0">0.998 became 0.637 in three removals; the honest rebuild reached 0.723.</p></div>
   </div>
   <aside class="notes"><p>Ask: which of the three leaks would have survived a review in your team? Usually the aggregate.</p></aside>
 </section>
 
 <section class="slide dark" id="next">
   <div class="kicker">Next</div>
-  <h1>Day 3 · Metrics and errors</h1>
-  <p class="lead">You have a ranking you can trust. Tomorrow: where to cut it, whether its probabilities mean what they say, and for whom it fails.</p>
-  <ul class="bullets">
-    <li>Keep <code>artifacts/</code>: the results table and the audit note come back on Day 4</li>
-    <li>Look again at the desk's cost table in <code>data/cost_table.json</code></li>
-  </ul>
-  <aside class="notes"><p>Day 3 runs on supplied predictions, so nobody who struggled today starts behind. The one thing to bring is the break-even of Day 1, 0.267: tomorrow tests whether the model's probabilities deserve it.</p></aside>
+  <h1>Day 3 · Metrics, errors and labels</h1>
+  <p class="lead">Where to cut the ranking, whether its probabilities mean what they say, for whom it fails, and whether the labels deserve trust.</p>
+  <aside class="notes"><p>Day 3 runs on supplied predictions, so nobody who struggled today starts behind. Keep artifacts/: the results table and the audit note come back on Day 4. The one thing to bring is the break-even of Day 1, 0.267: tomorrow tests whether the model's probabilities deserve it. Ask the room to look again at data/cost_table.json.</p></aside>
 </section>

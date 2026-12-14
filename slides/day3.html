@@ -1,5 +1,5 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Open with the state of play: a boosted model that ranks at 0.72 to 0.74 ROC AUC on honest folds, and a desk that still has no instruction. Today turns the ranking into a call list and then asks for whom it fails. Ask the room: is a model with 82% accuracy good? Yesterday's answer was "compared with what"; today's is "for which decision". Breaks are yours: press B.</p></aside>
+  <aside class="notes"><p>Open with the state of play: a boosted model that ranks at 0.72 to 0.74 ROC AUC on honest folds, and a desk that still has no instruction. Today turns the ranking into a call list, asks for whom it fails, and ends by asking whether the labels themselves can be trusted. Ask the room: is a model with 82% accuracy good? Yesterday's answer was "compared with what"; today's is "for which decision". Breaks are yours: press B.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -24,13 +24,13 @@
   <div class="kicker">Today</div>
   <h2>From a ranking to a decision, and from an average to the people behind it</h2>
   <div class="ladder" style="--n:4">
-    <div class="rung c-teal off"><b>Frame and prepare</b>Decision, baseline, pipeline, history<small>Day 1</small></div>
-    <div class="rung c-cyan off"><b>Models and validation</b>Linear, boosted, three schemes, leaks<small>Day 2</small></div>
-    <div class="rung c-coral on"><b>Metrics and errors</b>Curves, calibration, threshold, slices<small>Day 3</small></div>
-    <div class="rung c-purple off"><b>Compare and report</b>Intervals, nested search, model card<small>Day 4</small></div>
+    <div class="rung c-teal off"><b>Frame and prepare</b>Decision, task type, baseline, pipeline, history<small>Day 1</small></div>
+    <div class="rung c-cyan off"><b>Models and validation</b>Linear, boosted, honest search, schemes, leaks<small>Day 2</small></div>
+    <div class="rung c-coral on"><b>Metrics, errors and labels</b>Curves, calibration, slices, label agreement<small>Day 3</small></div>
+    <div class="rung c-purple off"><b>Compare, adopt and report</b>Intervals, challengers, use, model card<small>Day 4</small></div>
   </div>
   <p class="lead mt">All of today runs on supplied predictions for months 17 to 20: nobody waits for a model to train.</p>
-  <aside class="notes"><p>The predictions in data/validation_predictions.csv.gz come from the course's two models trained on months 1 to 16. Every lab today starts from that file, so a participant who struggled yesterday starts level.</p></aside>
+  <aside class="notes"><p>The predictions in data/validation_predictions.csv.gz come from the course's two models trained on months 1 to 16, so a participant who struggled yesterday starts level. Only Lab 3.3 refits, to test one change.</p></aside>
 </section>
 
 <!-- Session 1 -->
@@ -48,12 +48,10 @@
     </table>
     <ul class="bullets">
       <li>8,988 appointments of months 17 to 20, boosted model</li>
-      <li>Flagged: probability of a no-show at or above the threshold</li>
-      <li>A false negative is an empty slot; a false positive is a needless call</li>
-      <li>Every metric of this session is a ratio of these four numbers</li>
+      <li>A false negative is an empty slot; a false positive, a needless call</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 3.1. FN-105 introduced the confusion matrix; here the participants compute everything from the four counts by hand, because the supervised check asks for exactly that. Accuracy here is (243 + 7,111) / 8,988 = 81.8%, against 80.5% for flagging nobody.</p></aside>
+  <aside class="notes"><p>From Lab 3.1. Flagged means a probability at or above the threshold. Every metric of this session is a ratio of these four numbers, computed by hand, because the supervised check asks for exactly that. Accuracy here is (243 + 7,111) / 8,988 = 81.8%, against 80.5% for flagging nobody.</p></aside>
 </section>
 
 <section class="slide" id="precision-recall" data-lo="LO5">
@@ -62,10 +60,10 @@
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Precision</h4><p class="small mb0">Of the flagged, how many were no-shows?<br>243 / (243 + 122) = <b>0.666</b></p></div>
     <div class="card c-coral"><h4>Recall</h4><p class="small mb0">Of the no-shows, how many were flagged?<br>243 / (243 + 1,512) = <b>0.138</b></p></div>
-    <div class="card c-purple"><h4>F1</h4><p class="small mb0">Their harmonic mean: low when either is low.<br>2 × 0.666 × 0.138 / 0.804 = <b>0.229</b></p></div>
+    <div class="card c-purple"><h4>F1</h4><p class="small mb0">Their harmonic mean.<br>2 × 0.666 × 0.138 / 0.804 = <b>0.229</b></p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> Swapping the denominators. Precision divides by what you flagged; recall divides by what was there to find.</div>
-  <aside class="notes"><p>Have the room compute the three numbers on paper before you reveal them. At 0.5 the list is pure and tiny: two calls in three hit, and six no-shows in seven are never called. F1 treats the two errors as equally bad, which is rarely what a decision needs.</p></aside>
+  <div class="callout warn mt"><b>What goes wrong.</b> Swapping the denominators: precision divides by what you flagged, recall by what was there to find.</div>
+  <aside class="notes"><p>Have the room compute the three numbers on paper first. At 0.5 the list is pure and tiny: two calls in three hit, and six no-shows in seven are never called. F1 treats the two errors as equally bad, which is rarely what a decision needs.</p></aside>
 </section>
 
 <section class="slide" id="threshold-trade" data-lo="LO5">
@@ -77,8 +75,8 @@
     <tr><td class="num">0.30</td><td class="num">15.9%</td><td class="num">0.458</td><td class="num">0.373</td><td class="num">0.411</td></tr>
     <tr><td class="num">0.50</td><td class="num">4.1%</td><td class="num">0.666</td><td class="num">0.138</td><td class="num">0.229</td></tr>
   </table>
-  <div class="callout note mt"><b>0.5 is not a natural threshold.</b> With a no-show rate of 19.5%, few probabilities ever reach it. The default of every library flags 4% of patients here.</div>
-  <aside class="notes"><p>From Lab 3.1. One model, three operating points, three different stories. Whoever reports "precision 67%" without the threshold and the recall has reported nothing. F1 is highest at 0.15, where the desk would have to call 45% of patients: twice what it can.</p></aside>
+  <div class="callout note mt"><b>0.5 is not a natural threshold.</b> With a no-show rate of 19.5%, the library default flags 4% of patients.</div>
+  <aside class="notes"><p>From Lab 3.1. One model, three operating points, three stories. "Precision 67%" without the threshold and the recall reports nothing. F1 is highest at 0.15, where the desk would call 45% of patients: twice what it can.</p></aside>
 </section>
 
 <section class="slide" id="two-curves" data-lo="LO5">
@@ -86,13 +84,10 @@
   <h2>Two curves summarise a ranking; they mislead in different ways</h2>
   <table class="t small">
     <tr><th>Curve</th><th>Plots</th><th class="num">Area here</th><th>Misleads when</th></tr>
-    <tr><td><b>ROC</b></td><td>Recall against the share of attending patients flagged</td><td class="num">0.737 (floor 0.5)</td><td>The positive class is rare: a small false-alarm rate is still many calls</td></tr>
-    <tr><td><b>Precision-recall</b></td><td>Precision against recall</td><td class="num">0.442 (floor 0.195)</td><td>Compared across datasets: its floor moves with the base rate</td></tr>
+    <tr><td><b>ROC</b></td><td>Recall against the share of attending patients flagged</td><td class="num">0.737 (floor 0.5)</td><td>Positives are rare: a small false-alarm rate is still many calls</td></tr>
+    <tr><td><b>Precision-recall</b></td><td>Precision against recall</td><td class="num">0.442 (floor 0.195)</td><td>Compared across datasets: its floor is the base rate</td></tr>
   </table>
-  <div class="cols cols-2 mt">
-    <div class="card c-teal"><h4>ROC AUC</h4><p class="small mb0">Stable when the base rate changes. Good for comparing slices and months.</p></div>
-    <div class="card c-coral"><h4>Average precision</h4><p class="small mb0">The area under the precision-recall curve. It looks at the top of the list, which is where the desk works.</p></div>
-  </div>
+  <p class="lead mt">ROC AUC is stable when the base rate changes: use it to compare slices and months. Average precision looks at the top of the list, where the desk works.</p>
   <aside class="notes"><p>From Lab 3.1. A fraud example makes the ROC trap concrete: with one positive in a thousand, a false-alarm rate of 1% means ten false alarms per true case, and the ROC curve still looks excellent. Today's slices use ROC AUC because the base rate differs between clinics.</p></aside>
 </section>
 
@@ -100,14 +95,27 @@
   <div class="kicker">Which metric</div>
   <h2>The decision picks the metric, not the other way round</h2>
   <table class="t small">
-    <tr><th>The decision</th><th>What matters</th><th>The metric</th></tr>
-    <tr><td>A desk with fixed capacity calls the riskiest patients</td><td>The purity of the top of the list</td><td>Precision at the capacity; average precision</td></tr>
-    <tr><td>Screening: a miss is very costly, a check is cheap</td><td>Finding almost every case</td><td>Recall at an acceptable precision</td></tr>
-    <tr><td>An action is taken when the risk passes a level</td><td>The probabilities themselves</td><td>Calibration, then expected cost</td></tr>
-    <tr><td>Compare a model across groups or months</td><td>Ranking, whatever the base rate</td><td>ROC AUC per group</td></tr>
+    <tr><th>The decision</th><th>The metric</th></tr>
+    <tr><td>A desk with fixed capacity calls the riskiest patients</td><td>Precision at the capacity; average precision</td></tr>
+    <tr><td>Screening: a miss is very costly, a check is cheap</td><td>Recall above a floor, then precision</td></tr>
+    <tr><td>An action is taken when the risk passes a level</td><td>Calibration, then expected cost</td></tr>
+    <tr><td>Compare a model across groups or months</td><td>ROC AUC per group</td></tr>
   </table>
-  <div class="callout tip mt"><b>One ranking metric and one decision metric.</b> Fixed before the models are compared, as on Day 1: average precision and the saving in SAR.</div>
-  <aside class="notes"><p>Accuracy is absent from the table on purpose. It is a fair metric only when the classes are balanced and the two errors cost the same, and almost no real decision has both.</p></aside>
+  <div class="callout tip mt"><b>One ranking metric and one decision metric,</b> fixed before the models are compared: average precision and the saving in SAR.</div>
+  <aside class="notes"><p>Accuracy is absent on purpose. It is fair only when the classes are balanced and the two errors cost the same, and almost no real decision has both.</p></aside>
+</section>
+
+<section class="slide" id="release-gate" data-lo="LO5">
+  <div class="kicker">A gate, not a score</div>
+  <h2>A recall floor and a false-alarm ceiling make a release gate</h2>
+  <table class="t small">
+    <tr><th class="num">Threshold</th><th class="num">No-shows reached (recall)</th><th class="num">Attending patients called</th><th>Gate: recall at least 40%, calls at most 15%</th></tr>
+    <tr><td class="num">0.15</td><td class="num">71.4%</td><td class="num">38%</td><td>Fails: too many needless calls</td></tr>
+    <tr class="hl"><td class="num">0.267</td><td class="num">42.5%</td><td class="num">13.6%</td><td>Passes</td></tr>
+    <tr><td class="num">0.30</td><td class="num">37.3%</td><td class="num">10.7%</td><td>Fails: below the floor</td></tr>
+  </table>
+  <p class="lead mt">With several classes the gate is per class: an average can pass while one class fails.</p>
+  <aside class="notes"><p>Rows 0.15 and 0.30 are computed from the counts of Lab 3.1 (774 needless calls among 7,233 attending patients at 0.30); row 0.267 is from Lab 3.3. The owner sets the floor and the ceiling before the models are compared, from the cost of a miss and the cost of a needless call. A three-class model (attends, cancels ahead, does not come) needs a floor for each class it acts on: a macro average of 0.70 can hide a class at 0.35.</p></aside>
 </section>
 
 <section class="slide" id="capacity-point" data-lo="LO5">
@@ -120,19 +128,18 @@
       <tr class="hl"><td>The boosted model</td><td class="num">38.8%</td><td class="num">49.6%</td><td class="num">SAR 1,361</td></tr>
     </table>
     <ul class="bullets">
-      <li>The top quarter is every probability from 0.225 up</li>
+      <li>The top quarter: every probability from 0.225 up</li>
       <li>A call pays above a hit rate of 26.7%; the list reaches 38.8%</li>
-      <li>The logistic model's curve is almost the same: 0.439 against 0.442</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 3.1, months 17 to 20. This is the moment the bar set on Day 1 is cleared. Half of the no-shows get a call; three calls in ten rescue the slot. The saving is against calling nobody, with the desk's own cost table.</p></aside>
+  <aside class="notes"><p>From Lab 3.1, months 17 to 20. This is the moment the bar set on Day 1 is cleared. The logistic model's curve is almost the same: 0.439 against 0.442 average precision. The saving is against calling nobody, with the desk's own cost table.</p></aside>
 </section>
 
 <section class="slide" id="check-metric" data-lo="LO5">
   <div class="kicker">Checkpoint</div>
   <h2>Compute it from the four counts</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">At a threshold of 0.30 the model flags 1,429 appointments; 655 of them are no-shows. There are 1,755 no-shows in all. What are precision and recall?</p>
+    <p class="lead">At 0.30 the model flags 1,429 appointments; 655 are no-shows. There are 1,755 no-shows in all. What are precision and recall?</p>
     <div class="opts">
       <div class="opt" data-why="Swaps the two denominators: 655 / 1,755 is the share of no-shows found, which is recall">Precision 0.373, recall 0.458</div>
       <div class="opt" data-ok>Precision 0.458, recall 0.373</div>
@@ -157,30 +164,25 @@
   <h2>Calibrated: of the patients given 30%, about 30% do not come</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Ranking asks: are no-shows above the others?</li>
-      <li><b>Calibration</b> asks: does the number itself mean what it says?</li>
-      <li>A model can rank well and still give numbers that are all too high</li>
-      <li>A threshold derived from costs needs the numbers to be true</li>
+      <li>Ranking: are no-shows above the others?</li>
+      <li><b>Calibration</b>: does the number itself mean what it says?</li>
+      <li>A cost-based threshold needs the numbers to be true</li>
     </ul>
-    <div class="card c-teal"><h4>How to look</h4><p class="small mb0">Sort the validation rows by predicted probability, cut them into ten equal groups, and compare the mean prediction of each group with its observed no-show rate.</p></div>
+    <div class="card c-teal"><h4>Calibration by bands</h4><p class="small mb0">Sort by predicted probability, cut into ten equal bands, compare each band's mean prediction with its observed rate.</p></div>
   </div>
-  <aside class="notes"><p>Day 1 gave the break-even: call when the probability is above 0.267. That sentence is meaningless unless 0.267 from the model is a real 26.7%. This session earns the right to use it.</p></aside>
+  <aside class="notes"><p>Day 1 gave the break-even: call above 0.267. That sentence is meaningless unless 0.267 from the model is a real 26.7%. A model can rank well and still give numbers that are all too high. Bands can also be fixed ranges (0 to 0.1, 0.1 to 0.2, ...): equal-count bands keep every band's rate precise.</p></aside>
 </section>
 
 <section class="slide" id="calibration-table" data-lo="LO5">
-  <div class="kicker">The plot, as a table</div>
+  <div class="kicker">The bands, as a table</div>
   <h2>The boosted model's probabilities are close to what happened</h2>
   <table class="t small">
-    <tr><th>Tenth of patients, by risk</th><th class="num">1</th><th class="num">3</th><th class="num">5</th><th class="num">7</th><th class="num">8</th><th class="num">9</th><th class="num">10</th></tr>
+    <tr><th>Band of patients, by risk</th><th class="num">1</th><th class="num">3</th><th class="num">5</th><th class="num">7</th><th class="num">8</th><th class="num">9</th><th class="num">10</th></tr>
     <tr><td>Mean predicted</td><td class="num">0.046</td><td class="num">0.087</td><td class="num">0.126</td><td class="num">0.179</td><td class="num">0.226</td><td class="num">0.311</td><td class="num">0.497</td></tr>
     <tr><td>Observed no-show rate</td><td class="num">0.036</td><td class="num">0.089</td><td class="num">0.164</td><td class="num">0.215</td><td class="num">0.234</td><td class="num">0.306</td><td class="num">0.544</td></tr>
   </table>
-  <ul class="bullets mt">
-    <li>On the plot, a calibrated model lies on the diagonal</li>
-    <li>This one is slightly low in the middle: mean prediction 0.179, observed 0.195</li>
-    <li>The no-show rate rose after the training months, and the model has not caught up</li>
-  </ul>
-  <aside class="notes"><p>From Lab 3.2, months 17 to 20, about 900 rows per group. A boosted model trained on log loss without class weights is usually calibrated on data like its training data. The gap in the middle is drift, the same change seen in Lab 2.3.</p></aside>
+  <p class="lead mt">Slightly low in the middle: mean prediction 0.179, observed 0.195. The rate rose after the training months.</p>
+  <aside class="notes"><p>From Lab 3.2, months 17 to 20, about 900 rows per band. On the plot, a calibrated model lies on the diagonal. A boosted model trained on log loss without class weights is usually calibrated on data like its training data. The gap in the middle is drift, the same change seen in Lab 2.3.</p></aside>
 </section>
 
 <section class="slide" id="class-weights" data-lo="LO5">
@@ -192,16 +194,14 @@
       <tr><td>ROC AUC</td><td class="num">0.737</td><td class="num">0.735</td></tr>
       <tr><td>Mean predicted probability</td><td class="num">0.179</td><td class="num">0.457</td></tr>
       <tr><td>Observed no-show rate</td><td class="num">0.195</td><td class="num">0.195</td></tr>
-      <tr><td>Top tenth: predicted, observed</td><td class="num">0.497, 0.544</td><td class="num">0.804, 0.549</td></tr>
+      <tr><td>Top band: predicted, observed</td><td class="num">0.497, 0.544</td><td class="num">0.804, 0.549</td></tr>
     </table>
     <ul class="bullets">
-      <li>"Balanced" weights tell the model that no-shows are half of the world</li>
-      <li>The order of patients barely changes</li>
-      <li>Every probability is inflated: an average of 46% for a rate of 19.5%</li>
-      <li>The same happens with oversampling</li>
+      <li>"Balanced" weights tell the model no-shows are half the world</li>
+      <li>Same order; every probability inflated. Oversampling does the same</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 3.2. Class weights are often applied "because the data are imbalanced". With a rate of one in five there was nothing to fix, and the cost is a model whose numbers cannot be used in a cost calculation until they are repaired.</p></aside>
+  <aside class="notes"><p>From Lab 3.2. Class weights are often applied "because the data are imbalanced". With a rate of one in five there was nothing to fix, and the cost is a model whose numbers cannot enter a cost calculation until they are repaired.</p></aside>
 </section>
 
 <section class="slide" id="calibrate" data-lo="LO5">
@@ -210,9 +210,9 @@
   <div class="flow">
     <div class="step c-teal"><b>1 · Train</b>The model, on months 1 to 16</div>
     <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Calibrate</b>Fit a map from score to observed rate, on months 17 and 18</div>
+    <div class="step c-cyan"><b>2 · Calibrate</b>A map from score to observed rate, on months 17 and 18</div>
     <div class="arrow">→</div>
-    <div class="step c-coral"><b>3 · Check</b>Score the mapped probabilities on months 19 and 20</div>
+    <div class="step c-coral"><b>3 · Check</b>The mapped probabilities, on months 19 and 20</div>
   </div>
   <table class="t small mt">
     <tr><th>Brier score on months 19 and 20 (lower is better)</th><th class="num"></th></tr>
@@ -221,7 +221,7 @@
     <tr class="hl"><td>Weighted model, calibrated</td><td class="num">0.1369</td></tr>
     <tr><td>Unweighted model, as trained</td><td class="num">0.1366</td></tr>
   </table>
-  <aside class="notes"><p>From Lab 3.2. The Brier score is the mean squared distance between probability and outcome. As trained, the weighted model is worse than saying 19.5% for everyone. Isotonic calibration on two months brings it level with the unweighted model. The map is one more fitted step: it is fitted on rows that neither trained the model nor score it.</p></aside>
+  <aside class="notes"><p>From Lab 3.2. The Brier score is the mean squared distance between probability and outcome. As trained, the weighted model is worse than saying 19.5% for everyone; isotonic calibration on two months brings it level with the unweighted model. The map is one more fitted step, fitted on rows that neither trained the model nor score it.</p></aside>
 </section>
 
 <section class="slide" id="cost-threshold" data-lo="LO5">
@@ -238,67 +238,35 @@
     </div>
     <ul class="bullets">
       <li>Saving per 1,000 appointments, months 19 and 20, calibrated scores</li>
-      <li>Break-even from the cost table: 12 / (0.30 × 150) = 0.267</li>
-      <li>The measured optimum: 0.25, with 20% of patients called</li>
-      <li>Too low a threshold loses money: the calls cost more than they rescue</li>
+      <li>Break-even: 12 / (0.30 × 150) = 0.267; measured optimum 0.25</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 3.2. The agreement between the arithmetic (0.267) and the measured optimum (0.25) is the evidence that the probabilities can be trusted. The curve has flat steps because isotonic calibration gives a small number of distinct values; the lab shows them.</p></aside>
+  <aside class="notes"><p>From Lab 3.2. The agreement between the arithmetic (0.267) and the measured optimum (0.25, 20% of patients called) is the evidence that the probabilities can be trusted. Too low a threshold loses money. The curve has flat steps because isotonic calibration gives few distinct values.</p></aside>
 </section>
 
 <section class="slide" id="threshold-needs-calibration" data-lo="LO5">
   <div class="kicker">The same threshold, the wrong numbers</div>
   <h2>A cost-based threshold on uncalibrated scores calls almost everyone</h2>
   <div class="cols cols-2 mid">
-    <div class="stat center"><div class="big">20%</div><div class="lbl">of patients called at 0.25 on calibrated scores: saving SAR 1,486 per 1,000</div></div>
-    <div class="stat center"><div class="big">84%</div><div class="lbl">called at 0.25 on the weighted model as trained: a loss of SAR 1,578 per 1,000</div></div>
+    <div class="stat center"><div class="big">20%</div><div class="lbl">called at 0.25 on calibrated scores: saving SAR 1,486 per 1,000</div></div>
+    <div class="stat center"><div class="big">84%</div><div class="lbl">called at 0.25 on the weighted model as trained: a loss of SAR 1,578</div></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> The threshold is computed from the cost table and applied to scores that are not probabilities. The ranking was fine; the decision is ruinous.</div>
-  <aside class="notes"><p>From Lab 3.2. Two honest ways to operate: cut at a probability, on calibrated scores; or cut at a capacity (the top quarter), which needs only the ranking and saved SAR 1,385 on the same months. The first adapts to quiet and busy days; the second is robust to miscalibration. Say which one you chose and why.</p></aside>
-</section>
-
-<section class="slide" id="logit-threshold" data-lo="LO5">
-  <div class="kicker">Before the squeeze</div>
-  <h2>A probability threshold applied to raw scores calls the wrong patients</h2>
-  <div class="cols cols-2 mid">
-    <pre class="code" data-file="spot the fault"><code class="language-python">z = pipe.decision_function(X)
-p = pipe.predict_proba(X)[:, 1]
-call_z = z &gt; 0.267
-call_p = p &gt; 0.267</code></pre>
-    <table class="t small">
-      <tr><th>Rule</th><th>Values run</th><th class="num">Called</th><th class="num">Saving</th></tr>
-      <tr><td><code>z &gt; 0.267</code></td><td>-4.46 to 2.06</td><td class="num">2.6%</td><td class="num">SAR 499</td></tr>
-      <tr class="hl"><td><code>p &gt; 0.267</code></td><td>0.011 to 0.887</td><td class="num">17.3%</td><td class="num">SAR 1,373</td></tr>
-    </table>
-  </div>
-  <div class="callout warn mt"><b>The giveaway.</b> <code>decision_function</code> returns the weighted sum before the squeeze, a <b>logit</b>: 96% of these values are negative. A cut at 0.267 on logits is a cut at probability 0.566. Squeeze first, then compare with the break-even.</div>
-  <aside class="notes"><p>Computed by labs/_tools/slide_figures.py: the logistic pipeline trained on months 1 to 16 and scored on months 17 to 20, 8,988 rows; savings per 1,000 appointments with the desk's cost table, against calling nobody. The same trap hides in a boosted library asked for raw scores, in a model exported to another service, or in a column named "score" in a table someone hands you. Check the range before applying any threshold.</p></aside>
-</section>
-
-<section class="slide" id="sigmoid-softmax" data-lo="LO5">
-  <div class="kicker">The squeeze</div>
-  <h2>Sigmoid for two outcomes, softmax for several</h2>
-  <div class="cols cols-2">
-    <div class="card c-teal"><h4>Sigmoid</h4><p class="small mb0">p = 1 / (1 + e<sup>-z</sup>). Logit -1.87 gives 0.134; logit -0.15 gives 0.463. The break-even 0.267 is logit -1.01.</p></div>
-    <div class="card c-cyan"><h4>Softmax</h4><p class="small mb0">Three outcomes: attends, cancels ahead, does not come. Scores 0.30, -1.20, 0.10 give 0.490, 0.109, <b>0.401</b>.</p></div>
-  </div>
-  <div class="callout warn mt"><b>The miss.</b> The raw no-show score 0.10 is under 0.267, so a cut on scores skips a patient whose risk is 40%. Each probability depends on all three scores; compare it only after softmax.</div>
-  <aside class="notes"><p>Sigmoid values are rows of the logistic model on months 17 to 20; the three-outcome scores are an invented example, both computed by labs/_tools/slide_figures.py. With two outcomes, softmax of (0, z) is the sigmoid of z: the same squeeze. Ask: a vendor's file has a column "risk" from -3 to 4. What do you ask before setting any threshold?</p></aside>
+  <div class="callout warn mt"><b>What goes wrong.</b> A threshold from the cost table, applied to scores that are not probabilities.</div>
+  <aside class="notes"><p>From Lab 3.2. Two honest ways to operate: cut at a probability, on calibrated scores; or cut at a capacity (the top quarter), which needs only the ranking and saved SAR 1,385 on the same months. The same trap hides in a raw score before the squeeze (a logit), a vendor's "risk" column, or a model exported to another service: check the range before any threshold. Output layers and logits are AE-202's.</p></aside>
 </section>
 
 <section class="slide" id="operating-note" data-lo="LO5">
   <div class="kicker">What the desk receives</div>
   <h2>An operating note states the cut, its cost and when to revisit it</h2>
-  <div class="card c-teal"><h4>Operating note for Hadir</h4><p class="mb0">Operate at probability 0.25 on calibrated scores, calibrated on the two most recent months with outcomes. On months 19 and 20 this calls 20% of patients, within the desk's capacity, and saves SAR 1,486 per 1,000 appointments against calling nobody. Recalibrate monthly: the no-show rate moves.</p></div>
-  <p class="lead mt">The threshold belongs to the cost table, not to the model: when the patient access manager changes a cost, it moves.</p>
-  <aside class="notes"><p>The note is written by Lab 3.2. Ask: what happens to the threshold if a rescued slot becomes worth SAR 300? Break-even halves to 0.133 and the desk needs more staff. That is a business conversation, held with numbers.</p></aside>
+  <div class="card c-teal"><h4>Operating note for Hadir</h4><p class="mb0">Operate at probability 0.25 on calibrated scores, calibrated on the two most recent months with outcomes. On months 19 and 20 this calls 20% of patients and saves SAR 1,486 per 1,000 appointments against calling nobody. Recalibrate monthly.</p></div>
+  <aside class="notes"><p>Written by Lab 3.2. The threshold belongs to the cost table, not to the model. Ask: what if a rescued slot becomes worth SAR 300? Break-even halves to 0.133 and the desk needs more staff: a business conversation, held with numbers.</p></aside>
 </section>
 
 <section class="slide" id="check-calibration" data-lo="LO5">
   <div class="kicker">Checkpoint</div>
   <h2>What may you still do with this model?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">A model trained with balanced class weights has a ROC AUC of 0.74 and a mean prediction of 0.46, where 19.5% of patients do not come. The desk wants to call everyone above the break-even of 0.267. What do you say?</p>
+    <p class="lead">A model trained with balanced class weights: ROC AUC 0.74, mean prediction 0.46, where 19.5% of patients do not come. The desk wants to call everyone above the break-even of 0.267. What do you say?</p>
     <div class="opts">
       <div class="opt" data-why="Applies a cost-based threshold to inflated scores: most patients would be above 0.267 and the calls would lose money">Go ahead: a ROC AUC of 0.74 shows the model is good</div>
       <div class="opt" data-why="Discards a sound ranking: the order of the patients is intact, only the scale of the numbers is wrong">The model is useless and must be retrained from nothing</div>
@@ -311,7 +279,7 @@ call_p = p &gt; 0.267</code></pre>
 </section>
 
 <section class="slide lab" id="lab-3-2" data-auto="lab" data-lab="3.2">
-  <aside class="notes"><p>Expected numbers are on the previous slides. Typical problems: calibrating and checking on the same months, which always looks perfect; reading the calibration table across rows. The lab reads the supplied predictions for both models. Its operating note is half of the evidence for the fifth course outcome; the other half is the metric table of Lab 3.1.</p></aside>
+  <aside class="notes"><p>Typical problems: calibrating and checking on the same months, which always looks perfect; reading the band table across rows. The lab reads the supplied predictions for both models. Its operating note is half of the evidence for the fifth course outcome; the other half is the metric table of Lab 3.1.</p></aside>
 </section>
 
 <!-- Session 3 -->
@@ -323,14 +291,12 @@ call_p = p &gt; 0.267</code></pre>
   <h2>An average of 0.737 says nothing about any one clinic</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>An overall score is a weighted mean over groups of patients</li>
       <li>A model can be excellent for most and useless for a few</li>
-      <li>The few do not show in the average; they show at the front desk</li>
       <li><b>Error analysis by slice</b> breaks the score down by groups that matter</li>
     </ul>
-    <div class="card c-coral"><h4>At the operating point</h4><p class="small mb0">Threshold 0.267, months 17 to 20: 42.5% of no-shows get a call; 13.6% of attending patients get a needless one. Those are two averages too.</p></div>
+    <div class="card c-coral"><h4>At the operating point</h4><p class="small mb0">Threshold 0.267: 42.5% of no-shows get a call; 13.6% of attending patients a needless one. Two averages too.</p></div>
   </div>
-  <aside class="notes"><p>From Lab 3.3. The question of the session: for whom is 42.5% really 42.5%? Slices are chosen before looking: the units the organisation runs (clinics), the ways patients arrive (channels), and groups that deserve protection (age bands).</p></aside>
+  <aside class="notes"><p>From Lab 3.3. Slices are chosen before looking: the units the organisation runs (clinics), the ways patients arrive (channels), and groups that deserve protection (age bands).</p></aside>
 </section>
 
 <section class="slide" id="slice-table" data-lo="LO6">
@@ -343,8 +309,8 @@ call_p = p &gt; 0.267</code></pre>
     <tr><td>Front desk</td><td class="num">1,107</td><td class="num">84</td><td class="num">7.6%</td><td class="num">33.3%</td><td class="num">4.5%</td><td class="num">0.752</td></tr>
     <tr><td>Referral</td><td class="num">666</td><td class="num">123</td><td class="num">18.5%</td><td class="num">36.6%</td><td class="num">15.3%</td><td class="num">0.680</td></tr>
   </table>
-  <div class="callout tip mt"><b>Three columns answer three questions.</b> Recall: who is missed. False alarms: who is bothered for nothing. ROC AUC: where the ranking itself is weak.</div>
-  <aside class="notes"><p>From Lab 3.3. Recall and false alarms depend on the threshold and on the slice's base rate; ROC AUC does not, which is why it is the column used to find where the model fails. A rate without its count is not a finding: 84 no-shows at the front desk make a recall of 33% a rough number.</p></aside>
+  <div class="callout tip mt"><b>Three columns, three questions.</b> Who is missed; who is bothered for nothing; where the ranking itself is weak.</div>
+  <aside class="notes"><p>From Lab 3.3. Recall and false alarms depend on the threshold and on the slice's base rate; ROC AUC does not, which is why it is the column used to find where the model fails. 84 no-shows at the front desk make a recall of 33% a rough number.</p></aside>
 </section>
 
 <section class="slide" id="clinic-slices" data-lo="LO6">
@@ -358,13 +324,11 @@ call_p = p &gt; 0.267</code></pre>
       <div class="row"><span>TAF-2</span><div class="bar c-coral" style="--w:5%"></div><span class="val">0.515</span></div>
     </div>
     <ul class="bullets">
-      <li>TAF-2: 522 appointments, 103 no-shows, no-show rate 19.7%</li>
-      <li>Its rate is ordinary, and the model's mean prediction there (18.8%) is right</li>
-      <li>The <b>ranking</b> is what fails: 0.515 is close to a coin</li>
-      <li>Recall at TAF-2: 15.5%, against 42.5% overall</li>
+      <li>TAF-2: 522 appointments, rate 19.7%, mean prediction 18.8%: calibrated</li>
+      <li>The <b>ranking</b> fails: recall 15.5% against 42.5% overall</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 3.3. The bars start at 0.5. Nothing in the overall numbers hinted at this, and nothing in the clinic's base rate does either: the model is calibrated on average at TAF-2 and has no idea which of its patients will not come. You met this clinic on Day 1: 63% of its rows have no distance.</p></aside>
+  <aside class="notes"><p>From Lab 3.3. The bars start at 0.5. Nothing in the overall numbers hinted at this, nor in the clinic's base rate: the model is right on average at TAF-2 and has no idea which of its patients will not come. You met this clinic on Day 1: 63% of its rows have no distance.</p></aside>
 </section>
 
 <section class="slide" id="slice-intervals" data-lo="LO6">
@@ -376,12 +340,8 @@ call_p = p &gt; 0.267</code></pre>
     <tr><td>Channel: referral</td><td class="num">666</td><td class="num">0.680</td><td class="num">0.631 to 0.727</td></tr>
     <tr><td>Age band 0 to 17</td><td class="num">1,624</td><td class="num">0.708</td><td class="num">0.675 to 0.739</td></tr>
   </table>
-  <ul class="bullets mt">
-    <li>Overall: 0.737. The interval of the age band contains it; the referral interval just misses it</li>
-    <li>The whole interval of TAF-2 lies far below every other clinic: a real gap</li>
-    <li>The interval is a bootstrap: resample the slice's rows 500 times, rescore each time</li>
-  </ul>
-  <aside class="notes"><p>From Lab 3.3. With twelve clinics, one will always be the worst; the interval tells you whether "worst" means anything. The bootstrap is used here as a tool and explained properly tomorrow morning. With 22 slices examined, expect one or two to look odd by chance: another reason to demand a wide margin.</p></aside>
+  <p class="lead mt">Overall: 0.737. Only TAF-2's whole interval lies far below the rest.</p>
+  <aside class="notes"><p>From Lab 3.3. The interval is a bootstrap: resample the slice's rows 500 times, rescore each time; Day 4 explains it properly. With twelve clinics, one is always the worst; the interval says whether "worst" means anything. With 22 slices examined, expect one or two to look odd by chance.</p></aside>
 </section>
 
 <section class="slide" id="who-is-affected" data-lo="LO6">
@@ -395,28 +355,66 @@ call_p = p &gt; 0.267</code></pre>
       <tr><td>65 and over</td><td class="num">11.2%</td><td class="num">21.8%</td><td class="num">5.6%</td></tr>
     </table>
     <ul class="bullets">
-      <li>The ranking is equally good in each band (0.72 to 0.74)</li>
+      <li>Ranking equally good in each band (0.72 to 0.74)</li>
       <li>One threshold on different base rates gives different error rates</li>
-      <li>A needless reminder is a mild harm; a missed one costs an older patient a visit</li>
-      <li>Whether this is acceptable is a decision for the clinic, made with this table</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 3.3. Do not present this as a defect to fix by code. It is a property of any single threshold on groups with different rates, and it would matter far more if the action were a penalty in place of a courtesy call. The SDAIA AI Ethics Principles name fairness; this table is how an engineer makes the question concrete for the people who must answer it.</p></aside>
+  <aside class="notes"><p>From Lab 3.3. Not a defect to fix by code: a property of any single threshold on groups with different rates, which would matter far more if the action were a penalty. Whether it is acceptable is the clinic's decision, made with this table. The SDAIA AI Ethics Principles name fairness; a left-out attribute can still be carried by a proxy such as the district, which the stretch of Lab 3.3 checks, with the data protection officer's agreement to keep the attribute for audits under the Personal Data Protection Law.</p></aside>
 </section>
 
-<section class="slide" id="proxy" data-lo="LO6">
-  <div class="kicker">Left out, and still present?</div>
-  <h2>Dropping a column does not drop what it carries</h2>
+<section class="slide" id="representative" data-lo="LO6">
+  <div class="kicker">Rows like the rows at use</div>
+  <h2>A score is an average over the rows you hold, in their proportions</h2>
+  <table class="t small">
+    <tr><th>Share of rows</th><th class="num">Months 1-16</th><th class="num">17-20</th><th class="num">21-24</th></tr>
+    <tr><td>Booked in the app</td><td class="num">42.2%</td><td class="num">52.5%</td><td class="num">54.9%</td></tr>
+    <tr class="hl"><td>A patient's first appointment</td><td class="num">28.9%</td><td class="num">7.3%</td><td class="num">4.9%</td></tr>
+    <tr><td>Aged 65 and over</td><td class="num">16.1%</td><td class="num">16.4%</td><td class="num">16.9%</td></tr>
+  </table>
+  <p class="lead mt">The training months hold six times more first appointments than use. Report slices, or weight to the mix at use.</p>
+  <aside class="notes"><p>Computed by labs/_tools/slide_figures.py from the appointments table, by month block. The export starts in month 1, so every patient's first appearance falls early: an artefact of the window, not of the clinics. A model's average score over months 1 to 16 is dominated by patients with no history, the hardest rows; over months 17 to 20 they are rare. The same check applies to any sample: an audit drawn as 50 rows per clinic over-represents small clinics, which matters in the next session.</p></aside>
+</section>
+
+<section class="slide" id="two-suspects" data-lo="LO6">
+  <div class="kicker">From a slice to a hypothesis</div>
+  <h2>A failing slice is a question: two suspects at TAF-2</h2>
   <div class="cols cols-2">
-    <ul class="bullets">
-      <li><code>nationality_group</code> was left out on Day 1</li>
-      <li><code>district</code> stayed: could it stand in for the dropped column?</li>
-      <li>A <b>proxy</b> is a feature from which a protected attribute can be guessed</li>
-    </ul>
-    <div class="card c-purple"><h4>In this data</h4><p class="small mb0">Spread of one group's share across districts: 0.119. With the group shuffled: 0.085. The district carries a little of it, not much.</p></div>
+    <div class="card c-cyan"><h4>Suspect A: missing distance</h4><p class="small mb0">64% of its rows have no <code>distance_km</code>, against 6% elsewhere.</p></div>
+    <div class="card c-coral"><h4>Suspect B: the hour of the slot</h4><p class="small mb0">TAF-2: 47.6% no-shows before 10, 7.1% at midday, 37.4% from 19 on. Elsewhere: 18% at every hour. The model was never given the hour.</p></div>
   </div>
-  <div class="callout note mt"><b>Auditing needs the attribute you do not model with.</b> Agree with the data protection officer who may use it.</div>
-  <aside class="notes"><p>The check, which is the stretch item of Lab 3.3: how far does the share of one group vary across districts, compared with the same after shuffling the group? The protected column is used for the audit only. The synthetic data were not built with a strong proxy, and the slide says so honestly. In real cities the district often predicts nationality or income very well. The habit is the check, and the conversation with the data protection officer about keeping the attribute for audits under the Personal Data Protection Law.</p></aside>
+  <div class="callout warn mt"><b>What goes wrong.</b> A bigger model on the whole table. The failure is local: change one thing, then score every slice again.</div>
+  <aside class="notes"><p>From Lab 3.3. In the story, TAF-2 serves a district of shift workers. Suspect A is the obvious one, noticed on Day 1: exactly why it is tested and not assumed. The discipline is the leakage audit's, pointed the other way: there we removed, here we add.</p></aside>
+</section>
+
+<section class="slide" id="change-b" data-lo="LO6">
+  <div class="kicker">One change at a time</div>
+  <h2>The obvious suspect is not the cause; the missing column is</h2>
+  <div class="cols cols-2 mid">
+    <div class="bars">
+      <div class="row"><span>TAF-2, unchanged</span><div class="bar c-coral" style="--w:5%"></div><span class="val">0.515</span></div>
+      <div class="row"><span>A: distance filled</span><div class="bar c-amber" style="--w:24%"></div><span class="val">0.562</span></div>
+      <div class="row"><span>B: slot hour added</span><div class="bar c-teal" style="--w:84%"></div><span class="val">0.718</span></div>
+    </div>
+    <ul class="bullets">
+      <li>A stays inside TAF-2's interval (0.449 to 0.576): dropped</li>
+      <li>B: +0.203, far outside it; overall 0.737 to 0.744</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>From Lab 3.3, ROC AUC; the bars start at 0.5. Change A fills distance with the district median, learnt inside the pipeline. A change that does not help is not kept "because it cannot hurt". The hour matters in one clinic only, so its effect is an interaction: trees can split on "TAF-2 and an early slot", a linear model with the same column gains nothing. This is where the boosted model earns its place.</p></aside>
+</section>
+
+<section class="slide" id="every-slice" data-lo="LO6">
+  <div class="kicker">Before keeping a change</div>
+  <h2>A fix is reported on every slice, not only its target</h2>
+  <table class="t small">
+    <tr><th>Slice</th><th class="num">Before</th><th class="num">Change B</th><th class="num">After</th></tr>
+    <tr class="hl"><td>Clinic TAF-2</td><td class="num">0.515</td><td class="num">+0.203</td><td class="num">0.718</td></tr>
+    <tr><td>Age band 0 to 17</td><td class="num">0.708</td><td class="num">+0.012</td><td class="num">0.720</td></tr>
+    <tr><td>Clinic JED-1</td><td class="num">0.721</td><td class="num">-0.004</td><td class="num">0.716</td></tr>
+    <tr><td>Clinic RYD-4</td><td class="num">0.714</td><td class="num">-0.004</td><td class="num">0.710</td></tr>
+  </table>
+  <p class="lead mt">22 slices; the largest fall is 0.004. Saving at capacity: SAR 1,361 becomes SAR 1,536 per 1,000.</p>
+  <aside class="notes"><p>From Lab 3.3, four of the 22 rows. A fix for one group can be paid for by another, and only the full table shows it. The rule in the lab: keep a change only if no slice loses more than 0.02. The fix report states the limit honestly: the hypothesis was formed and tested on the same four months; Day 4's paired comparison checks it over five folds. From here on the course's models include the hour: U.WITH_HOUR. Referrals stay a known limit in the model card.</p></aside>
 </section>
 
 <section class="slide" id="check-slices" data-lo="LO6">
@@ -432,124 +430,115 @@ call_p = p &gt; 0.267</code></pre>
     </div>
     <div class="callout tip why"><b>Why.</b> A failure is a gap whose whole interval lies below the others. A wide interval asks for more rows.</div>
   </div>
-  <aside class="notes"><p>Answer: the first option. Q is TAF-2 and R is the youngest age band, from the lab; P is invented to show a slice too small to judge.</p></aside>
+  <aside class="notes"><p>Answer: the first option. Q is TAF-2 and R the youngest age band; P is invented to show a slice too small to judge.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-3" data-auto="lab" data-lab="3.3">
-  <aside class="notes"><p>The lab reads the supplied predictions and builds the slice function once; the three families reuse it. Typical problems: a slice with no no-show breaks the ROC AUC (the function returns a missing value, on purpose); sorting by recall and naming the wrong slice. The error table it writes opens Lab 3.4, which also has a supplied copy.</p></aside>
+  <aside class="notes"><p>The lab reads the supplied predictions and builds the slice function once; the three families reuse it. Then it refits the boosted model three times to test the two changes: about a minute in full mode. Typical problems: a slice with no no-show breaks the ROC AUC (the function returns a missing value, on purpose); applying both changes together and being unable to say which one worked. The error table and the fix report are the evidence for the sixth course outcome.</p></aside>
 </section>
 
 <!-- Session 4 -->
 
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" id="from-slice-to-hypothesis" data-lo="LO6">
-  <div class="kicker">After the table</div>
-  <h2>A failing slice is a question; a hypothesis makes it testable</h2>
-  <div class="flow">
-    <div class="step c-teal"><b>1 · Look</b>What is different about the rows of the slice?</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Suppose</b>"The model fails here because it lacks X"</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>3 · Change one thing</b>Give it X, refit, score every slice again</div>
-  </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> Trying a bigger model on the whole table. The failure is local; more capacity everywhere moves the average and leaves the slice where it was.</div>
-  <aside class="notes"><p>The discipline of this session is "one change at a time, measured everywhere". It is the same discipline as the leakage audit of yesterday, pointed the other way: there we removed, here we add.</p></aside>
-</section>
-
-<section class="slide" id="two-suspects" data-lo="LO6">
-  <div class="kicker">Looking at TAF-2</div>
-  <h2>Two things are different at TAF-2</h2>
-  <div class="cols cols-2">
-    <div class="card c-cyan"><h4>Suspect A: missing distance</h4><p class="small mb0">64% of its rows have no <code>distance_km</code>, against 6% elsewhere. The model may be missing a signal it uses in every other clinic.</p></div>
-    <div class="card c-coral"><h4>Suspect B: the hour of the slot</h4><p class="small mb0">No-show rate by slot hour, TAF-2: 47.6% before 10, 7.1% in the middle of the day, 37.4% from 19 on. Elsewhere: 18% at every hour.</p></div>
-  </div>
-  <p class="lead mt">The model has never been given the hour: it was left out of the feature list on Day 1.</p>
-  <aside class="notes"><p>From Lab 3.4. In the story, TAF-2 serves a district of shift workers. Suspect A is the obvious one, since it was noticed first, on Day 1. That is exactly why it is tested and not assumed.</p></aside>
-</section>
-
-<section class="slide" id="change-a" data-lo="LO6">
-  <div class="kicker">Change A</div>
-  <h2>The obvious suspect is tested first, and it is not the cause</h2>
+<section class="slide" id="label-is-a-rule" data-lo="LO6">
+  <div class="kicker">The other half of every score</div>
+  <h2>A label is a rule someone applied, and rules are applied unevenly</h2>
   <div class="cols cols-2 mid">
-    <div class="bars">
-      <div class="row"><span>TAF-2, unchanged</span><div class="bar c-coral" style="--w:5%"></div><span class="val">0.515</span></div>
-      <div class="row"><span>TAF-2, distance filled</span><div class="bar c-amber" style="--w:24%"></div><span class="val">0.562</span></div>
-      <div class="row"><span>Overall, distance filled</span><div class="bar c-navy" style="--w:92%"></div><span class="val">0.739</span></div>
-    </div>
+    <table class="t small">
+      <tr><th>What happened (600 audited rows)</th><th class="num">Rows</th><th class="num">Recorded as no-show</th></tr>
+      <tr><td>Attended</td><td class="num">470</td><td class="num">0</td></tr>
+      <tr><td>No contact</td><td class="num">85</td><td class="num">85</td></tr>
+      <tr class="hl"><td>Cancelled late</td><td class="num">32</td><td class="num">16</td></tr>
+      <tr class="hl"><td>Arrived too late, rebooked</td><td class="num">13</td><td class="num">12</td></tr>
+    </table>
     <ul class="bullets">
-      <li>Missing distance is filled with the median of the patient's district</li>
-      <li>After the fill, 1% of the clinic's rows still lack it</li>
-      <li>TAF-2 moves from 0.515 to 0.562: inside its own interval of 0.449 to 0.576</li>
-      <li>Verdict: no measurable effect; the change is dropped</li>
+      <li>The two highlighted events are coded both ways</li>
+      <li>Every score so far was measured against these labels</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 3.4. The bars start at 0.5. A plausible story and a real data defect, and still not the cause. The district medians are learnt from training rows inside the pipeline, like every other statistic. Note the word "dropped": a change that does not help is not kept "because it cannot hurt".</p></aside>
+  <aside class="notes"><p>From Lab 3.4, data/label_audit.csv: 50 rows per clinic from months 17 to 20, with the event reconstructed from the desk register. A model cannot be more right than its labels; an evaluation cannot be more precise than them either. The audit sample is 50 per clinic, so small clinics are over-represented: weight by clinic size before quoting an overall error rate.</p></aside>
 </section>
 
-<section class="slide" id="change-b" data-lo="LO6">
-  <div class="kicker">Change B</div>
-  <h2>One column the model was never given repairs the slice</h2>
+<section class="slide" id="kappa" data-lo="LO6">
+  <div class="kicker">Agreement beyond chance</div>
+  <h2>Two coders agree on 91.8% of rows; kappa says that is only 0.74</h2>
   <div class="cols cols-2 mid">
-    <div class="bars">
-      <div class="row"><span>TAF-2, unchanged</span><div class="bar c-coral" style="--w:5%"></div><span class="val">0.515</span></div>
-      <div class="row"><span>TAF-2, with the slot hour</span><div class="bar c-teal" style="--w:84%"></div><span class="val">0.718</span></div>
-      <div class="row"><span>Overall, with the slot hour</span><div class="bar c-navy" style="--w:94%"></div><span class="val">0.744</span></div>
-    </div>
+    <table class="t small">
+      <tr><th>Coder A \ Coder B</th><th class="num">Attended</th><th class="num">No-show</th></tr>
+      <tr><td>Attended</td><td class="num">458</td><td class="num">22</td></tr>
+      <tr><td>No-show</td><td class="num">27</td><td class="num">93</td></tr>
+    </table>
     <ul class="bullets">
-      <li><code>hour</code> joins the numeric features; nothing else changes</li>
-      <li>TAF-2: +0.203, far outside its interval</li>
-      <li>The trees can now split on "TAF-2 and an early or late slot"</li>
-      <li>A linear model with the same column gains nothing: it cannot combine the two</li>
+      <li>Observed: (458 + 93) / 600 = 0.918</li>
+      <li>Chance: 0.80 × 0.808 + 0.20 × 0.192 = 0.685</li>
+      <li>Kappa: (0.918 − 0.685) / (1 − 0.685) = <b>0.741</b></li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 3.4. The bars start at 0.5. The hour matters in one clinic only, so its effect is an interaction: this is where the boosted model earns its place over the logistic one, after two days in which they were level.</p></aside>
+  <aside class="notes"><p>From Lab 3.4, the old guideline. Cohen's kappa: the share of the possible agreement beyond chance that the coders reached. Chance agreement is high because most rows are easy "attended" rows: two coders who guessed with these rates would already agree 68.5% of the time. Rough reading, not a law: below 0.6 the label is a matter of opinion; above 0.8 it is usable for training and evaluation.</p></aside>
 </section>
 
-<section class="slide" id="every-slice" data-lo="LO6">
-  <div class="kicker">Before keeping a change</div>
-  <h2>A fix is reported on every slice, not only the one it was aimed at</h2>
-  <table class="t small">
-    <tr><th>Slice</th><th class="num">Before</th><th class="num">Change B</th><th class="num">After</th></tr>
-    <tr class="hl"><td>Clinic TAF-2</td><td class="num">0.515</td><td class="num">+0.203</td><td class="num">0.718</td></tr>
-    <tr><td>Age band 0 to 17</td><td class="num">0.708</td><td class="num">+0.012</td><td class="num">0.720</td></tr>
-    <tr><td>Channel: referral</td><td class="num">0.680</td><td class="num">0.000</td><td class="num">0.681</td></tr>
-    <tr><td>Clinic JED-1</td><td class="num">0.721</td><td class="num">-0.004</td><td class="num">0.716</td></tr>
-    <tr><td>Clinic RYD-4</td><td class="num">0.714</td><td class="num">-0.004</td><td class="num">0.710</td></tr>
-  </table>
-  <ul class="bullets mt">
-    <li>22 slices checked; the largest fall is 0.004</li>
-    <li>Saving when the desk calls the top quarter: SAR 1,361 becomes SAR 1,536 per 1,000</li>
-  </ul>
-  <aside class="notes"><p>From Lab 3.4, ROC AUC, five of the 22 rows. A fix for one group can be paid for by another, and only the full table shows it. Here nothing is paid. The rule in the lab: keep a change only if no slice loses more than 0.02.</p></aside>
+<section class="slide" id="where-coders-part" data-lo="LO6">
+  <div class="kicker">Where they part</div>
+  <h2>Disagreement sits in two kinds of event; a written rule removes it</h2>
+  <div class="cols cols-2 mid">
+    <div class="bars">
+      <div class="row"><span>Cancelled late</span><div class="bar c-coral" style="--w:75%"></div><span class="val">75%</span></div>
+      <div class="row"><span>Arrived late, rebooked</span><div class="bar c-coral" style="--w:69%"></div><span class="val">69%</span></div>
+      <div class="row"><span>Attended</span><div class="bar c-teal" style="--w:3%"></div><span class="val">3%</span></div>
+      <div class="row"><span>No contact</span><div class="bar c-teal" style="--w:1%"></div><span class="val">1%</span></div>
+    </div>
+    <div class="card c-teal"><h4>The written rule</h4><p class="small mb0">A no-show is a slot lost without two hours' notice. Same 600 rows, recoded: agreement 99.0%, kappa <b>0.971</b>.</p></div>
+  </div>
+  <aside class="notes"><p>From Lab 3.4: the share of rows of each event on which the two coders disagreed under the old guideline. Agreement is a property of the guideline, not of the coders: fix the definition before blaming the people applying it.</p></aside>
 </section>
 
-<section class="slide" id="fix-report" data-lo="LO6">
+<section class="slide" id="noise-ceiling" data-lo="LO6">
+  <div class="kicker">The noise ceiling</div>
+  <h2>Two desks record late cancellations as attended: a perfect model scores 0.869</h2>
+  <div class="cols cols-2 mid">
+    <table class="t small">
+      <tr><th>Scored against</th><th class="num">Rows</th><th class="num">ROC AUC, recorded</th><th class="num">ROC AUC, adjudicated</th></tr>
+      <tr class="hl"><td>The two desks</td><td class="num">100</td><td class="num">0.745</td><td class="num">0.702</td></tr>
+      <tr><td>The other ten clinics</td><td class="num">500</td><td class="num">0.746</td><td class="num">0.745</td></tr>
+    </table>
+    <ul class="bullets">
+      <li>17 of 600 recorded labels differ from the adjudicated event</li>
+      <li>A model that knew every true event: precision 0.869, recall 1.0 on the recorded labels</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>From Lab 3.4. The noise ceiling: the best score any model can show against labels with this much error. At the two desks the model scores better against the wrong labels than against what happened: it has learnt their recording habit. 100 rows give a wide interval, so the gap is a reason to relabel and recheck, not a measured loss. Northcutt and colleagues found label errors in the test sets of widely used benchmarks.</p></aside>
+</section>
+
+<section class="slide" id="label-note" data-lo="LO6">
   <div class="kicker">What you hand over</div>
-  <h2>The fix report says what was tried, what was kept and what is not yet known</h2>
-  <div class="card c-teal"><h4>Fix report for TAF-2</h4><p class="small mb0"><b>Target:</b> TAF-2, ROC AUC 0.515. <b>Change A,</b> distance filled from the district: 0.562 at TAF-2, inside the noise; dropped. <b>Change B,</b> slot hour added: 0.718 at TAF-2; overall 0.737 to 0.744; largest fall in any other slice 0.004; kept. <b>Limit:</b> measured once, on months 17 to 20.</p></div>
-  <div class="callout note mt"><b>The limit is honest.</b> The hypothesis was formed and tested on the same four months. Tomorrow's paired comparison checks the change over the five folds.</div>
-  <aside class="notes"><p>The error table of Lab 3.3 and this report are the evidence for the sixth course outcome. From here on the course's models include the hour: U.WITH_HOUR. The remaining weak slice, referrals, is left as it is and goes into the model card as a known limit.</p></aside>
+  <h2>A label note: the rule, the relabelling and the check</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Rule</h4><p class="small mb0">A slot lost without two hours' notice. Earlier cancellations leave the population.</p></div>
+    <div class="card c-cyan"><h4>Relabel</h4><p class="small mb0">Every row of the two desks, from the register's cancellation time. No other clinic changes.</p></div>
+    <div class="card c-coral"><h4>Check</h4><p class="small mb0">A fresh sample of 50 rows per clinic, two coders: kappa at least 0.9. Retrain; report every slice again.</p></div>
+  </div>
+  <aside class="notes"><p>Written by Lab 3.4; with the agreement figures it is the label evidence for the sixth course outcome. Relabel the training rows as well as the validation rows: a model trained on the desks' habit keeps it. Do not relabel only the rows the model gets "wrong": that bends the labels towards the model.</p></aside>
 </section>
 
-<section class="slide" id="check-fix" data-lo="LO6">
+<section class="slide" id="check-kappa" data-lo="LO6">
   <div class="kicker">Checkpoint</div>
-  <h2>Do you keep this change?</h2>
+  <h2>Compute kappa</h2>
   <div class="quiz" data-type="single" data-lo="LO6">
-    <p class="lead">A change aimed at one clinic lifts its ROC AUC from 0.52 to 0.70. Overall the score rises by 0.004. For patients aged 65 and over it falls from 0.725 to 0.650. What do you report?</p>
+    <p class="lead">Two reviewers label 200 support tickets as urgent or not. Both urgent: 30. Both not: 140. Only A urgent: 10. Only B urgent: 20. What is Cohen's kappa?</p>
     <div class="opts">
-      <div class="opt" data-why="Reads the target slice and the average only: the fall for older patients is hidden by both">Keep it: the target slice and the overall score both improved</div>
-      <div class="opt" data-why="Lets the average decide: a gain of 0.004 overall is compatible with a serious loss for one group">Keep it: what matters is that the overall score did not fall</div>
-      <div class="opt" data-ok>Not yet: report the fall for older patients and look for its cause before deciding</div>
-      <div class="opt" data-why="Drops the evidence with the change: the gain at the clinic is real and the report must say so">Drop it and do not mention it: it harmed a slice</div>
+      <div class="opt" data-why="Reports the raw agreement, 170 / 200: it ignores the agreement two reviewers would reach by chance">0.85</div>
+      <div class="opt" data-ok>0.57</div>
+      <div class="opt" data-why="Reports the chance agreement, 0.2 × 0.25 + 0.8 × 0.75, not the agreement beyond it">0.65</div>
+      <div class="opt" data-why="Subtracts chance from observed but does not divide by the agreement that was possible beyond chance, 1 − 0.65">0.20</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A gain for one group paid for by another is a decision for the owner, made with the full table.</div>
+    <div class="callout tip why"><b>Why.</b> Observed 0.85; chance 0.2 × 0.25 + 0.8 × 0.75 = 0.65; kappa (0.85 − 0.65) / 0.35 = 0.57.</div>
   </div>
-  <aside class="notes"><p>Answer: the third option. The numbers are invented for the question; in the lab no slice loses more than 0.004.</p></aside>
+  <aside class="notes"><p>Answer: the second option. Paper first. Ask: would you train on these labels? At 0.57, not before the guideline is written down.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-4" data-auto="lab" data-lab="3.4">
-  <aside class="notes"><p>The lab starts from the supplied error table (data/slice_errors.csv), not from the participant's own Lab 3.3, so everyone tests the same slice. It refits the boosted model three times: about a minute in full mode. Typical problem: applying both changes together and being unable to say which one worked. AI-tutor: an assistant may explain a call; the hypothesis and the verdict are the participant's.</p></aside>
+  <aside class="notes"><p>The lab reads data/label_audit.csv and the supplied predictions; nothing is refitted, so it runs in seconds. Typical problems: computing chance agreement from one coder's rates only; reading a gap on 100 rows as a measured loss. The stretch asks how many audit rows a kappa of 0.8 would need for a usable interval.</p></aside>
 </section>
 
 <!-- Close -->
@@ -558,19 +547,19 @@ call_p = p &gt; 0.267</code></pre>
   <div class="kicker">Day 3</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>The decision picks the metric</h4><p class="small mb0">Four counts, two ratios, one threshold. At the desk's capacity 38.8% of calls hit: the SAR 321 loss of Day 1 became a saving of SAR 1,361.</p></div>
-    <div class="card c-cyan"><h4>Probabilities must be true</h4><p class="small mb0">A threshold from the cost table works on calibrated scores only: 20% of patients called, against 84% on inflated ones.</p></div>
-    <div class="card c-coral"><h4>Averages hide groups</h4><p class="small mb0">0.737 overall, 0.515 at one clinic. The obvious cause was wrong; one missing column was right, and it was checked on every slice.</p></div>
+    <div class="card c-teal"><h4>The decision picks the metric</h4><p class="small mb0">Four counts, a gate, one threshold. At capacity, 38.8% of calls hit; on calibrated scores the cost-based cut saves SAR 1,486 per 1,000.</p></div>
+    <div class="card c-cyan"><h4>Averages hide groups</h4><p class="small mb0">0.737 overall, 0.515 at one clinic. The obvious cause was wrong; one missing column was right, checked on every slice.</p></div>
+    <div class="card c-coral"><h4>Labels are measured too</h4><p class="small mb0">Kappa 0.74 became 0.97 with a written rule; two desks cap what any model can show.</p></div>
   </div>
-  <aside class="notes"><p>Ask: which slices would you cut by in your own project, before looking at any result?</p></aside>
+  <aside class="notes"><p>Ask: which slices would you cut by in your own project, and who wrote the definition of your label?</p></aside>
 </section>
 
 <section class="slide dark" id="next">
   <div class="kicker">Next</div>
-  <h1>Day 4 · Compare and report</h1>
-  <p class="lead">Is the boosted model with the hour really better than the logistic baseline, or did four months flatter it? Tomorrow puts an interval on the difference.</p>
+  <h1>Day 4 · Compare, adopt and report</h1>
+  <p class="lead">Is the boosted model with the hour really better, would a tool or a vendor do better, and how is a challenger tried in use without fooling ourselves?</p>
   <ul class="bullets">
-    <li>Keep <code>artifacts/</code>: the fix report is tomorrow's hypothesis</li>
+    <li>Keep <code>artifacts/</code>: the fix report and the label note go into the model card</li>
     <li>Read the three capstone briefs in <code>labs/capstone/README.md</code>; you choose one tomorrow</li>
   </ul>
   <aside class="notes"><p>Lab 4.1 reads supplied out-of-fold predictions that already include the slot hour, so the fix report is context, not an input. Anyone who wants a public dataset for the capstone should bring it tomorrow for approval.</p></aside>

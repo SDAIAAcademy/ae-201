@@ -8,40 +8,25 @@
   <div class="kicker">The course</div>
   <h2>Four days from a desk's question to a result anyone can re-run</h2>
   <div class="ladder" style="--n:4">
-    <div class="rung c-teal on"><b>Frame and prepare</b>Decision, baseline, pipeline, history<small>Day 1</small></div>
-    <div class="rung c-cyan off"><b>Models and validation</b>Linear, boosted, three schemes, leaks<small>Day 2</small></div>
-    <div class="rung c-coral off"><b>Metrics and errors</b>Curves, calibration, threshold, slices<small>Day 3</small></div>
-    <div class="rung c-purple off"><b>Compare and report</b>Intervals, nested search, model card<small>Day 4</small></div>
+    <div class="rung c-teal on"><b>Frame and prepare</b>Decision, task type, baseline, pipeline, history<small>Day 1</small></div>
+    <div class="rung c-cyan off"><b>Models and validation</b>Linear, boosted, honest search, schemes, leaks<small>Day 2</small></div>
+    <div class="rung c-coral off"><b>Metrics, errors and labels</b>Curves, calibration, slices, label agreement<small>Day 3</small></div>
+    <div class="rung c-purple off"><b>Compare, adopt and report</b>Intervals, challengers, use, model card<small>Day 4</small></div>
   </div>
   <p class="lead mt">Day 5 is yours: a prediction project on another dataset, defended live.</p>
-  <aside class="notes"><p>FN-105 showed each of these ideas once on 5,000 tickets. Here they become engineering habits on 60,000 appointments, with a pipeline, a validation scheme and a comparison you can defend.</p></aside>
+  <aside class="notes"><p>FN-105 showed each of these ideas once on 5,000 tickets. Here they become habits on 60,000 appointments, with a pipeline, a validation scheme and a comparison you can defend. The course serves both the AI Engineering and the Data Science paths: engineers will recognise the serving questions, analysts the statistical ones, and every model needs both.</p></aside>
 </section>
 
 <section class="slide" id="case-rayhan">
   <div class="kicker">The case study</div>
   <h2>Rayhan Family Clinics wants to know whom to remind</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>The network</h4><p class="small mb0">A fictional private network: 12 family clinics in Riyadh, Jeddah, Dammam and Taif. 60,000 synthetic appointments over 24 months, 12,164 patients.</p></div>
-    <div class="card c-coral"><h4>The problem</h4><p class="small mb0">One appointment in six is missed without notice. An empty slot costs SAR 150. The reminder-call desk can reach about a quarter of tomorrow's patients.</p></div>
-    <div class="card c-purple"><h4>The model</h4><p class="small mb0">Hadir ranks tomorrow's appointments by the risk of a no-show. You are the machine learning engineer who builds it and has to defend its numbers.</p></div>
+    <div class="card c-teal"><h4>The network</h4><p class="small mb0">A fictional network of 12 family clinics in four cities. 60,000 synthetic appointments over 24 months.</p></div>
+    <div class="card c-coral"><h4>The problem</h4><p class="small mb0">One appointment in six is missed without notice. The reminder desk can call about a quarter of tomorrow's patients.</p></div>
+    <div class="card c-purple"><h4>The model</h4><p class="small mb0">Hadir ranks tomorrow's appointments by the risk of a no-show. You build it and defend its numbers.</p></div>
   </div>
-  <div class="callout note mt"><b>Synthetic, and treated as sensitive.</b> No row describes a real person. The data are modelled on health appointments, so every lab handles them as if they were.</div>
-  <aside class="notes"><p>People you will meet, by role: the medical director decides whether Hadir goes live. The patient access manager runs the reminder-call desk and owns the cost table. The data protection officer signs the framing sheet. The operations analyst wrote the first notebook, which scored far too well; you audit it on Day 2.</p></aside>
-</section>
-
-<section class="slide" id="setup-check">
-  <div class="kicker">Before session 1</div>
-  <h2>One notebook proves your setup</h2>
-  <div class="cols cols-2">
-    <ul class="bullets">
-      <li><b>In Colab:</b> open <code>00_setup_check.ipynb</code> from the course page and run all cells</li>
-      <li><b>On a laptop:</b> in <code>labs/</code>, run <code>uv sync</code>, then <code>uv run jupyter lab</code></li>
-      <li>It imports every library, reads the appointments and prints eight check marks</li>
-      <li>No key, no graphics processor, no model download: a laptop processor is enough</li>
-    </ul>
-    <div class="card c-teal"><h4>The pre-work</h4><p class="small mb0"><code>00_prework_dataframes.ipynb</code>: two hours on filtering, grouping, joining and plotting, with ten self-check questions. The supervised entry quiz follows it.</p></div>
-  </div>
-  <aside class="notes"><p>Give the room five minutes. The usual failure on a laptop is an old Python: uv installs the right one by itself, so the fix is to run uv sync again. In Colab the first cell clones the repository; a blocked network shows there.</p></aside>
+  <div class="callout note mt"><b>Synthetic, and treated as sensitive.</b> No row describes a real person; every lab handles the data as health data.</div>
+  <aside class="notes"><p>People you will meet, by role: the medical director decides whether Hadir goes live. The patient access manager runs the reminder-call desk and owns the cost table. The data protection officer signs the framing sheet. The operations analyst wrote the first notebook, which scored far too well; you audit it on Day 2. Setup: everyone ran 00_setup_check.ipynb with the pre-work (Colab, or uv sync then uv run jupyter lab on a laptop). Give five minutes to anyone whose check failed; the usual cause on a laptop is an old Python, which uv sync fixes.</p></aside>
 </section>
 
 <!-- Session 1 -->
@@ -54,11 +39,11 @@
   <div class="flow">
     <div class="step c-teal"><b>1 · The decision</b>Whom does the desk call this evening?</div>
     <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · The prediction</b>How likely is each of tomorrow's patients not to come?</div>
+    <div class="step c-cyan"><b>2 · The prediction</b>How likely is each patient not to come?</div>
     <div class="arrow">→</div>
     <div class="step c-coral"><b>3 · The data</b>What is known about each appointment this evening?</div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> Teams start at step 3: "we have a table, let us predict a column". The model then answers a question nobody asked, at a moment nobody decides anything.</div>
+  <div class="callout warn mt"><b>What goes wrong.</b> Teams start at step 3 and predict a column. The model answers a question nobody asked.</div>
   <aside class="notes"><p>Ask the room: what would the desk do differently with a perfect prediction? If the answer is "nothing", there is no project. Here the answer is concrete: a different call list.</p></aside>
 </section>
 
@@ -66,40 +51,25 @@
   <div class="kicker">The framing</div>
   <h2>Three lines fix the task before any code</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Target</h4><p class="small mb0">What is predicted, as a column: <code>no_show</code>, 1 when the patient did not come and did not cancel.</p></div>
-    <div class="card c-cyan"><h4>Unit</h4><p class="small mb0">What one row is: one appointment. Not one patient: the same patient is a safe bet on Sunday and a risk on Thursday.</p></div>
-    <div class="card c-coral"><h4>Moment</h4><p class="small mb0">When the prediction is made: the evening before, when the call list is built. Everything the model reads must exist by then.</p></div>
+    <div class="card c-teal"><h4>Target</h4><p class="small mb0"><code>no_show</code>: 1 when the patient did not come and did not cancel.</p></div>
+    <div class="card c-cyan"><h4>Unit</h4><p class="small mb0">One appointment, not one patient: the same patient is safe on Sunday and a risk on Thursday.</p></div>
+    <div class="card c-coral"><h4>Moment</h4><p class="small mb0">The evening before, when the call list is built. Everything the model reads must exist by then.</p></div>
   </div>
-  <p class="lead mt">Change any of the three and you have a different project with different data.</p>
+  <p class="lead mt">Change any of the three and you have a different project.</p>
   <aside class="notes"><p>Walk the alternatives. At booking: less is known and the desk does not act then. At check-in: nothing is left to decide. Per patient: fine for a loyalty programme, wrong for a call list.</p></aside>
 </section>
 
 <section class="slide" id="known-at-the-moment" data-lo="LO1 LO4">
   <div class="kicker">The moment decides the columns</div>
-  <h2>Every column has a time at which it starts to exist</h2>
+  <h2>Every column starts to exist at some time</h2>
   <table class="t small">
     <tr><th>Recorded</th><th>Columns in the export</th><th>The evening before</th></tr>
-    <tr><td>At registration</td><td><code>age</code>, <code>district</code>, <code>insurer</code>, <code>distance_km</code>, <code>sms_opt_in</code>, …</td><td>known</td></tr>
-    <tr><td>At booking</td><td><code>clinic</code>, <code>service</code>, <code>booking_channel</code>, <code>booked_at</code>, <code>appointment_at</code>, …</td><td>known</td></tr>
+    <tr><td>At registration</td><td><code>age</code>, <code>district</code>, <code>insurer</code>, <code>distance_km</code>, …</td><td>known</td></tr>
+    <tr><td>At booking</td><td><code>clinic</code>, <code>service</code>, <code>booking_channel</code>, <code>booked_at</code>, …</td><td>known</td></tr>
     <tr class="hl"><td>After the appointment</td><td><code>no_show</code>, <code>billed_sar</code>, <code>waiting_minutes</code></td><td>does not exist yet</td></tr>
   </table>
-  <div class="callout tip mt"><b>Ask for the data dictionary first.</b> If nobody can say when a column is written, treat it as written afterwards until proven otherwise.</div>
-  <aside class="notes"><p>The export has 20 columns; the dictionary in data/columns.csv gives the time for each. In real systems this table does not exist and you build it by asking the people who own each screen.</p></aside>
-</section>
-
-<section class="slide" id="too-good-column" data-lo="LO4">
-  <div class="kicker">One column to distrust</div>
-  <h2>The bill is the answer, written a day late</h2>
-  <div class="cols cols-2 mid">
-    <div class="stat center"><div class="big">97%</div><div class="lbl">of no-shows were billed nothing; of attended visits, 2%</div></div>
-    <ul class="bullets">
-      <li><code>billed_sar</code> separates the two classes almost perfectly</li>
-      <li>A model given it would score near 100% on old data</li>
-      <li>The evening before, tomorrow's bill does not exist</li>
-      <li>This is <b>target leakage</b>: Lab 2.4 hunts three kinds of it</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>Numbers from Lab 1.1. The remaining 3% of no-shows carry a late-cancellation fee, which is why the column is not a perfect copy and why it survives a casual look.</p></aside>
+  <div class="callout tip mt"><b>The bill is the answer, written a day late.</b> 97% of no-shows were billed nothing. A model given <code>billed_sar</code> scores near 100% on old data: <b>target leakage</b>.</div>
+  <aside class="notes"><p>The dictionary in data/columns.csv gives the time for each of the 20 columns; in real systems you build it by asking the people who own each screen. If nobody can say when a column is written, treat it as written afterwards. Of attended visits, 2% were billed nothing; the remaining 3% of no-shows carry a late-cancellation fee, which is why the column survives a casual look. Lab 2.4 hunts three kinds of leakage.</p></aside>
 </section>
 
 <section class="slide" id="population" data-lo="LO1">
@@ -112,13 +82,12 @@
       <div class="row"><span>Same day: 11,641</span><div class="bar c-coral" style="--w:33%"></div><span class="val">9.8%</span></div>
     </div>
     <ul class="bullets">
-      <li>19.4% of appointments are booked on the day itself</li>
-      <li>No call the evening before is possible for them</li>
+      <li>Same-day bookings allow no call the evening before</li>
       <li>They leave this model's <b>population</b></li>
-      <li>The no-show rate of the rows you score is 18.0%, not 16.4%</li>
+      <li>The rate of the rows you score is 18.0%</li>
     </ul>
   </div>
-  <aside class="notes"><p>No-show rates from Lab 1.1. The point for later: every score in the course is about the 48,359 scorable rows. A base rate quoted from the whole export is the wrong floor.</p></aside>
+  <aside class="notes"><p>No-show rates from Lab 1.1; 19.4% of appointments are booked on the day itself. Every score in the course is about the 48,359 scorable rows. A base rate quoted from the whole export is the wrong floor.</p></aside>
 </section>
 
 <section class="slide" id="cost-of-errors" data-lo="LO5">
@@ -127,13 +96,10 @@
   <table class="t">
     <tr><th>Error</th><th>What happens</th><th class="num">Cost</th></tr>
     <tr><td>Missed no-show</td><td>Nobody called; the slot stays empty</td><td class="num">SAR 150</td></tr>
-    <tr><td>Needless call</td><td>The desk called a patient who was coming anyway</td><td class="num">SAR 12</td></tr>
+    <tr><td>Needless call</td><td>A patient who was coming is called</td><td class="num">SAR 12</td></tr>
   </table>
-  <div class="cols cols-2 mt">
-    <div class="card c-teal"><h4>A call is not a cure</h4><p class="small mb0">A call to a would-be no-show saves the slot three times in ten (the desk's own figure).</p></div>
-    <div class="card c-coral"><h4>Break-even</h4><p class="small mb0">A call pays when <i>p</i> × 0.30 × 150 &gt; 12, so when the no-show probability is above 0.267.</p></div>
-  </div>
-  <aside class="notes"><p>The cost table belongs to the patient access manager, not to the engineer: data/cost_table.json. Day 3 turns it into a threshold. Notice already: the population rate, 0.18, is below the break-even, so calling everyone loses money.</p></aside>
+  <div class="callout note mt"><b>Break-even.</b> A call saves the slot three times in ten, so it pays when <i>p</i> × 0.30 × 150 &gt; 12: above a no-show probability of 0.267.</div>
+  <aside class="notes"><p>The cost table belongs to the patient access manager, not to the engineer: data/cost_table.json. Three in ten is the desk's own figure. Day 3 turns the table into a threshold. Notice already: the population rate, 0.18, is below the break-even, so calling everyone loses money.</p></aside>
 </section>
 
 <section class="slide" id="minimisation" data-lo="LO1">
@@ -141,15 +107,41 @@
   <h2>Known is not the same as justified</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>The purpose is narrow: decide whom to remind</li>
-      <li><b>Data minimisation:</b> use only the personal data that purpose needs</li>
+      <li><b>Data minimisation:</b> use only the personal data the purpose needs</li>
       <li><code>nationality_group</code> and <code>sex</code> are known and left out</li>
       <li><code>patient_id</code> joins a history; it is never a feature</li>
       <li><code>district</code> stays, and is checked on Day 3 as a possible proxy</li>
     </ul>
-    <div class="card c-purple"><h4>Who decides</h4><p class="small mb0">The engineer proposes, with a reason per column. The data protection officer signs. The framing sheet of Lab 1.1 is what she reads.</p></div>
+    <div class="card c-purple"><h4>Who decides</h4><p class="small mb0">The engineer proposes a reason per column. The data protection officer signs.</p></div>
   </div>
-  <aside class="notes"><p>Minimisation is a principle of the Personal Data Protection Law; the course cites the law and does not restate its articles. The practical habit: a column enters the feature list with a written reason, or not at all. Sources: Personal Data Protection Law; SDAIA AI Ethics Principles.</p></aside>
+  <aside class="notes"><p>The purpose is narrow: decide whom to remind. Minimisation is a principle of the Personal Data Protection Law; the course cites the law and does not restate its articles. The habit: a column enters the feature list with a written reason, or not at all. The framing sheet of Lab 1.1 is what the officer reads. Sources: Personal Data Protection Law; SDAIA AI Ethics Principles.</p></aside>
+</section>
+
+<section class="slide" id="task-choice" data-lo="LO1">
+  <div class="kicker">Which kind of task</div>
+  <h2>The decision says what to predict: a class, a number or an order</h2>
+  <table class="t small">
+    <tr><th>The decision needs</th><th>Task</th><th>A Rayhan question</th></tr>
+    <tr><td>A yes or no per row</td><td>Classification</td><td>Send an automatic text to this patient?</td></tr>
+    <tr><td>A number per row</td><td>Regression</td><td>How many minutes will this patient wait?</td></tr>
+    <tr class="hl"><td>An order, under a capacity</td><td>Ranking</td><td>Whom does the desk call first, with 200 calls?</td></tr>
+    <tr><td>Groups, with no outcome column</td><td>No label</td><td>Which patients behave alike?</td></tr>
+  </table>
+  <p class="lead mt">Hadir predicts a class and is used as a ranking: the desk calls a quarter.</p>
+  <aside class="notes"><p>Lab 1.1, task 6 asks the four questions. The waiting time is a post-visit column, forbidden as a feature of Hadir, and a proper target for a waiting-time model: what a column may be depends on the task. Grouping without labels is taught in DS-203. The kind of task also fixes the score: a ranking is scored at the top of the list, which is why Day 1 scores rankings.</p></aside>
+</section>
+
+<section class="slide" id="mae-mape" data-lo="LO1 LO3">
+  <div class="kicker">Errors in the unit of the decision</div>
+  <h2>For a number, MAE answers in minutes and MAPE in percent</h2>
+  <table class="t small">
+    <tr><th>Appointment</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th></tr>
+    <tr><td>Actual wait, minutes</td><td class="num">12</td><td class="num">25</td><td class="num">3</td><td class="num">40</td><td class="num">18</td></tr>
+    <tr><td>Miss against the median, 19</td><td class="num">7</td><td class="num">6</td><td class="num">16</td><td class="num">21</td><td class="num">1</td></tr>
+    <tr class="hl"><td>Miss as a share of actual</td><td class="num">58%</td><td class="num">24%</td><td class="num">533%</td><td class="num">53%</td><td class="num">6%</td></tr>
+  </table>
+  <p class="lead mt">MAE = 51 / 5 = 10.2 minutes. MAPE = 135%, or 35% without appointment 3.</p>
+  <aside class="notes"><p>Work it on the board. MAPE divides by the actual value, so one short wait dominates it. Use MAPE for targets that never come near zero (monthly test counts), MAE in the unit the decision uses otherwise. The median is the first number a regression model must beat, as the rule card is for no-shows.</p></aside>
 </section>
 
 <section class="slide" id="check-framing" data-lo="LO1">
@@ -176,47 +168,31 @@
 
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
-<section class="slide" id="why-baseline" data-lo="LO3">
-  <div class="kicker">Before any model</div>
-  <h2>A score means nothing until you know what no model scores</h2>
-  <div class="cols cols-2">
-    <ul class="bullets">
-      <li>A <b>baseline</b> is the best you can do without learning anything hard</li>
-      <li>It tells you whether the problem is easy, hard or already solved</li>
-      <li>It is the first line of every results table you will write</li>
-      <li>It takes minutes; skipping it costs weeks</li>
-    </ul>
-    <div class="card c-teal"><h4>You have done this once</h4><p class="small mb0">FN-105 built a majority baseline on repair tickets. Today adds a rule baseline and scores that suit a rare outcome and a desk with limited capacity.</p></div>
-  </div>
-  <aside class="notes"><p>Story to tell: a team reports 80% accuracy to a medical director. The majority class is 80.5%. The model has learnt nothing, and nobody noticed for a month.</p></aside>
-</section>
-
 <section class="slide" id="majority-trap" data-lo="LO3">
-  <div class="kicker">The majority class</div>
+  <div class="kicker">Before any model: a baseline</div>
   <h2>"Everyone comes" is right four times in five and finds nobody</h2>
   <div class="cols cols-2 mid">
     <div class="stat center"><div class="big">80.5%</div><div class="lbl">accuracy of predicting "comes" for every appointment of months 17 to 20</div></div>
     <div class="stat center"><div class="big">0%</div><div class="lbl">of no-shows found: the desk gets an empty list</div></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> Accuracy rewards the common class. When the decision is about the rare class, accuracy is the wrong yardstick from the first line.</div>
-  <aside class="notes"><p>From Lab 1.2: the holdout's no-show rate is 19.5%, so the majority baseline's accuracy is 80.5%. Ask what accuracy a model must reach to be worth reporting. The honest answer: accuracy cannot tell you.</p></aside>
+  <div class="callout warn mt"><b>What goes wrong.</b> Accuracy rewards the common class. When the decision is about the rare class, it is the wrong yardstick.</div>
+  <aside class="notes"><p>A baseline is the best you can do without learning anything hard; it says whether the problem is easy, hard or solved, and it is the first line of every results table. Story: a team reports 80% accuracy to a medical director; the majority class is 80.5%. From Lab 1.2: the holdout's no-show rate is 19.5%. FN-105 built a majority baseline on repair tickets; today adds a rule and scores that suit a rare outcome.</p></aside>
 </section>
 
 <section class="slide" id="holdout-in-time" data-lo="LO1 LO3">
   <div class="kicker">Where the holdout comes from</div>
-  <h2>Hold out the latest months, because the model will be used on later ones</h2>
+  <h2>Hold out the latest months: the model will be used on later ones</h2>
   <div class="cols cols-2 mid">
     <div class="bars">
       <div class="row"><span>Months 1 to 16: 29,431 rows</span><div class="bar c-teal" style="--w:66%"></div><span class="val">16.5%</span></div>
       <div class="row"><span>Months 17 to 20: 8,988 rows</span><div class="bar c-coral" style="--w:78%"></div><span class="val">19.5%</span></div>
     </div>
     <ul class="bullets">
-      <li>The no-show rate rose between the two blocks</li>
-      <li>A random split would mix the months and hide the rise</li>
+      <li>The no-show rate rose between the blocks; a random split would hide it</li>
       <li>Months 21 to 24 are the <b>test set</b>: closed until Lab 4.4</li>
     </ul>
   </div>
-  <aside class="notes"><p>This is a preview of session 2.3; do not teach validation schemes here. The one idea: the holdout imitates the way the model will be used.</p></aside>
+  <aside class="notes"><p>A preview of session 2.3; do not teach validation schemes here. The one idea: the holdout imitates the way the model will be used.</p></aside>
 </section>
 
 <section class="slide" id="rule-card" data-lo="LO3">
@@ -254,26 +230,15 @@
     <tr><td>A random quarter</td><td class="num">0.203</td><td class="num">26%</td><td class="num">20%</td><td class="num">SAR -707</td></tr>
     <tr class="hl"><td>The card's top quarter</td><td class="num">0.232</td><td class="num">30%</td><td class="num">24%</td><td class="num">SAR -321</td></tr>
   </table>
-  <div class="callout warn mt"><b>The bar for Hadir.</b> A call pays above a 26.7% hit rate. The card reaches 24%. A model has to rank well enough to turn the loss into a saving.</div>
-  <aside class="notes"><p>From Lab 1.2. Saving per 1,000 appointments against calling nobody, with the desk's cost table: each call SAR 12, each rescued slot SAR 150, three rescues in ten hits. This negative number is the most useful result of Day 1: it says what "good enough" means.</p></aside>
-</section>
-
-<section class="slide" id="baseline-habits" data-lo="LO3">
-  <div class="kicker">Habits</div>
-  <h2>Three rules for every baseline you write</h2>
-  <div class="cols cols-3">
-    <div class="card c-teal"><h4>Same rows</h4><p class="small mb0">The baseline and every model are scored on the same holdout or the same folds. Otherwise the table compares rows, not methods.</p></div>
-    <div class="card c-cyan"><h4>Same scores</h4><p class="small mb0">One ranking score and one decision score, fixed today, used all week.</p></div>
-    <div class="card c-coral"><h4>Stays in the table</h4><p class="small mb0">The baseline is never dropped from a results table, however good the models get.</p></div>
-  </div>
-  <aside class="notes"><p>These three rules come back on Day 4 as the paired comparison: same rows, same score, baseline included.</p></aside>
+  <div class="callout warn mt"><b>The bar for Hadir.</b> A call pays above a 26.7% hit rate; the card reaches 24%.</div>
+  <aside class="notes"><p>From Lab 1.2. Saving per 1,000 appointments against calling nobody: each call SAR 12, each rescued slot SAR 150, three rescues in ten hits. This negative number is the most useful result of Day 1: it says what "good enough" means. Three habits for every baseline: the same rows as every model, one ranking score and one decision score fixed for the week, and the baseline never dropped from a results table. Day 4's paired comparison rests on them.</p></aside>
 </section>
 
 <section class="slide" id="check-accuracy" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
   <h2>What does 82% accuracy tell the director?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">A vendor reports that its no-show model is 82% accurate on Rayhan's months 17 to 20, where 19.5% of appointments were missed. What is the fair reading?</p>
+    <p class="lead">A vendor's no-show model is 82% accurate on months 17 to 20, where 19.5% of appointments were missed. What is the fair reading?</p>
     <div class="opts">
       <div class="opt" data-ok>Almost nothing: predicting "comes" for everyone scores 80.5%</div>
       <div class="opt" data-why="Reads accuracy as recall: 82% correct overall says nothing about how many no-shows were found">It finds 82% of the no-shows</div>
@@ -322,7 +287,7 @@
       <li>Keep a flag that says a value was missing</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 1.3. Remember this clinic: on Day 3 it is where the model fails, and missing distance is the first suspect. Whether it is the culprit is tested in Lab 3.4.</p></aside>
+  <aside class="notes"><p>From Lab 1.3. Remember this clinic: on Day 3 it is where the model fails, and missing distance is the first suspect. Whether it is the culprit is tested in Lab 3.3.</p></aside>
 </section>
 
 <section class="slide" id="missing-flag-decision" data-lo="LO2">
@@ -333,23 +298,20 @@
     <tr class="hl"><td><code>last_hba1c</code> 28.6%: no test in a year</td><td class="num">0.167</td><td class="num">0.346</td><td>+0.16 to +0.20</td></tr>
     <tr><td><code>weight_kg</code> 15.6%: scale skipped</td><td class="num">0.219</td><td class="num">0.217</td><td>-0.02 to +0.02</td></tr>
   </table>
-  <ul class="bullets mt">
-    <li>A flag earns its column when the gap carries the outcome and the reason for the gap persists at the moment of prediction</li>
-    <li>With both flags, average precision on later months rises from 0.246 to 0.329; the weight flag's coefficient is -0.004</li>
-  </ul>
-  <aside class="notes"><p>A parallel table, not the appointments: 12,000 synthetic follow-ups of Rayhan's chronic-care desk, months 1 to 18 for training and 19 to 24 for validation, computed by labs/_tools/slide_figures.py. A missing HbA1c means the patient has drifted away from the clinic, and that is exactly what predicts a missed follow-up. Weight is missing when a shift skipped the scale: no difference beyond noise, so its flag is harmless and useless. The imputed median alone cannot carry the signal: it puts the drifting patients in the middle of the normal range. Ask the room for one more case where a gap is a signal, for example a supplier with no tracking number because no courier was booked.</p></aside>
+  <p class="lead mt">A flag earns its column when the gap carries the outcome and its cause persists at the moment of prediction. With both flags, average precision rises from 0.246 to 0.329.</p>
+  <aside class="notes"><p>A parallel table, not the appointments: 12,000 synthetic follow-ups of Rayhan's chronic-care desk, months 1 to 18 for training and 19 to 24 for validation, computed by labs/_tools/slide_figures.py. A missing HbA1c means the patient has drifted away from the clinic, which predicts a missed follow-up. Weight is missing when a shift skipped the scale: its flag's coefficient is -0.004, harmless and useless. The imputed median alone cannot carry the signal: it puts the drifting patients in the middle of the normal range. Ask the room for one more case where a gap is a signal.</p></aside>
 </section>
 
 <section class="slide" id="impute-encode-scale" data-lo="LO2">
   <div class="kicker">Three preparations</div>
   <h2>Each preparation learns something from the data</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Impute</h4><p class="small mb0">Fill a missing number with the median, and add a 0/1 flag. <b>Learns:</b> the median.</p></div>
-    <div class="card c-cyan"><h4>Encode</h4><p class="small mb0">One 0/1 column per category; values seen fewer than 150 times share one column. <b>Learns:</b> the list of categories and which are rare.</p></div>
-    <div class="card c-coral"><h4>Scale</h4><p class="small mb0">Subtract the mean, divide by the spread, so a penalty treats every column alike. <b>Learns:</b> the mean and the spread.</p></div>
+    <div class="card c-teal"><h4>Impute</h4><p class="small mb0">Fill a missing number with the median, add a 0/1 flag. <b>Learns:</b> the median.</p></div>
+    <div class="card c-cyan"><h4>Encode</h4><p class="small mb0">One 0/1 column per category; rare values share one. <b>Learns:</b> the categories.</p></div>
+    <div class="card c-coral"><h4>Scale</h4><p class="small mb0">Subtract the mean, divide by the spread. <b>Learns:</b> the mean and the spread.</p></div>
   </div>
-  <div class="callout note mt"><b>Trees do not need scaling.</b> A split at "lead time above 7" is the same split in any unit. Linear models with a penalty do need it (Day 2).</div>
-  <aside class="notes"><p>The word to stress is "learns". Anything a preparation learns is a statistic of some rows. The next slide asks: of which rows?</p></aside>
+  <div class="callout note mt"><b>Trees do not need scaling.</b> Linear models with a penalty do (Day 2).</div>
+  <aside class="notes"><p>Rare means seen fewer than 150 times. Scaling lets a penalty treat every column alike; a split at "lead time above 7" is the same split in any unit. The word to stress is "learns": anything a preparation learns is a statistic of some rows. The next slides ask: of which rows?</p></aside>
 </section>
 
 <section class="slide" id="high-cardinality" data-lo="LO2">
@@ -357,11 +319,11 @@
   <h2>216 districts need more care than four booking channels</h2>
   <table class="t small">
     <tr><th>Option</th><th>What it does</th><th>Risk</th></tr>
-    <tr><td>One column per value</td><td>216 columns, most of them almost empty</td><td>Noise; a new district breaks the encoder</td></tr>
+    <tr><td>One column per value</td><td>216 columns, most almost empty</td><td>Noise</td></tr>
     <tr class="hl"><td>Group rare values</td><td>Values seen under 150 times share one column</td><td>Loses detail in small districts</td></tr>
-    <tr><td>Target encoding</td><td>Each district becomes its training no-show rate</td><td>Reads the target: leaks unless fitted inside each fold</td></tr>
+    <tr><td>Target encoding</td><td>Each district becomes its training no-show rate</td><td>Leaks unless fitted inside each fold</td></tr>
   </table>
-  <p class="lead mt">The course uses grouping. After it, 90 columns reach the model in fold 1.</p>
+  <p class="lead mt">The course groups. After it, 90 columns reach the model in fold 1.</p>
   <aside class="notes"><p>90 columns is from Lab 1.3. Target encoding is the stretch item of that lab: scikit-learn's TargetEncoder cross-fits internally, and it must still sit inside the pipeline.</p></aside>
 </section>
 
@@ -374,23 +336,23 @@ X_batch = pd.get_dummies(batch[LOW])       # one clinic, one day: 7 rows, 7 colu
 model.predict_proba(X_batch)
 # ValueError: The feature names should match those that were passed during fit.</code></pre>
   <div class="cols cols-2 mt">
-    <div class="card c-teal"><h4>Fitted encoder</h4><p class="small mb0"><code>OneHotEncoder(handle_unknown="ignore")</code> fitted on training rows: the same batch gives 7 rows by <b>29</b> columns.</p></div>
-    <div class="card c-cyan"><h4>A value never seen</h4><p class="small mb0">A new booking channel <code>kiosk</code>: still 29 columns; its channel block is all zeros.</p></div>
+    <div class="card c-teal"><h4>Fitted encoder</h4><p class="small mb0"><code>OneHotEncoder(handle_unknown="ignore")</code>: the same batch gives <b>29</b> columns.</p></div>
+    <div class="card c-cyan"><h4>An unseen category</h4><p class="small mb0">A new channel <code>kiosk</code>: still 29 columns; its block is all zeros.</p></div>
   </div>
-  <aside class="notes"><p>Computed by labs/_tools/slide_figures.py on the four LOW columns, training months 1 to 16, and the first day of month 17 at JED-1. The kiosk channel is hypothetical: in the appointments no category of months 17 to 20 is new. The rule to spot: any line that derives columns from the rows being scored (get_dummies, a fresh fit, a list of the batch's values) breaks at serving time; passed as a bare array whose width happens to match, it would put values in the wrong columns without an error. The width is fixed when the encoder is fitted; it ships inside the pipeline. With "ignore" a new value contributes nothing; with grouping of rare values it joins the rare column.</p></aside>
+  <aside class="notes"><p>Computed by labs/_tools/slide_figures.py on the four LOW columns, training months 1 to 16, and the first day of month 17 at JED-1. The kiosk channel is hypothetical: in the appointments no category of months 17 to 20 is new. Any line that derives columns from the rows being scored (get_dummies, a fresh fit) breaks at serving time; passed as a bare array whose width happens to match, it would put values in the wrong columns without an error. The width is fixed when the encoder is fitted and ships inside the pipeline. With grouping of rare values, an unseen value joins the rare column.</p></aside>
 </section>
 
 <section class="slide" id="fit-on-train-only" data-lo="LO2">
   <div class="kicker">The one rule</div>
   <h2>Whatever is learnt from data is learnt from training rows only</h2>
   <div class="flow">
-    <div class="step c-teal"><b>1 · Split</b>Training rows and held-out rows of one fold</div>
+    <div class="step c-teal"><b>1 · Split</b>Training and held-out rows of one fold</div>
     <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Fit</b>Median, categories, mean and spread, model: on training rows</div>
+    <div class="step c-cyan"><b>2 · Fit</b>Median, categories, scale, model: on training rows</div>
     <div class="arrow">→</div>
-    <div class="step c-coral"><b>3 · Apply</b>The same fitted steps transform and score the held-out rows</div>
+    <div class="step c-coral"><b>3 · Apply</b>The fitted steps score the held-out rows</div>
   </div>
-  <div class="callout warn mt"><b>The shortcut.</b> Prepare the whole table once, then split. Every held-out row has then already shaped the median, the scale and the category list it is judged with.</div>
+  <div class="callout warn mt"><b>The shortcut.</b> Prepare the whole table, then split: every held-out row has shaped its own preparation.</div>
   <aside class="notes"><p>Held-out rows stand for tomorrow's appointments. Tomorrow's values cannot be in today's median. That sentence is the whole rule.</p></aside>
 </section>
 
@@ -416,11 +378,11 @@ pipe.fit(train, train.no_show)        # every statistic comes from train</code><
   <div class="kicker">A test, not a promise</div>
   <h2>Spoil some held-out rows; the other predictions must not move</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>The shortcut</h4><p class="small mb0">Half of one fold's held-out rows get absurd values. An untouched held-out prediction moves by up to <b>0.455</b>. Something was computed from held-out rows.</p></div>
-    <div class="card c-teal"><h4>The pipeline</h4><p class="small mb0">Same spoiled rows. Largest change in an untouched prediction: <b>0.000000</b>. The test passes.</p></div>
+    <div class="card c-coral"><h4>The shortcut</h4><p class="small mb0">An untouched held-out prediction moves by up to <b>0.455</b>.</p></div>
+    <div class="card c-teal"><h4>The pipeline</h4><p class="small mb0">Largest change: <b>0.000000</b>. The test passes.</p></div>
   </div>
-  <div class="callout tip mt"><b>Keep the test.</b> <code>U.leakage_test</code> runs in seconds. It is the evidence for the pipeline in the capstone.</div>
-  <aside class="notes"><p>From Lab 1.3. Why the shortcut's score was almost the same: medians and means barely differ between folds. The damage is large when a step reads the target (target encoding, feature selection) and in production, where the shortcut cannot be run at all.</p></aside>
+  <div class="callout tip mt"><b>Keep the test.</b> <code>U.leakage_test</code> runs in seconds; it is the capstone's evidence for the pipeline.</div>
+  <aside class="notes"><p>From Lab 1.3: half of one fold's held-out rows get absurd values. Why the shortcut's score was almost the same: medians and means barely differ between folds. The damage is large when a step reads the target (target encoding, feature selection) and in production, where the shortcut cannot run at all.</p></aside>
 </section>
 
 <section class="slide" id="fold-scores" data-lo="LO2 LO3">
@@ -434,7 +396,7 @@ pipe.fit(train, train.no_show)        # every statistic comes from train</code><
     <tr><td>4</td><td>17-18</td><td class="num">29,431</td><td class="num">0.194</td><td class="num">0.279</td></tr>
     <tr><td>5</td><td>19-20</td><td class="num">33,791</td><td class="num">0.197</td><td class="num">0.300</td></tr>
   </table>
-  <p class="lead mt">Logistic regression on the booking columns: mean 0.262, spread 0.029.</p>
+  <p class="lead mt">Logistic regression, booking columns: mean 0.262, spread 0.029.</p>
   <aside class="notes"><p>From Lab 1.3. Each fold trains on every month before its validation block. The score follows the base rate from fold to fold, which is why a fold's score is read next to its own floor.</p></aside>
 </section>
 
@@ -467,11 +429,11 @@ pipe.fit(train, train.no_show)        # every statistic comes from train</code><
   <h2>A time stamp is several features, all known at booking</h2>
   <table class="t">
     <tr><th>Feature</th><th>From</th><th>Why it may matter</th></tr>
-    <tr><td><code>lead_days</code></td><td>appointment date minus booking date</td><td>A booking made long ago is easier to forget</td></tr>
-    <tr><td><code>weekday</code></td><td>day of the appointment</td><td>Weekends differ from working days</td></tr>
-    <tr><td><code>hour</code></td><td>slot of the appointment</td><td>Early and late slots are harder to reach</td></tr>
+    <tr><td><code>lead_days</code></td><td>appointment date minus booking date</td><td>Old bookings are forgotten</td></tr>
+    <tr><td><code>weekday</code></td><td>day of the appointment</td><td>Weekends differ</td></tr>
+    <tr><td><code>hour</code></td><td>slot of the appointment</td><td>Early and late slots differ</td></tr>
   </table>
-  <div class="callout note mt"><b>A model cannot read a date.</b> It reads numbers and categories; you decide which ones the date becomes.</div>
+  <div class="callout note mt"><b>A model cannot read a date.</b> You decide which numbers and categories it becomes.</div>
   <aside class="notes"><p>The first feature set of the course uses lead_days and weekday and leaves hour out. That omission is deliberate: it is what Day 3 finds.</p></aside>
 </section>
 
@@ -479,11 +441,11 @@ pipe.fit(train, train.no_show)        # every statistic comes from train</code><
   <div class="kicker">The patient's past</div>
   <h2>What a patient did before is the strongest signal you have</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4><code>prior_visits</code></h4><p class="small mb0">How many appointments the patient had before this one.</p></div>
-    <div class="card c-cyan"><h4><code>prior_no_show_rate</code></h4><p class="small mb0">The share of those the patient missed, smoothed when the history is short.</p></div>
-    <div class="card c-coral"><h4><code>days_since_last</code></h4><p class="small mb0">Days since the previous appointment; missing for a first visit.</p></div>
+    <div class="card c-teal"><h4><code>prior_visits</code></h4><p class="small mb0">Appointments before this one.</p></div>
+    <div class="card c-cyan"><h4><code>prior_no_show_rate</code></h4><p class="small mb0">The share of those missed, smoothed.</p></div>
+    <div class="card c-coral"><h4><code>days_since_last</code></h4><p class="small mb0">Missing for a first visit.</p></div>
   </div>
-  <p class="lead mt">These are <b>history</b> features: aggregates of earlier rows of the same patient.</p>
+  <p class="lead mt"><b>History</b> features aggregate earlier rows of the same patient.</p>
   <aside class="notes"><p>A lag feature is the value at the previous row (missed last time: yes or no). A history feature aggregates all earlier rows. Both obey one rule: earlier rows only.</p></aside>
 </section>
 
@@ -493,9 +455,8 @@ pipe.fit(train, train.no_show)        # every statistic comes from train</code><
   <pre class="code" data-file="what not to write"><code class="language-python"># the patient's no-show rate ... over ALL of the patient's rows
 df["patient_rate"] = df.groupby("patient_id").no_show.transform("mean")</code></pre>
   <ul class="bullets mt">
-    <li>The rate of a row contains that row's own outcome</li>
-    <li>It also contains every later appointment of the patient</li>
-    <li>On old data it looks like a brilliant feature; tomorrow it cannot be computed</li>
+    <li>The rate contains the row's own outcome and every later one</li>
+    <li>Brilliant on old data; tomorrow it cannot be computed</li>
   </ul>
   <aside class="notes"><p>This is the commonest leak in tabular work, because the line is so natural to write. Lab 2.4 plants exactly this in the analyst's notebook.</p></aside>
 </section>
@@ -517,28 +478,28 @@ rate = (missed + 3 * overall) / (seen + 3)</code></pre>
   <div class="kicker">Short histories</div>
   <h2>One missed appointment out of one is not a 100% habit</h2>
   <table class="t">
-    <tr><th>History</th><th class="num">Raw rate</th><th class="num">Smoothed, when the overall rate is 16%</th></tr>
+    <tr><th>History</th><th class="num">Raw rate</th><th class="num">Smoothed, overall rate 16%</th></tr>
     <tr><td>No earlier appointment</td><td class="num">undefined</td><td class="num">16%</td></tr>
     <tr><td>1 earlier, missed</td><td class="num">100%</td><td class="num">37%</td></tr>
     <tr><td>10 earlier, 5 missed</td><td class="num">50%</td><td class="num">42%</td></tr>
     <tr><td>30 earlier, 15 missed</td><td class="num">50%</td><td class="num">47%</td></tr>
   </table>
-  <p class="lead mt">(missed + 3 × overall) / (seen + 3): three imaginary average appointments are added to every history.</p>
-  <aside class="notes"><p>Worked by hand from the formula with weight 3: (1 + 0.48) / 4 = 0.37; (5 + 0.48) / 13 = 0.42; (15 + 0.48) / 33 = 0.47. The overall rate is itself computed from earlier rows only.</p></aside>
+  <p class="lead mt">(missed + 3 × overall) / (seen + 3)</p>
+  <aside class="notes"><p>Three imaginary average appointments are added to every history. Worked by hand: (1 + 0.48) / 4 = 0.37; (5 + 0.48) / 13 = 0.42; (15 + 0.48) / 33 = 0.47. The overall rate is itself computed from earlier rows only.</p></aside>
 </section>
 
 <section class="slide" id="time-travel-test" data-lo="LO4">
   <div class="kicker">A second test</div>
   <h2>Change the future; the past must not notice</h2>
   <div class="flow">
-    <div class="step c-teal"><b>1 · Compute</b>The features on the table as it is</div>
+    <div class="step c-teal"><b>1 · Compute</b>The features as they are</div>
     <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Rewrite the future</b>Flip every outcome from month 13 on; cut the last months off</div>
+    <div class="step c-cyan"><b>2 · Rewrite the future</b>Flip outcomes from month 13 on</div>
     <div class="arrow">→</div>
-    <div class="step c-coral"><b>3 · Compare</b>Features of months 1 to 12 must be identical</div>
+    <div class="step c-coral"><b>3 · Compare</b>Months 1 to 12 must not change</div>
   </div>
-  <div class="callout warn mt"><b>The tempting line fails it.</b> <code>prior_visits</code> and the rate both change when later rows change. The honest version passes on all three features.</div>
-  <aside class="notes"><p>From Lab 1.4. The test is cheap to write for any feature built from other rows, and it is the evidence the capstone rubric asks for under "leakage audit".</p></aside>
+  <div class="callout warn mt"><b>The tempting line fails it.</b> The honest version passes on all three features.</div>
+  <aside class="notes"><p>From Lab 1.4. The test also cuts the last months off. It is cheap to write for any feature built from other rows, and it is the evidence the capstone rubric asks for under "leakage audit".</p></aside>
 </section>
 
 <section class="slide" id="history-gain" data-lo="LO2 LO3">
@@ -550,20 +511,31 @@ rate = (missed + 3 * overall) / (seen + 3)</code></pre>
       <div class="row"><span>With history</span><div class="bar c-teal" style="--w:77%"></div><span class="val">0.386</span></div>
     </div>
     <ul class="bullets">
-      <li>Mean average precision over five folds, same model</li>
-      <li>The gain grows from 0.079 in fold 1 to 0.154 in fold 5</li>
-      <li>Later folds have longer histories to read</li>
-      <li>24% of rows are first appointments: no history at all</li>
+      <li>Mean average precision, five folds, same model</li>
+      <li>24% of rows are first appointments: no history</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 1.4. Better features beat a better algorithm here, which Day 2 confirms: the boosted model on the same features gains far less than these three columns did.</p></aside>
+  <aside class="notes"><p>From Lab 1.4. The gain grows from 0.079 in fold 1 to 0.154 in fold 5: later folds have longer histories to read. Better features beat a better algorithm here, which Day 2 confirms.</p></aside>
+</section>
+
+<section class="slide" id="train-serve-skew" data-lo="LO2">
+  <div class="kicker">Training and serving</div>
+  <h2>Two correct implementations of one feature are one bug</h2>
+  <table class="t small">
+    <tr><th>The booking app sends</th><th class="num">Rows that differ</th><th class="num">Average precision</th><th class="num">Above break-even</th></tr>
+    <tr><td>Training code for both inputs</td><td class="num"></td><td class="num">0.439</td><td class="num">17%</td></tr>
+    <tr><td><code>lead_days</code> as whole 24-hour periods</td><td class="num">48%</td><td class="num">0.438</td><td class="num">17%</td></tr>
+    <tr class="hl"><td><code>prior_no_show_rate</code> as a percentage</td><td class="num">100%</td><td class="num">0.247</td><td class="num">100%</td></tr>
+  </table>
+  <div class="callout tip mt"><b>Train-serve skew.</b> One implementation, called by training and serving; a parity test on real requests before release and every month.</div>
+  <aside class="notes"><p>From Lab 1.4, task 6, on months 17 to 20 with a logistic model fitted on months 1 to 16. The first skew is harmless this time; the second calls every patient. Validation used the training code on both sides, so it shows neither: the loss appears only in use. The fitted pipeline of session 3 is the simplest single implementation; features computed outside it (history, calendar) need a shared function and the parity test.</p></aside>
 </section>
 
 <section class="slide" id="check-history" data-lo="LO4">
   <div class="kicker">Checkpoint</div>
   <h2>Which feature can Hadir use the evening before?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">Four candidate features for an appointment on 14 May. Which one is available when the call list is made on 13 May?</p>
+    <p class="lead">Four candidate features for an appointment on 14 May. Which one exists when the call list is made on 13 May?</p>
     <div class="opts">
       <div class="opt" data-why="Averages over the whole table: the average contains 14 May itself and everything after it">The patient's no-show rate over all appointments in the export</div>
       <div class="opt" data-ok>The patient's no-show rate over appointments before 13 May</div>
@@ -585,9 +557,9 @@ rate = (missed + 3 * overall) / (seen + 3)</code></pre>
   <div class="kicker">Day 1</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>The moment rules</h4><p class="small mb0">Target, unit and moment come from the decision. A column that does not exist at the moment is not a feature, however well it scores.</p></div>
-    <div class="card c-cyan"><h4>A number to beat</h4><p class="small mb0">The card's calls lose SAR 321 per 1,000 appointments. That is the bar, in the desk's own currency.</p></div>
-    <div class="card c-coral"><h4>Tests, not promises</h4><p class="small mb0">One pipeline fitted on training rows; history from the past only. A leakage test and a time-travel test prove both.</p></div>
+    <div class="card c-teal"><h4>The decision rules</h4><p class="small mb0">Target, unit, moment and kind of task come from the decision.</p></div>
+    <div class="card c-cyan"><h4>A number to beat</h4><p class="small mb0">The card's calls lose SAR 321 per 1,000 appointments.</p></div>
+    <div class="card c-coral"><h4>Tests, not promises</h4><p class="small mb0">A leakage test, a time-travel test and a parity test.</p></div>
   </div>
   <aside class="notes"><p>Ask each table for the one thing they would check first in their own project tomorrow.</p></aside>
 </section>
@@ -595,10 +567,9 @@ rate = (missed + 3 * overall) / (seen + 3)</code></pre>
 <section class="slide dark" id="next">
   <div class="kicker">Next</div>
   <h1>Day 2 · Models and validation</h1>
-  <p class="lead">A regularised linear model, a forest and a boosted model on today's features; then the question that decides every score: how you split.</p>
+  <p class="lead">A regularised linear model and a boosted model on today's features, a search that does not fool you, and the question that decides every score: how you split.</p>
   <ul class="bullets">
-    <li>Keep <code>artifacts/</code>: your framing sheet and baseline table open Day 2</li>
     <li>Read the five task descriptions in <code>data/validation_tasks.json</code></li>
   </ul>
-  <aside class="notes"><p>No lab of Day 2 needs today's artifacts: each starts from the helper and the supplied data. Keeping them is for the participant's own comparison. Ask anyone whose setup check failed to stay five minutes now, not tomorrow morning.</p></aside>
+  <aside class="notes"><p>No lab of Day 2 needs today's artifacts: each starts from the helper and the supplied data. Keeping artifacts/ is for the participant's own comparison. Ask anyone whose setup failed to stay five minutes now.</p></aside>
 </section>
