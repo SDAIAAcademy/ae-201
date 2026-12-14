@@ -218,7 +218,7 @@ def modelling_table(history: bool = True, full: bool = False) -> pd.DataFrame:
 
     Same-day bookings are left out: the call list is made the day before. Impossible ages become missing.
     Calendar features are added, and the three history features unless history=False. full=True gives every
-    row in quick mode too (Lab 3.4 studies one clinic, which a third of the patients cannot show)."""
+    row in quick mode too (Lab 3.3 studies one clinic, which a third of the patients cannot show)."""
     d = add_calendar(appointments(full=full))
     if history:
         d = add_history(d)
@@ -507,12 +507,6 @@ def slice_table(pred: pd.DataFrame, by: str, p: str = "p_boosted", threshold: fl
     return pd.DataFrame(rows).set_index(by)
 
 
-def supplied_errors() -> pd.DataFrame:
-    """The error table supplied to Lab 3.4: the boosted model's errors by clinic, age band and booking channel
-    on months 17 to 20 (the table Lab 3.3 builds)."""
-    return pd.read_csv(DATA / "slice_errors.csv")
-
-
 def auc_interval(y, p, n_boot: int | None = None, seed: int = SEED) -> tuple[float, float]:
     """A 95% bootstrap interval for ROC AUC: resample the rows with replacement, score, take the percentiles."""
     from sklearn.metrics import roc_auc_score
@@ -536,7 +530,7 @@ def fold_predictions() -> pd.DataFrame:
     """Out-of-fold predictions of two models on the five time-ordered folds, supplied for Lab 4.1.
 
     p_baseline is the regularised logistic model, p_challenger the boosted model; both read the same features,
-    the slot hour included (the change kept in Lab 3.4)."""
+    the slot hour included (the change kept in Lab 3.3)."""
     return pd.read_csv(DATA / "fold_predictions.csv.gz")
 
 
@@ -574,3 +568,79 @@ def oof_number(pipe, dev: pd.DataFrame, folds, target: str) -> pd.DataFrame:
         m = clone(pipe).fit(frame(dev.iloc[tr]), dev[target].iloc[tr])
         parts.append(pd.DataFrame({"row": va, "fold": k, "y": dev[target].to_numpy()[va], "p": m.predict(frame(dev.iloc[va]))}))
     return pd.concat(parts, ignore_index=True)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Day 3, session 4: labels coded twice. Day 4, sessions 2 and 3: challengers and a comparison in use
+# ---------------------------------------------------------------------------------------------------------------
+
+def label_audit() -> pd.DataFrame:
+    """The audit sample of Lab 3.4: 600 appointments of months 17 to 20, 50 per clinic, labelled again by two coders.
+
+    event         what the desk register and the call log show happened
+    recorded      the no_show value in the export
+    coder_*_old   each coder's label under the old one-line guideline ("did not attend")
+    coder_*_new   each coder's label under the written guideline (a slot lost without two hours' notice)
+    adjudicated   the label the written guideline gives to the event
+    p_boosted     the boosted model's probability, as in the supplied predictions"""
+    return pd.read_csv(DATA / "label_audit.csv")
+
+
+def kappa(a, b) -> float:
+    """Cohen's kappa of two coders' 0/1 labels: agreement beyond what their two rates would give by chance."""
+    a, b = np.asarray(a).astype(int), np.asarray(b).astype(int)
+    observed = float((a == b).mean())
+    chance = float(a.mean() * b.mean() + (1 - a.mean()) * (1 - b.mean()))
+    return (observed - chance) / (1 - chance)
+
+
+def vendor_scores() -> pd.DataFrame:
+    """A fictional vendor's pretrained no-show model, scored on months 17 to 20 (Lab 4.2)."""
+    return pd.read_csv(DATA / "vendor_scores.csv")
+
+
+AUTO_CANDIDATES = [
+    ("logistic, C = 0.1", "linear", {"C": 0.1}),
+    ("logistic, C = 1", "linear", {"C": 1.0}),
+    ("boosted, 7 leaves", "boosted", {"num_leaves": 7, "min_child_samples": 100}),
+    ("boosted, 15 leaves", "boosted", {}),
+    ("boosted, 31 leaves", "boosted", {"num_leaves": 31, "min_child_samples": 20}),
+    ("random forest", "forest", {}),
+]
+
+
+def auto_challenger(train: pd.DataFrame, score: pd.DataFrame, max_fits: int = 6, numeric=None, seed: int = SEED):
+    """A small stand-in for an automated machine learning tool (Lab 4.2), written out so that every step can be read.
+
+    Like such tools by default, it sets aside a random fifth of the training rows as its own validation rows,
+    fits candidate models of several families in a fixed order (at most `max_fits`), ranks them by average
+    precision on its own validation rows and averages the best three into a blend. It returns the blend's
+    probabilities for `score` and its leaderboard; `own score` is measured on its own random validation rows."""
+    import time
+    from sklearn.metrics import average_precision_score
+    numeric = WITH_HOUR if numeric is None else list(numeric)
+    rng = np.random.default_rng(seed)
+    own = rng.random(len(train)) < 0.2
+    fit_rows, own_rows = train[~own], train[own]
+    board, preds_own, preds_score = [], {}, {}
+    for name, family, kw in AUTO_CANDIDATES[:max_fits]:
+        t0 = time.perf_counter()
+        if family == "linear":
+            pipe = make_pipeline(logistic(**kw), numeric=numeric)
+        elif family == "boosted":
+            pipe = make_pipeline(boosted(**kw), numeric=numeric, scale=False)
+        else:
+            pipe = make_pipeline(forest(n_estimators=pick(100, 40), min_samples_leaf=20), numeric=numeric, scale=False)
+        m = pipe.fit(frame(fit_rows), fit_rows[TARGET])
+        preds_own[name] = m.predict_proba(frame(own_rows))[:, 1]
+        preds_score[name] = m.predict_proba(frame(score))[:, 1]
+        board.append({"model": name, "own score": float(average_precision_score(own_rows[TARGET], preds_own[name])),
+                      "seconds": time.perf_counter() - t0})
+    board = pd.DataFrame(board).sort_values("own score", ascending=False).reset_index(drop=True)
+    best = board.model.head(3).tolist()
+    blend_own = np.mean([preds_own[b] for b in best], axis=0)
+    board = pd.concat([pd.DataFrame([{"model": "blend of the best three",
+                                      "own score": float(average_precision_score(own_rows[TARGET], blend_own)),
+                                      "seconds": 0.0}]), board], ignore_index=True)
+    board["in blend"] = board.model.isin(best)
+    return np.mean([preds_score[b] for b in best], axis=0), board

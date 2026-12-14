@@ -1,0 +1,5 @@
+{
+ "design": "Mirrored run for eight weeks: both models score every appointment, the champion's list goes to the desk, and a random 10% of appointments get no call; the comparison uses the hold-back rows.",
+ "not_pilot": "Volunteer clinics have lower no-show rates than the rest, so a pilot there compares clinics as much as models; it reversed the verdict on months 19 and 20.",
+ "review": "Each week a reviewer reads 40 rows that one model calls and the other does not, without seeing which model is which, and records what the patient's history and slot suggest."
+}

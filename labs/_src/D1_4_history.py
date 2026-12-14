@@ -3,9 +3,9 @@
 # dependencies = ["numpy>=2.0", "pandas>=2.2", "scipy>=1.14", "scikit-learn>=1.6", "lightgbm>=4.5", "matplotlib>=3.9", "tabulate>=0.9"]
 # ///
 # %% [markdown]
-# # Lab 1.4 · Three history features
+# # Lab 1.4 · Three history features and a parity test
 #
-# Day 1 · Session 4 (Time, lags and history) · 25 min.
+# Day 1 · Session 4 (Time, history and one implementation) · 25 min.
 #
 # A patient who missed appointments before is likelier to miss the next one. You turn that into three features,
 # each computed only from appointments that happened before the one being scored, and you prove it with a
@@ -16,11 +16,12 @@
 # **Reference state.** `U.appointments()`, the export with its two time stamps. Nothing from Labs 1.1 to 1.3.
 #
 # **Tasks**
-# - [ ] 1 · Calendar features from the two time stamps (4')
-# - [ ] 2 · The tempting feature and the time-travel test (4')
-# - [ ] 3 · Prior visits and days since the last visit (6')
-# - [ ] 4 · Prior no-show rate: past only, smoothed (7')
-# - [ ] 5 · Pass the test and measure the gain (4')
+# - [ ] 1 · Calendar features from the two time stamps (3')
+# - [ ] 2 · The tempting feature and the time-travel test (3')
+# - [ ] 3 · Prior visits and days since the last visit (5')
+# - [ ] 4 · Prior no-show rate: past only, smoothed (6')
+# - [ ] 5 · Pass the test and measure the gain (3')
+# - [ ] 6 · One feature, two implementations: a parity test (5')
 # - [ ] ✱ Stretch · A lag feature: missed the previous appointment
 
 # %%
@@ -46,7 +47,7 @@ from sklearn.metrics import average_precision_score
 raw = U.appointments()
 
 # %% [markdown]
-# ## 1 · Calendar features (4')
+# ## 1 · Calendar features (3')
 #
 # ✏️ **Exercise** · Write `calendar(raw)`: a copy with `lead_days` (whole days between the booking date and the
 # appointment date), `weekday` (three letters, `"Sun"`), `hour` and `month` (1 for October 2024, 24 for
@@ -77,7 +78,7 @@ print(t[["booked_at", "appointment_at", "lead_days", "weekday", "hour", "month"]
 # %% [markdown]
 # All four are known when the booking is made. Now the patient's past.
 #
-# ## 2 · The tempting feature (4')
+# ## 2 · The tempting feature (3')
 #
 # One line gives every row its patient's no-show rate. Run the provided test on it. The test recomputes the
 # features after changing the future (it flips every outcome from month 13 on and cuts the last months off)
@@ -99,7 +100,7 @@ U.check(not tempting_passes, "the tempting feature fails: it reads appointments 
 # %% [markdown]
 # The rate "of the patient" contains the outcome of the appointment being scored, and of every later one.
 #
-# ## 3 · `prior_visits` and `days_since_last` (6')
+# ## 3 · `prior_visits` and `days_since_last` (5')
 #
 # ✏️ **Exercise** · Write `visits_and_gap(t)`: a copy of `t` with `prior_visits`, the number of the patient's
 # appointments before this one, and `days_since_last`, the days since the patient's previous appointment
@@ -118,7 +119,7 @@ def visits_and_gap(t: pd.DataFrame) -> pd.DataFrame:
 
 
 # %% [markdown]
-# ## 4 · `prior_no_show_rate`, past only and smoothed (7')
+# ## 4 · `prior_no_show_rate`, past only and smoothed (6')
 #
 # A patient with one earlier appointment, missed, has a raw rate of 100%. That is one observation, not a habit.
 # Smooth it: `(missed + w × overall) / (seen + w)`, where `overall` is the no-show rate of all *earlier*
@@ -161,7 +162,7 @@ U.check(np.allclose(h.prior_no_show_rate, ref.prior_no_show_rate, atol=1e-3) and
 # %% [markdown]
 # 🔍 **Look at** the patient printed above: each row's rate uses the rows above it only.
 #
-# ## 5 · The test, and the gain (4')
+# ## 5 · The test, and the gain (3')
 
 # %%
 passes = U.time_travel_test(history_fn, t)
@@ -186,7 +187,63 @@ U.save("D1_4_history.md", "# Lab 1.4: what three history features are worth (ave
 # %% [markdown]
 # 🔍 **Look at** the difference column: it is positive in every fold. Which fold gains least, and why might the
 # earliest folds have less history to use?
+
+# %% [markdown]
+# ## 6 · One feature, two implementations (5')
 #
+# The booking app that will call Hadir computes its own inputs. Its developers wrote two of them again.
+# `lead_days` counts whole 24-hour periods between the booking moment and the appointment moment; your training
+# code counts calendar days. `prior_no_show_rate` is sent as a percentage, as the app's screens show it. Each
+# looks right on its own. When training and serving compute a feature differently, the model meets inputs it
+# never learned from: **train-serve skew**.
+#
+# ✏️ **Exercise** · Write `parity(ours, theirs)`: given the two versions of a column for the same rows, return
+# the share of rows where they differ and the mean difference (theirs minus ours).
+
+# %%
+def serving_inputs(rows: pd.DataFrame) -> pd.DataFrame:
+    """The booking app's versions of two inputs: completed 24-hour periods, and the rate as a percentage."""
+    return rows.assign(lead_days=(rows.appointment_at - rows.booked_at).dt.days,
+                       prior_no_show_rate=100 * rows.prior_no_show_rate)
+
+
+def parity(ours: pd.Series, theirs: pd.Series) -> tuple[float, float]:
+    # BEGIN SOLUTION
+    return float((ours != theirs).mean()), float((theirs - ours).mean())
+    # END SOLUTION
+
+
+# %%
+train, hold = U.last_block(dev)
+served = serving_inputs(hold)
+pipe = U.make_pipeline(U.logistic(), numeric=U.NUMERIC + U.HISTORY).fit(U.frame(train), train.no_show)
+p_same = pipe.predict_proba(U.frame(hold))[:, 1]
+skew = {"ap_same": float(average_precision_score(hold.no_show, p_same)), "called_same": float((p_same >= 0.267).mean())}
+for col, key in [("lead_days", "lead"), ("prior_no_show_rate", "rate")]:
+    ours, theirs = hold[col].reset_index(drop=True), served[col].reset_index(drop=True)
+    try:
+        differ, shift = parity(ours, theirs)
+    except NotImplementedError:
+        differ, shift = float((ours != theirs).mean()), float((theirs - ours).mean())
+    p = pipe.predict_proba(U.frame(hold.assign(**{col: theirs.to_numpy()})))[:, 1]
+    skew.update({f"{key}_differ": differ, f"{key}_shift": shift,
+                 f"{key}_ap": float(average_precision_score(hold.no_show, p)), f"{key}_called": float((p >= 0.267).mean())})
+skew = U.keep("d1_4_skew", skew)
+print(f"training version of both inputs: average precision {skew['ap_same']:.3f}, {skew['called_same']:.0%} above 0.267")
+for key, name in [("lead", "lead_days"), ("rate", "prior_no_show_rate")]:
+    print(f"app's {name:<19} differs on {skew[key + '_differ']:.0%} of rows (mean {skew[key + '_shift']:+.2f}); "
+          f"average precision {skew[key + '_ap']:.3f}, {skew[key + '_called']:.0%} above 0.267")
+U.check(skew["lead_differ"] > 0.3 and skew["rate_ap"] < skew["ap_same"] - 0.1,
+        "both app versions disagree with training; the percentage wrecks the ranking")
+
+# %% [markdown]
+# 🔍 **Look at** the two losses. Half the rows differ by a day and the score barely moves; every row differs
+# by a factor of 100 and every patient is called. Neither would show in validation, which used your version on
+# both sides. The repair is one implementation that training and serving both call (the fitted
+# pipeline, or one shared function), and a parity test like this one on a sample of real requests before
+# release and every month after.
+
+# %% [markdown]
 # ## ✱ Stretch · A lag feature
 #
 # Add `missed_last`: 1 when the patient's previous appointment was a no-show, 0 when it was attended, missing for
@@ -208,3 +265,4 @@ U.save("D1_4_history.md", "# Lab 1.4: what three history features are worth (ave
 #    flags.</details>
 #
 # **Carry forward.** `U.modelling_table()` carries these three features from now on. `artifacts/D1_4_history.md`.
+# The parity test returns in the review of Lab 4.4.

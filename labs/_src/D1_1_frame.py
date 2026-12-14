@@ -5,22 +5,24 @@
 # %% [markdown]
 # # Lab 1.1 · Frame the no-show task
 #
-# Day 1 · Session 1 (A prediction is a decision at a moment) · 25 min.
+# Day 1 · Session 1 (A prediction is a decision: framing and task choice) · 25 min.
 #
 # Rayhan Family Clinics wants a model, Hadir, that tells the reminder-call desk whom to call. Before any model
 # you write down what is predicted, for which rows and at which moment, and you mark every column that is known
-# at that moment. Then you decide which of the known columns a clinic could justify using.
+# at that moment. Then you decide which of the known columns a clinic could justify using. Last, you name the
+# kind of task behind four other questions and compute two regression errors by hand.
 #
 # **AI policy: AI-tutor.** An assistant may explain a dataframe call; the framing is yours.
 #
 # **Reference state.** `data/appointments.csv.gz` and `data/columns.csv`, as exported. Nothing from another lab.
 #
 # **Tasks**
-# - [ ] 1 · Read the export and its data dictionary (4')
-# - [ ] 2 · Write the target, the unit and the moment (5')
-# - [ ] 3 · Keep the rows the model can score at that moment (5')
-# - [ ] 4 · Mark the columns known at that moment (6')
-# - [ ] 5 · Data minimisation: which known columns to use (5')
+# - [ ] 1 · Read the export and its data dictionary (3')
+# - [ ] 2 · Write the target, the unit and the moment (4')
+# - [ ] 3 · Keep the rows the model can score at that moment (4')
+# - [ ] 4 · Mark the columns known at that moment (5')
+# - [ ] 5 · Data minimisation: which known columns to use (4')
+# - [ ] 6 · Task type, and MAE and MAPE by hand (5')
 # - [ ] ✱ Stretch · The break-even probability of a reminder call
 
 # %%
@@ -47,7 +49,7 @@ dictionary = U.columns()
 cost = U.cost_table()
 
 # %% [markdown]
-# ## 1 · The export and its dictionary (4')
+# ## 1 · The export and its dictionary (3')
 #
 # One row per appointment over 24 months. `add_calendar` has added `lead_days` (days between booking and
 # appointment), `weekday`, `hour` and `month` (1 to 24). The dictionary says when each column is recorded.
@@ -61,7 +63,7 @@ print(dictionary.to_string(index=False))
 # %% [markdown]
 # 🔍 **Look at** the last column of the dictionary. Three values are recorded after the appointment.
 #
-# ## 2 · Target, unit, moment (5')
+# ## 2 · Target, unit, moment (4')
 #
 # The desk builds tomorrow's call list at the end of each working day. A call that reaches a patient who would
 # not have come saves the slot three times in ten.
@@ -92,7 +94,7 @@ U.check(frame == {"target": "no_show", "unit": "appointment", "moment": "the day
 # risks. Why not "at booking"? The call list is made the day before, and by then more is known. Why not "at
 # check-in"? By then there is no decision left to take.
 #
-# ## 3 · The rows the model can score (5')
+# ## 3 · The rows the model can score (4')
 #
 # A prediction made the day before cannot exist for an appointment booked on the day itself.
 #
@@ -124,7 +126,7 @@ U.check(pop.lead_days.min() == 1, "no same-day booking is left in the population
 # 🔍 **Look at** the three rates. The rate "of the clinic" and the rate of the rows the model will score are not
 # the same number. Every score from here on is about the scorable rows.
 #
-# ## 4 · Columns known at the moment (6')
+# ## 4 · Columns known at the moment (5')
 #
 # ✏️ **Exercise** · Write `known_at_moment(dictionary)`: the list of columns whose value exists the day before.
 # Use the `recorded` column of the dictionary.
@@ -155,7 +157,7 @@ print(f"share of no-shows billed nothing: {(raw[raw.no_show == 1].billed_sar == 
 # column scores brilliantly on old data and cannot be used: tomorrow's bill does not exist today. Lab 2.4 hunts
 # for columns like it.
 #
-# ## 5 · Data minimisation (5')
+# ## 5 · Data minimisation (4')
 #
 # The data are synthetic, but they are modelled on health appointments, so treat them as sensitive. The
 # principle of data minimisation in the Personal Data Protection Law: use only the personal data the stated
@@ -199,6 +201,87 @@ U.save("D1_1_framing.md", "# Hadir: framing sheet\n\n"
        f"- Candidate features: {', '.join(features)}, and what is read from the two time stamps.\n")
 
 # %% [markdown]
+# ## 6 · Task type, and MAE and MAPE by hand (5')
+#
+# The no-show question is one kind of task. The clinics ask others. The kind of task follows from what the
+# decision needs: a yes or no per row (**classification**), a number per row (**regression**), an order of rows
+# for a desk with limited capacity (**ranking**), or groups found without any outcome column (**no label**:
+# grouping, taught in DS-203).
+#
+# ✏️ **Exercise** · Return, for each question below, one of `"classification"`, `"regression"`, `"ranking"`,
+# `"no label"`.
+#
+# - **q1** How many minutes will each attended patient wait tomorrow, so the desk can warn them?
+# - **q2** Should each appointment get an automatic text reminder? A text costs almost nothing and there is no
+#   limit on how many are sent: a yes or a no per appointment.
+# - **q3** In which order should the desk call tomorrow's patients, when it can make only 200 calls?
+# - **q4** Which kinds of patients behave alike, so that the clinic can write one reminder message per kind?
+#   No column says what kind a patient is.
+
+# %%
+def task_types() -> dict:
+    # BEGIN SOLUTION
+    return {"q1": "regression", "q2": "classification", "q3": "ranking", "q4": "no label"}
+    # END SOLUTION
+
+
+# %%
+TASK_KEY = {"q1": "regression", "q2": "classification", "q3": "ranking", "q4": "no label"}
+try:
+    tasks = task_types()
+except NotImplementedError:
+    tasks = U.reference("d1_1_tasks")
+U.keep("d1_1_tasks", tasks)
+for q, t in tasks.items():
+    print(f"{q}: {t:15} {'✓' if TASK_KEY[q] == t else '✗ the key says ' + TASK_KEY[q]}")
+U.check(tasks == TASK_KEY, "four questions, four kinds of task")
+
+# %% [markdown]
+# For **q1** the clinic's median wait is the first prediction to beat (Lab 1.2 builds the same kind of baseline
+# for no-shows). Five attended appointments, the median of 19 minutes as the prediction for each:
+#
+# | Appointment | Actual wait, minutes | Predicted |
+# |---|---|---|
+# | 1 | 12 | 19 |
+# | 2 | 25 | 19 |
+# | 3 | 3 | 19 |
+# | 4 | 40 | 19 |
+# | 5 | 18 | 19 |
+#
+# ✏️ **Exercise** · Write `mae_mape(actual, predicted)` without a library call: the **mean absolute error** (the
+# average size of a miss, in minutes) and the **mean absolute percentage error** (the average miss as a share
+# of the actual value). Compute them on paper first.
+
+# %%
+def mae_mape(actual, predicted) -> tuple[float, float]:
+    # BEGIN SOLUTION
+    misses = [abs(a - p) for a, p in zip(actual, predicted)]
+    mae = sum(misses) / len(misses)
+    mape = sum(m / a for m, a in zip(misses, actual)) / len(misses)
+    return mae, mape
+    # END SOLUTION
+
+
+# %%
+actual, predicted = [12, 25, 3, 40, 18], [19] * 5
+try:
+    mae, mape = mae_mape(actual, predicted)
+except NotImplementedError:
+    mae, mape = U.reference("d1_1_errors")
+U.keep("d1_1_errors", [mae, mape])
+print(f"MAE {mae:.1f} minutes; MAPE {mape:.1%}")
+U.check(abs(mae - 10.2) < 1e-9 and abs(mape - 1.3475) < 1e-3, "MAE 10.2 minutes and MAPE 134.7%")
+keep_rows = [0, 1, 3, 4]
+mae4 = sum(abs(actual[i] - predicted[i]) for i in keep_rows) / 4
+mape4 = sum(abs(actual[i] - predicted[i]) / actual[i] for i in keep_rows) / 4
+print(f"without appointment 3: MAE {mae4:.1f} minutes; MAPE {mape4:.1%}")
+
+# %% [markdown]
+# 🔍 **Look at** appointment 3. A miss of 16 minutes on a wait of 3 minutes is a 533% error, and it alone
+# turns MAPE from 35% into 135%. MAPE suits targets that are never close to zero (monthly test counts); for
+# waits, MAE in minutes is the honest summary. Report the error in the unit the decision uses.
+
+# %% [markdown]
 # ## ✱ Stretch · The break-even probability
 #
 # A call costs SAR 12. An empty slot costs SAR 150. A call saves the slot with probability 0.30. For a patient
@@ -218,8 +301,9 @@ print(f"break-even probability: {break_even:.3f}; population rate: {facts['rate_
 # 2. A colleague wants `waiting_minutes` as a feature because "long waits make people leave". What is wrong?
 #    <details><summary>Answer</summary>It is recorded after the patient arrives, so it exists only for patients
 #    who came. The day before, it does not exist.</details>
-# 3. Same-day bookings are a fifth of the export. Where do they go? <details><summary>Answer</summary>Out of this
-#    model's population. No call the day before is possible, so they need a different framing.</details>
+# 3. A forecast of tests per month is off by 20 tests in a month with 1,000 tests and by 20 in a month with 40.
+#    Which error measure shows that the second miss is worse? <details><summary>Answer</summary>MAPE: 2% against
+#    50%. MAE gives 20 for both. MAPE fails only when actual values come close to zero.</details>
 #
 # **Carry forward.** `artifacts/D1_1_framing.md`. Lab 1.2 loads the modelling table from the helper, not from
 # this notebook.

@@ -1,0 +1,25 @@
+{
+ "__frame__": {
+  "columns": [
+   "rows",
+   "ROC AUC, recorded",
+   "ROC AUC, adjudicated"
+  ],
+  "index": [
+   "the two desks",
+   "the other ten"
+  ],
+  "data": [
+   [
+    100,
+    0.7447552448,
+    0.7020373514
+   ],
+   [
+    500,
+    0.7458287434,
+    0.7450980392
+   ]
+  ]
+ }
+}

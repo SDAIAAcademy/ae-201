@@ -3,25 +3,26 @@
 # dependencies = ["numpy>=2.0", "pandas>=2.2", "scipy>=1.14", "scikit-learn>=1.6", "lightgbm>=4.5", "matplotlib>=3.9", "tabulate>=0.9"]
 # ///
 # %% [markdown]
-# # Lab 3.3 · Errors by clinic, age band and channel
+# # Lab 3.3 · Errors by slice, and one fix
 #
-# Day 3 · Session 3 (Error analysis by slice) · 25 min.
+# Day 3 · Session 3 (Errors by slice, and one fix) · 25 min.
 #
 # One score for 9,000 appointments hides the places where the model fails. You break the boosted model's errors
 # down by clinic, age band and booking channel, put an interval on the weakest slices so that noise is not
-# mistaken for failure, and name the worst slice and the people it affects.
+# mistaken for failure, and name the worst slice. Then you test two candidate changes one at a time and measure
+# each on the slice it was aimed at **and on every other slice**.
 #
 # **AI policy: AI-tutor.**
 #
-# **Reference state.** `U.supplied_predictions()`: months 17 to 20 with `p_boosted` and the slice columns. The
-# operating threshold is the break-even probability of the cost table. No model is trained here.
+# **Reference state.** `U.supplied_predictions()` (months 17 to 20 with `p_boosted` and the slice columns) and
+# `U.modelling_table()`. The operating threshold is the break-even probability of the cost table.
 #
 # **Tasks**
-# - [ ] 1 · Overall errors at the operating threshold (4')
-# - [ ] 2 · A slice table: counts, rates and ranking (7')
-# - [ ] 3 · Three families of slices (5')
-# - [ ] 4 · Intervals for the weakest slices (5')
-# - [ ] 5 · Name the worst slice; say who is affected (4')
+# - [ ] 1 · A slice table for three families (6')
+# - [ ] 2 · Intervals for the weakest slices; name the worst (6')
+# - [ ] 3 · Two suspects, tested one at a time (7')
+# - [ ] 4 · The effect on every slice (4')
+# - [ ] 5 · The fix report: keep or drop each change (2')
 # - [ ] ✱ Stretch · Is the district a proxy for nationality group?
 
 # %%
@@ -47,25 +48,18 @@ from sklearn.metrics import roc_auc_score
 pred = U.supplied_predictions()
 threshold = U.break_even()
 y, p = pred.no_show.to_numpy(), pred.p_boosted.to_numpy()
-
-# %% [markdown]
-# ## 1 · Overall errors at the operating threshold (4')
-
-# %%
 m = U.confusion(y, p >= threshold)
 overall = {"n": len(y), "rate": float(y.mean()), "recall": m["TP"] / (m["TP"] + m["FN"]),
            "false_alarms": m["FP"] / (m["FP"] + m["TN"]), "roc_auc": float(roc_auc_score(y, p))}
 U.keep("d3_3_overall", overall)
-print(f"threshold {threshold:.3f}: {m}")
-print(f"recall {overall['recall']:.1%} (no-shows that get a call), false alarms {overall['false_alarms']:.1%} "
-      f"(attending patients who get a call), ROC AUC {overall['roc_auc']:.3f}")
+print(f"threshold {threshold:.3f}: recall {overall['recall']:.1%}, false alarms {overall['false_alarms']:.1%}, "
+      f"ROC AUC {overall['roc_auc']:.3f}")
 
 # %% [markdown]
-# Two kinds of harm sit behind these numbers. A **missed no-show** costs the clinic a slot, and costs another
-# patient the appointment they could have had. A **false alarm** costs the desk a call and the patient an
-# unnecessary interruption. Which slices carry more of each?
+# A **missed no-show** costs the clinic a slot and another patient the appointment they could have had. A
+# **false alarm** costs the desk a call and the patient an interruption. Which slices carry more of each?
 #
-# ## 2 · A slice table (7')
+# ## 1 · A slice table for three families (6')
 #
 # ✏️ **Exercise** · Write `slice_table(pred, by)`: one row per value of the column `by`, with `n`, `no_shows`,
 # `rate` (the no-show rate), `mean_p` (the mean predicted probability), `recall`, `false_alarms` and `roc_auc`
@@ -86,39 +80,30 @@ def slice_table(pred: pd.DataFrame, by: str) -> pd.DataFrame:
 
 
 # %%
-def table(by: str) -> pd.DataFrame:
+def table_by(by: str) -> pd.DataFrame:
     try:
         return slice_table(pred, by)
     except NotImplementedError:
         return U.slice_table(pred, by, threshold=threshold)
 
 
-by_channel = table("booking_channel")
-print(by_channel.round(3))
+by_clinic, by_age, by_channel = table_by("clinic"), table_by("age_band"), table_by("booking_channel")
+U.keep("d3_3_by_clinic", by_clinic); U.keep("d3_3_by_age", by_age); U.keep("d3_3_by_channel", by_channel)
+print(by_channel.round(3)); print(by_age.round(3)); print(by_clinic.round(3))
 ref = U.slice_table(pred, "booking_channel", threshold=threshold)
 U.check(np.allclose(by_channel[["recall", "false_alarms", "roc_auc"]], ref[["recall", "false_alarms", "roc_auc"]], atol=1e-6),
         "the slice table agrees with the reference")
-
-# %% [markdown]
-# 🔍 **Look at** `rate` next to `mean_p`: where the mean prediction is below the observed rate, the model
-# under-predicts for that group. Look at `recall` next to `rate`: a group with few no-shows has a low recall for
-# a good reason (few of its patients cross the threshold), so recall alone does not name a failing slice. The
-# ranking inside the slice (`roc_auc`) is the fairer comparison.
-#
-# ## 3 · Three families of slices (5')
-
-# %%
-by_clinic, by_age = table("clinic"), table("age_band")
-U.keep("d3_3_by_clinic", by_clinic); U.keep("d3_3_by_age", by_age); U.keep("d3_3_by_channel", by_channel)
-print(by_clinic.round(3)); print(by_age.round(3))
 errors = pd.concat([by_clinic.rename_axis("slice").assign(family="clinic"),
                     by_age.rename_axis("slice").assign(family="age band"),
                     by_channel.rename_axis("slice").assign(family="booking channel")]).reset_index()
-weakest = errors.sort_values("roc_auc").head(3)
-print("the three weakest slices by ROC AUC:"); print(weakest[["family", "slice", "n", "no_shows", "roc_auc"]].round(3).to_string(index=False))
 
 # %% [markdown]
-# ## 4 · Intervals for the weakest slices (5')
+# 🔍 **Look at** `rate` next to `mean_p`: where the mean prediction is below the observed rate, the model
+# under-predicts for that group. A group with few no-shows has a low recall for a good reason (few of its
+# patients cross the threshold), so recall alone does not name a failing slice. The ranking inside the slice
+# (`roc_auc`) is the fairer comparison.
+#
+# ## 2 · Intervals for the weakest slices (6')
 #
 # A slice of 300 rows has a noisy score. Before calling it a failure, put an interval on it.
 #
@@ -143,7 +128,7 @@ def auc_interval(y, p, n_boot: int) -> tuple[float, float]:
 # %%
 n_boot = U.pick(500, 150)
 rows = []
-for _, r in weakest.iterrows():
+for _, r in errors.sort_values("roc_auc").head(3).iterrows():
     col = {"clinic": "clinic", "age band": "age_band", "booking channel": "booking_channel"}[r.family]
     g = pred[pred[col] == r.slice]
     try:
@@ -154,48 +139,143 @@ for _, r in weakest.iterrows():
 intervals = pd.DataFrame(rows)
 U.keep("d3_3_intervals", intervals)
 print(intervals.round(3).to_string(index=False))
-print(f"overall ROC AUC: {overall['roc_auc']:.3f}")
+below = intervals[intervals.high < overall["roc_auc"]]
+target = str(below.sort_values("roc_auc").slice.iloc[0])
+U.keep("d3_3_worst", target)
+print(f"overall ROC AUC {overall['roc_auc']:.3f}; worst slice whose whole interval lies below it: {target}")
+U.check(target == "TAF-2", "the worst slice is the clinic TAF-2")
 
 # %% [markdown]
 # 🔍 **Look at** which intervals stay below the overall score and which reach it. A slice whose interval
 # contains the overall score may simply be small.
 #
-# ## 5 · Name the worst slice (4')
+# ## 3 · Two suspects, tested one at a time (7')
 #
-# ✏️ **Exercise** · Write `worst(intervals, overall_auc)`: the slice with the lowest ROC AUC among those whose
-# whole interval lies below the overall ROC AUC.
+# - **A.** Distance is missing for most patients of this clinic (Day 1 noticed it). *Change A: fill a missing
+#   distance from the median of the patient's district in the training rows.*
+# - **B.** At this clinic the first and the last slots of the day are missed far more often, and the model has
+#   never been given the slot hour. *Change B: add `hour` to the features.*
+#
+# Train on months 1 to 16, measure on months 17 to 20, one change at a time against the unchanged model.
 
 # %%
-def worst(intervals: pd.DataFrame, overall_auc: float) -> str:
+table = U.modelling_table(full=True)       # every row, in quick mode too: the change concerns one clinic of twelve
+dev, test = U.dev_test(table)
+train, val = U.last_block(dev)
+yv = val.no_show.to_numpy()
+here = table[table.clinic == target]
+print(f"{target}: distance missing for {here.distance_km.isna().mean():.0%} of rows "
+      f"(elsewhere {table[table.clinic != target].distance_km.isna().mean():.0%})")
+slot = pd.cut(table.hour, [0, 9, 18, 24], labels=["8-9", "10-18", "19-21"])
+rates = (table.groupby([table.clinic == target, slot], observed=True).no_show.mean().unstack() * 100).round(1)
+rates.index = ["other clinics", target]
+U.keep("d3_3_rates_by_slot", rates)
+print("no-show rate, %, by slot hour:"); print(rates)
+
+
+def boosted_on(features):
+    return U.make_pipeline(U.boosted(n_estimators=150), numeric=features, scale=False)
+
+
+def by_slice(p: np.ndarray, by: str = "clinic") -> pd.Series:
+    d = val.assign(p=p, age_band=U.age_band(val.age))
+    return d.groupby(by).apply(lambda g: roc_auc_score(g.no_show, g.p), include_groups=False)
+
+
+def fill_distance(train: pd.DataFrame, rows: pd.DataFrame) -> pd.DataFrame:
+    out = rows.copy()
+    out["distance_km"] = out.distance_km.fillna(out.district.map(train.groupby("district").distance_km.median()))
+    return out
+
+
+# %% [markdown]
+# ✏️ **Exercise** · Write `features_with_hour()`: the list of numeric features of the unchanged model
+# (`U.NUMERIC + U.HISTORY`) with `"hour"` added.
+
+# %%
+def features_with_hour() -> list[str]:
     # BEGIN SOLUTION
-    below = intervals[intervals.high < overall_auc]
-    return str(below.sort_values("roc_auc").slice.iloc[0])
+    return U.NUMERIC + U.HISTORY + ["hour"]
     # END SOLUTION
 
 
 # %%
 try:
-    name = worst(intervals, overall["roc_auc"])
+    feats_b = features_with_hour()
 except NotImplementedError:
-    name = U.reference("d3_3_worst")
-U.keep("d3_3_worst", name)
-w = errors[errors.slice == name].iloc[0]
-print(f"worst slice: {name}. {int(w.n)} appointments, {int(w.no_shows)} no-shows, ROC AUC {w.roc_auc:.3f}, recall {w.recall:.1%}")
-U.check(name == "TAF-2", "the worst slice is the clinic TAF-2")
-affected = (f"At {name} the model ranks patients little better than chance (ROC AUC {w.roc_auc:.2f} against "
-            f"{overall['roc_auc']:.2f} overall). The desk's calls there go to the wrong patients: no-shows are missed "
-            f"and slots stay empty for the patients of one clinic, while attending patients are called for nothing.")
-print(affected)
-U.save("D3_3_error_table.md", "# Lab 3.3: errors of the boosted model by slice, months 17 to 20\n\n"
+    feats_b = U.WITH_HOUR
+p0 = U.fit_predict(boosted_on(U.NUMERIC + U.HISTORY), train, val)
+p_a = U.fit_predict(boosted_on(U.NUMERIC + U.HISTORY), fill_distance(train, train), fill_distance(train, val))
+p_b = U.fit_predict(boosted_on(feats_b), train, val)
+before, after_a, after_b = by_slice(p0), by_slice(p_a), by_slice(p_b)
+for name, after in [("change A, distance from district", after_a), ("change B, slot hour", after_b)]:
+    print(f"{name}: {after[target]:.3f} at {target} (was {before[target]:.3f})")
+U.check(after_b[target] - before[target] > 0.08, "the slot hour repairs the ranking at the worst slice")
+
+# %% [markdown]
+# ## 4 · The effect on every slice (4')
+#
+# A fix aimed at one slice is finished only when you have looked at all the others.
+#
+# ✏️ **Exercise** · Write `effect(before, after)`: a DataFrame with the columns `before`, `after` and `change`
+# (after minus before), one row per slice.
+
+# %%
+def effect(before: pd.Series, after: pd.Series) -> pd.DataFrame:
+    # BEGIN SOLUTION
+    return pd.DataFrame({"before": before, "after": after, "change": after - before})
+    # END SOLUTION
+
+
+# %%
+def reference_effect(b, a):
+    return pd.DataFrame({"before": b, "after": a, "change": a - b})
+
+
+parts = {}
+for fam in ["clinic", "age_band", "booking_channel"]:
+    b, a_a, a_b = by_slice(p0, fam), by_slice(p_a, fam), by_slice(p_b, fam)
+    try:
+        ea, eb = effect(b, a_a), effect(b, a_b)
+    except NotImplementedError:
+        ea, eb = reference_effect(b, a_a), reference_effect(b, a_b)
+    parts[fam] = pd.DataFrame({"before": b, "change A": ea.change, "change B": eb.change, "after B": eb.after})
+every = pd.concat(parts, names=["family", "slice"])
+U.keep("d3_3_effect", every.reset_index())
+print(every.round(3))
+summary = pd.DataFrame({"roc_auc": [roc_auc_score(yv, p0), roc_auc_score(yv, p_a), roc_auc_score(yv, p_b)],
+                        "saving_top_quarter": [U.saving(yv, U.top_share(q, 0.25)) for q in (p0, p_a, p_b)]},
+                       index=["unchanged", "change A: distance from district", "change B: slot hour"])
+U.keep("d3_3_summary", summary)
+print(summary.round(3))
+worst_drop = float(every["change B"].min())
+U.check(worst_drop > -0.02, f"with change B no slice loses more than 0.02 of ROC AUC (largest fall {worst_drop:+.3f})")
+
+# %% [markdown]
+# 🔍 **Look at** three things. Change A stays inside the target slice's interval: the plausible story was
+# wrong, and only the measurement says so. Change B lifts the target slice a great deal and leaves the others where they were.
+# And no slice pays for the fix.
+#
+# ## 5 · The fix report (2')
+
+# %%
+report = (f"Target: {target} (ROC AUC {before[target]:.3f} before).\n\n"
+          f"- Change A, distance filled from the district: {after_a[target]:.3f} at {target} "
+          f"({after_a[target] - before[target]:+.3f}). Dropped: still inside the slice's interval.\n"
+          f"- Change B, slot hour added: {after_b[target]:.3f} at {target} ({after_b[target] - before[target]:+.3f}); "
+          f"overall {summary.roc_auc.iloc[0]:.3f} to {summary.roc_auc.iloc[2]:.3f}; largest fall in any other slice "
+          f"{worst_drop:+.3f}. Kept.\n"
+          f"- Measured once, on months 17 to 20. The comparison with an interval is Day 4's work.\n")
+print(report)
+U.save("D3_3_error_table.md", "# Lab 3.3: errors by slice, and one fix (months 17 to 20)\n\n"
        + U.md(errors.set_index(["family", "slice"])) + "\n\n## Intervals for the weakest slices\n\n"
-       + U.md(intervals.set_index("slice")) + "\n\n" + affected + "\n")
+       + U.md(intervals.set_index("slice")) + "\n\n## The fix\n\n" + report + "\n" + U.md(every) + "\n")
 
 # %% [markdown]
 # ## ✱ Stretch · Is the district a proxy for nationality group?
 #
-# `nationality_group` is not a feature. Could the model rebuild it from `district`? Compute, for each district,
-# the share of `saudi` appointments, and compare the spread of those shares with what chance alone would give
-# for districts of that size (shuffle `nationality_group` and recompute). If districts separated the groups
+# `nationality_group` is not a feature. Could the model rebuild it from `district`? Compare the spread of the
+# `saudi` share across districts with the spread when the group is shuffled. If districts separated the groups
 # strongly, every district effect the model learns would partly be a nationality effect.
 
 # %%
@@ -210,11 +290,12 @@ print(f"spread of the saudi share across districts: {share.std():.3f}; with the 
 # 1. Front-desk bookings have the lowest recall. Is that the failing slice?
 #    <details><summary>Answer</summary>Not by that evidence. Few front-desk patients miss, so few cross the
 #    threshold. Inside the slice the model ranks as well as elsewhere.</details>
-# 2. A slice of 120 rows has ROC AUC 0.61 with the interval 0.48 to 0.74. What do you report?
-#    <details><summary>Answer</summary>That the slice is too small to judge: the interval includes both chance
-#    and the overall score. Collect more rows before acting.</details>
-# 3. Why report errors by age band even when no band stands out? <details><summary>Answer</summary>Because the
-#    absence of a gap is a finding the model card needs, and next month's data may differ. A check that finds
-#    nothing still earns its place.</details>
+# 2. Change A looked like the obvious fix. Why test it at all? <details><summary>Answer</summary>Because obvious
+#    and true are different things. Distance is constant per patient, so the history features had already
+#    absorbed most of what it could tell.</details>
+# 3. Change B raises the target slice by 0.2 and lowers another by 0.03. Do you ship it?
+#    <details><summary>Answer</summary>Not before you know whether the 0.03 is noise (put an interval on it)
+#    and who is in that slice. A fix that moves harm from one group to another is a decision for the owner, not
+#    the engineer.</details>
 #
-# **Carry forward.** `artifacts/D3_3_error_table.md`. Lab 3.4 starts from a supplied copy of this table.
+# **Carry forward.** `artifacts/D3_3_error_table.md`. From Day 4 on, both models read the slot hour.

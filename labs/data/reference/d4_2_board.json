@@ -1,0 +1,55 @@
+{
+ "__frame__": {
+  "columns": [
+   "model",
+   "own score",
+   "in blend"
+  ],
+  "index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "data": [
+   [
+    "blend of the best three",
+    0.362179364,
+    false
+   ],
+   [
+    "boosted, 15 leaves",
+    0.3627354249,
+    true
+   ],
+   [
+    "boosted, 31 leaves",
+    0.359553737,
+    true
+   ],
+   [
+    "boosted, 7 leaves",
+    0.3573932017,
+    true
+   ],
+   [
+    "random forest",
+    0.3450839693,
+    false
+   ],
+   [
+    "logistic, C = 0.1",
+    0.3340633582,
+    false
+   ],
+   [
+    "logistic, C = 1",
+    0.3323880699,
+    false
+   ]
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "__frame__": {
+  "columns": [
+   0,
+   1,
+   "All"
+  ],
+  "index": [
+   "attended",
+   "late arrival, rebooked",
+   "late cancellation",
+   "no contact",
+   "All"
+  ],
+  "data": [
+   [
+    470,
+    0,
+    470
+   ],
+   [
+    1,
+    12,
+    13
+   ],
+   [
+    16,
+    16,
+    32
+   ],
+   [
+    0,
+    85,
+    85
+   ],
+   [
+    487,
+    113,
+    600
+   ]
+  ]
+ }
+}

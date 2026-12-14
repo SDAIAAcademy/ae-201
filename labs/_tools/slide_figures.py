@@ -1,11 +1,13 @@
-"""Print the figures of three teaching segments that no lab computes (trainer tool; run from labs/ in full mode).
+"""Print the figures of five teaching segments that no lab computes (trainer tool; run from labs/ in full mode).
 
     uv run python _tools/slide_figures.py
 
 missing    Day 1, session 3, slide missing-flag-decision: a synthetic table of Rayhan's chronic-care desk, where one
            column's absence carries the outcome and another's does not
 unseen     Day 1, session 3, slide serving-shape: columns made from tomorrow's batch against a fitted encoder
-logits     Day 3, session 2, slides logit-threshold and sigmoid-softmax: a threshold on scores before the squeeze
+extrapolation  Day 2, session 2, slide beyond-the-range: waiting time against booked load, outside the training range
+small_holdout  Day 2, session 3, slide small-holdout: one model's score on random holdouts of 300 and 3,000 rows
+representativeness  Day 3, session 3, slide representative: shares of rows by month block
 
 Every number on those slides is printed here. Nothing is written to data/.
 """
@@ -103,36 +105,59 @@ def unseen() -> None:
           "services", train.service.nunique())
 
 
-def logits() -> None:
-    table = U.modelling_table()
-    dev, _ = U.dev_test(table)
-    train, val = U.last_block(dev)
-    pipe = U.make_pipeline(U.logistic()).fit(U.frame(train), train[U.TARGET])
-    z = pipe.decision_function(U.frame(val))
-    p = pipe.predict_proba(U.frame(val))[:, 1]
-    y = val[U.TARGET].to_numpy()
-    be = U.break_even()
-    print("\n== logits: validation months 17 to 20,", len(val), "rows; break-even", round(be, 3))
-    print("decision_function: min", round(z.min(), 2), "median", round(float(np.median(z)), 2), "max", round(z.max(), 2),
-          "| share below 0:", round(float((z < 0).mean()), 3))
-    print("predict_proba:     min", round(p.min(), 3), "median", round(float(np.median(p)), 3), "max", round(p.max(), 3))
-    print("max |sigmoid(z) - p|:", float(np.abs(1 / (1 + np.exp(-z)) - p).max()))
-    for name, s in (("probability > 0.267", p > be), ("score > 0.267", z > be)):
-        print(f"{name:22} calls {s.mean():.1%} of patients, saving SAR {U.saving(y, s):,.0f} per 1,000")
-    print("logit of the break-even:", round(float(np.log(be / (1 - be))), 3),
-          "| sigmoid(0.267) =", round(float(1 / (1 + np.exp(-be))), 3))
-    idx = np.argsort(z)[[200, len(z) // 2, int(len(z) * 0.8), int(len(z) * 0.95), len(z) - 30]]
-    print("five rows: score, probability, call on score, call on probability")
-    for i in idx:
-        print(f"  {z[i]:+.2f}  {p[i]:.3f}  {z[i] > be}  {p[i] > be}")
-    # the parallel case: three outcomes of an appointment, one patient's three scores
-    s = np.array([0.30, -1.20, 0.10])                  # attends, cancels ahead, does not come
-    e = np.exp(s - s.max())
-    print("softmax of", s.tolist(), "->", (e / e.sum()).round(3).tolist(), "| no-show score alone", s[2])
+def extrapolation() -> None:
+    """Waiting time against the day's booked load: fit on days with at most 10 appointments booked ahead, then ask
+    both kinds of model about the busier days that the training rows never showed."""
+    from sklearn.linear_model import LinearRegression
+    t = U.waiting_table()
+    inside = t[t.booked_load <= 10]
+    X = ["booked_load"]
+    lin = LinearRegression().fit(inside[X], inside.waiting_minutes)
+    gb = U.boosted_regressor().fit(inside[X], inside.waiting_minutes)
+    print(f"\n== extrapolation: {len(inside)} training rows with loads 1 to 10; {len(t) - len(inside)} rows above 10")
+    print("load | rows | actual mean wait | linear | boosted")
+    for load in [4, 8, 10, 12, 14, 16]:
+        g = t[t.booked_load == load]
+        q = pd.DataFrame({"booked_load": [load]})
+        print(f"{load} | {len(g)} | {g.waiting_minutes.mean():.1f} | {lin.predict(q)[0]:.1f} | {gb.predict(q)[0]:.1f}")
+
+
+def small_holdout() -> None:
+    """How far one model's score moves between random holdouts of 300 and of 3,000 rows (no model is refitted)."""
+    from sklearn.metrics import average_precision_score
+    pred = U.supplied_predictions()
+    rng = np.random.default_rng(U.SEED + 11)
+    print("\n== small holdout: boosted model, months 17 to 20, average precision on all", len(pred), "rows:",
+          round(float(average_precision_score(pred.no_show, pred.p_boosted)), 3))
+    for n in (300, 3000):
+        s = [average_precision_score(g.no_show, g.p_boosted)
+             for g in (pred.iloc[rng.choice(len(pred), n, replace=False)] for _ in range(1000))]
+        lo, hi = np.percentile(s, [5, 95])
+        print(f"{n} rows: 90% of 1,000 random holdouts between {lo:.3f} and {hi:.3f}")
+    # five folds of 300 rows each, repeated with ten shuffles: the mean is far steadier than one fold
+    means = []
+    for _ in range(200):
+        idx = rng.choice(len(pred), 1500, replace=False)
+        folds = np.array_split(rng.permutation(idx), 5)
+        means.append(np.mean([average_precision_score(pred.no_show.iloc[f], pred.p_boosted.iloc[f]) for f in folds]))
+    lo, hi = np.percentile(means, [5, 95])
+    print(f"mean of five 300-row folds: 90% between {lo:.3f} and {hi:.3f}")
+
+
+def representativeness() -> None:
+    """Shares of rows by month block: the training months against the months of use."""
+    t = U.modelling_table(full=True)
+    block = pd.Series(np.where(t.month <= 16, "1-16", np.where(t.month <= 20, "17-20", "21-24")), index=t.index)
+    print("\n== representativeness: share of rows by month block")
+    print("booked in the app:  ", (t.booking_channel == "app").groupby(block).mean().round(3).to_dict())
+    print("first appointment:  ", t.prior_visits.eq(0).groupby(block).mean().round(3).to_dict())
+    print("aged 65 and over:   ", (U.age_band(t.age) == "65+").groupby(block).mean().round(3).to_dict())
 
 
 if __name__ == "__main__":
     assert not U.QUICK, "run in full mode"
     missing()
     unseen()
-    logits()
+    extrapolation()
+    small_holdout()
+    representativeness()

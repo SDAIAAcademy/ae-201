@@ -4,9 +4,9 @@
 
 data/validation_predictions.csv.gz   months 17 to 20, three models trained on months 1 to 16 (Days 3 and 4)
 data/fold_predictions.csv.gz         five time-ordered folds, baseline and challenger (Lab 4.1)
-data/slice_errors.csv                the boosted model's errors by slice, supplied to Lab 3.4
 data/reference/prework_key.json      the answers of the pre-work self-check
 
+Then run _tools/make_audit_vendor.py, which draws Labs 3.4 and 4.2's files from the validation predictions.
 The rest of data/reference/ is written by the solution runs themselves (AE201_WRITE_REF=1)."""
 
 from __future__ import annotations
@@ -38,14 +38,6 @@ def main() -> None:
     out["p_weighted"] = U.fit_predict(U.make_pipeline(U.boosted(class_weight="balanced"), scale=False), train, val).round(5)
     G.write_csv_gz(out, U.DATA / "validation_predictions.csv.gz")
     print("validation predictions:", len(out))
-
-    parts = []
-    for family, col in (("clinic", "clinic"), ("age band", "age_band"), ("booking channel", "booking_channel")):
-        t = U.slice_table(out, col).rename_axis("slice").reset_index()
-        t.insert(0, "family", family)
-        parts.append(t)
-    pd.concat(parts).round(4).to_csv(U.DATA / "slice_errors.csv", index=False, lineterminator="\n")
-    print("slice errors written")
 
     with_hour = U.NUMERIC + U.HISTORY + ["hour"]
     base = U.oof(U.make_pipeline(U.logistic(), numeric=with_hour), dev)

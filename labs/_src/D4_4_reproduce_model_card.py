@@ -3,24 +3,25 @@
 # dependencies = ["numpy>=2.0", "pandas>=2.2", "scipy>=1.14", "scikit-learn>=1.6", "lightgbm>=4.5", "matplotlib>=3.9", "tabulate>=0.9"]
 # ///
 # %% [markdown]
-# # Lab 4.4 · Reproduce, model card, capstone choice
+# # Lab 4.4 · Reproduce, review, model card
 #
-# Day 4 · Session 4 (Reproducible results and a model card) · 25 min.
+# Day 4 · Session 4 (Reproducible results, a review and a model card) · 25 min.
 #
 # A result that only its author can produce is an anecdote. You check the environment against the lock file,
-# run the course's script twice and compare, run it again from a clean clone, and only then open the test
-# months, once. The numbers go into a model card that says what Hadir is for, where it fails and who is harmed
-# by each kind of error. Last, you choose your capstone dataset.
+# run the course's script twice and from a clean clone, review a notebook a colleague sends you, and only then
+# open the test months, once. The numbers go into the model card of this version: what Hadir is for, where it
+# fails, what changed since the last version and who is harmed by each kind of error. Last, you choose your
+# capstone dataset.
 #
 # **AI policy: AI-tutor.**
 #
 # **Reference state.** The repository itself: `reproduce.py`, `uv.lock`, `data/` and `capstone/datasets.json`.
 #
 # **Tasks**
-# - [ ] 1 · The environment against the lock file (4')
-# - [ ] 2 · Run the script twice with one seed (6')
-# - [ ] 3 · Re-run from a clean clone (6')
-# - [ ] 4 · Open the test set once; draft the model card (6')
+# - [ ] 1 · The environment against the lock file (3')
+# - [ ] 2 · Run twice, then from a clean clone (5')
+# - [ ] 3 · Review a received notebook in order (5')
+# - [ ] 4 · Open the test set once; the model card of this version (9')
 # - [ ] 5 · Choose the capstone dataset (3')
 # - [ ] ✱ Stretch · Change the seed: how far do the numbers move?
 
@@ -49,7 +50,7 @@ LABS = Path.cwd()
 PACKAGES = ["numpy", "pandas", "scipy", "scikit-learn", "lightgbm"]
 
 # %% [markdown]
-# ## 1 · The environment against the lock file (4')
+# ## 1 · The environment against the lock file (3')
 #
 # `uv.lock` records the exact version of every package the course was built with. `uv sync --locked` installs
 # exactly those. In Colab the versions are Colab's, so expect differences there and write them down.
@@ -83,7 +84,7 @@ if not env.same.all():
 U.check(env.installed.notna().all(), "every package of the course is installed and its version is recorded")
 
 # %% [markdown]
-# ## 2 · The script twice, one seed (6')
+# ## 2 · Run twice, then from a clean clone (5')
 #
 # `reproduce.py` goes from the raw export to the results table: features, three models, five time-ordered
 # folds. `run_script` runs it in a folder and returns what it wrote.
@@ -133,8 +134,6 @@ print(f"two runs, same seed, same folder: largest difference in a fold score = {
 U.check(d12 < 1e-6, "the same seed gives the same numbers twice")
 
 # %% [markdown]
-# ## 3 · From a clean clone (6')
-#
 # Your working folder holds files that are not in the repository: outputs, caches, things you edited. A clean
 # clone has only what a reviewer gets. If the numbers come back from there, they are in the repository.
 
@@ -170,7 +169,59 @@ U.check(d13 < 1e-6, "the clean folder gives the same numbers as the working fold
 # a different library version may not. If the check fails after you changed a file, commit and run again: a
 # clone holds the last commit, not your unsaved work.
 #
-# ## 4 · Open the test set once; draft the model card (6')
+# ## 3 · Review a received notebook in order (5')
+#
+# A colleague at another clinic network sends the notebook below and asks whether they can report its score.
+# Read it in a fixed order, because each stage can spoil every stage after it: **rows** (who is in the table),
+# **split** (what the validation rows stand for), **preparation** (what was learnt from which rows),
+# **tuning** (which rows chose the settings), **metric** (whether the number answers the decision).
+#
+# ```python
+# df = pd.read_csv("appointments.csv")                     # every booking, same-day ones included
+# X = pd.get_dummies(df.drop(columns=["no_show"]))         # billed_sar and waiting_minutes stay in
+# X = StandardScaler().fit_transform(X)
+# X, y = SMOTE(random_state=0).fit_resample(X, df.no_show)  # balance the classes to 50/50
+# X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=0)
+# best = max(grid, key=lambda g: accuracy_score(y_te, fit(g, X_tr, y_tr).predict(X_te)))
+# print("accuracy", accuracy_score(y_te, fit(best, X_tr, y_tr).predict(X_te)))   # 0.94
+# ```
+#
+# ✏️ **Exercise** · Write `review()`: a dictionary with the keys `rows`, `split`, `preparation`, `tuning` and
+# `metric`, in that order, each with the first problem you find at that stage and what to do instead.
+
+# %%
+def review() -> dict:
+    # BEGIN SOLUTION
+    return {
+        "rows": "Same-day bookings are in, and billed_sar and waiting_minutes are recorded after the visit: keep only "
+                "rows and columns that exist the evening before.",
+        "split": "A random split mixes months and patients: split by time, with each patient's rows on one side.",
+        "preparation": "Scaling and SMOTE run on all rows before the split, so validation rows are partly synthetic "
+                       "copies of training rows: fit preparation inside the pipeline, on training rows only.",
+        "tuning": "The grid is chosen on the same rows that report the score: tune on inner folds, report on rows "
+                  "the search never saw.",
+        "metric": "Accuracy on balanced synthetic rows says nothing about a 20% outcome and a desk with limited "
+                  "calls: report average precision and the saving at the desk's capacity.",
+    }
+    # END SOLUTION
+
+
+# %%
+try:
+    found = review()
+except NotImplementedError:
+    found = U.reference("d4_4_review")
+U.keep("d4_4_review", found)
+for k, v in found.items():
+    print(f"{k:12} {v}")
+U.check(list(found) == ["rows", "split", "preparation", "tuning", "metric"] and all(len(v) > 30 for v in found.values()),
+        "one finding per stage, in the order of the review")
+
+# %% [markdown]
+# Report the first problem at each stage and stop judging the number: after the rows stage fails, no score from
+# this notebook can be reported. The review note goes back to the author with what to change, stage by stage.
+#
+# ## 4 · Open the test set once; the model card of this version (9')
 #
 # Months 21 to 24 have been closed all week. Every choice is made: features, models, settings. Now score them,
 # once. Whatever comes out goes into the card unchanged.
@@ -226,7 +277,13 @@ U.keep("d4_4_harms", who)
 b, g = first["folds"]["logistic regression"], first["folds"]["boosted trees"]
 card = f"""# Model card: Hadir, no-show risk for reminder calls
 
+**Version.** hadir-2 (boosted trees with the slot hour), seed {U.SEED}, trained on months 1 to 20.
 **Status.** Draft for review by the medical director and the data protection officer. Not in production.
+
+## Changes from the previous version
+hadir-1 (Day 2) had no slot hour. hadir-2 adds it after the error analysis of Lab 3.3 (ranking at TAF-2 repaired,
+no other slice worse by more than 0.02). Open before hadir-3: the label note of Lab 3.4 (two desks code late
+cancellations as attended) and the challenger notes of Labs 4.2 and 4.3. Each version keeps its own card.
 
 ## Intended use
 Rank tomorrow's booked appointments at Rayhan Family Clinics by the risk of a no-show, the evening before, so
@@ -329,6 +386,6 @@ U.save("D4_4_capstone_choice.md", plan)
 #    ignores or that was never added. Less often: an unpinned package or a missing seed.</details>
 # 3. What belongs in a model card that a results table does not hold? <details><summary>Answer</summary>The
 #    intended use and the uses it is not for, the data and what was left out, where the model is weaker, who is
-#    harmed by each error, and the limits of the validation.</details>
+#    harmed by each error, the limits of the validation, and what changed since the previous version.</details>
 #
 # **Carry forward.** `artifacts/D4_4_model_card.md` and `D4_4_capstone_choice.md` open the capstone day.

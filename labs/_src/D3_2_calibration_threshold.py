@@ -5,7 +5,7 @@
 # %% [markdown]
 # # Lab 3.2 · Calibrate and choose a threshold
 #
-# Day 3 · Session 2 (Calibration and thresholds) · 25 min.
+# Day 3 · Session 2 (Calibration by bands and thresholds) · 25 min.
 #
 # A threshold taken from costs only works if a predicted 30% means 30%. You check that for two boosted models
 # (one of them trained with class weights), calibrate the one that fails on one block of months, verify on the

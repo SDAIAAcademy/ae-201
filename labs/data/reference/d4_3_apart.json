@@ -1,0 +1,22 @@
+{
+ "__frame__": {
+  "columns": [
+   "appointments",
+   "no_show_rate"
+  ],
+  "index": [
+   "champion only",
+   "challenger only"
+  ],
+  "data": [
+   [
+    191,
+    0.219895288
+   ],
+   [
+    191,
+    0.3298429319
+   ]
+  ]
+ }
+}
