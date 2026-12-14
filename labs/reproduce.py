@@ -1,9 +1,9 @@
-"""Reproduce the headline results of Hadir from the raw export, with one fixed seed.
+"""Reproduce the headline results of the no-show model from the raw export, with one fixed seed.
 
     uv run --locked python reproduce.py                  # five time-ordered folds, three models
     uv run --locked python reproduce.py --test           # also opens the test months (21 to 24): do this once
     uv run --locked python reproduce.py --seed 7 --out artifacts/seed7.json
-    uv run --locked python reproduce.py --save artifacts/hadir.joblib   # the fitted pipeline as one file
+    uv run --locked python reproduce.py --save artifacts/noshow.joblib  # the fitted pipeline as one file
 
 The script reads data/appointments.csv.gz, builds the features (calendar, history from the past only), and
 scores the rule baseline, the regularised logistic regression and the boosted trees on the same folds. It
@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import average_precision_score, roc_auc_score
 
-import rayhan as U
+import clinics as U
 
 PACKAGES = ["numpy", "pandas", "scipy", "scikit-learn", "lightgbm"]
 

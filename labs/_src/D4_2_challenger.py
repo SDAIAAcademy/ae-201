@@ -38,12 +38,12 @@ if IN_COLAB:
     os.chdir("/content/ae-201/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rayhan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("clinics.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 import numpy as np
 import pandas as pd
-import rayhan as U
+import clinics as U
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 table = U.modelling_table()

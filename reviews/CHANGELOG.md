@@ -14,6 +14,7 @@ One shared course on the AI Engineering and Data Science paths: AE-201 absorbs D
 - Bank: 23 exam-style practice items (two "Choose TWO"), three items removed with their topics (importance, seasonal naive, logit threshold), references of moved items updated.
 - Pace: every day within 1,900 to 2,600 words on screen.
 - Sources: Cohen (1960), Northcutt and others (2021), Zinkevich's Rules of Machine Learning, Kohavi, Tang and Xu (2020), AutoGluon, Hollmann and others (2025).
+- Case study: the case organisation, its model and the three capstone organisations are described instead of named (a private network of family clinics and the no-show model; a gym chain, a vehicle inspection operator and a training institute). Clinic codes use neutral city codes (`C1-1` to `C4-2`, cities `C1` to `C4`) instead of city prefixes; the data were regenerated with the same seeds and hold the same numbers. The helpers module is renamed `labs/clinics.py` (`import clinics as U`); the capstone files are `gym_renewals.csv`, `inspection_retests.csv` and `training_completions.csv`, with sites `CLUB-A` to `CLUB-I`, `CENTRE-1` to `CENTRE-7` and `BRANCH-1` to `BRANCH-ONLINE`; model versions are `noshow-1` to `noshow-3`; the case slide of Day 1 has the id `case-clinic-network`.
 
 ## 2027.2.0 (2026-11-24)
 

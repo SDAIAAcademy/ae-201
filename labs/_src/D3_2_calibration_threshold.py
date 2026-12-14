@@ -36,12 +36,12 @@ if IN_COLAB:
     os.chdir("/content/ae-201/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rayhan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("clinics.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 import numpy as np
 import pandas as pd
-import rayhan as U
+import clinics as U
 from sklearn.isotonic import IsotonicRegression
 from sklearn.metrics import brier_score_loss, roc_auc_score
 
@@ -201,13 +201,13 @@ U.check(facts["saving"] > raw_saving, "the threshold only works on calibrated pr
 # ## 5 · The operating note for the desk (3')
 
 # %%
-note = (f"Operate Hadir at probability {chosen:.2f} on calibrated scores (calibrated on the two most recent months "
-        f"with outcomes). On months 19 to 20 this calls {facts['flagged']:.0%} of patients and saves SAR "
+note = (f"Operate the no-show model at probability {chosen:.2f} on calibrated scores (calibrated on the two most "
+        f"recent months with outcomes). On months 19 to 20 this calls {facts['flagged']:.0%} of patients and saves SAR "
         f"{facts['saving']:,.0f} per 1,000 appointments against calling nobody. Recalibrate monthly: the no-show "
         f"rate moves. If the desk cannot call that many, call from the top of the list; the saving falls to SAR "
         f"{facts['top_quarter']:,.0f} at a quarter of patients." if facts["flagged"] > 0.25 else
-        f"Operate Hadir at probability {chosen:.2f} on calibrated scores (calibrated on the two most recent months "
-        f"with outcomes). On months 19 to 20 this calls {facts['flagged']:.0%} of patients, within the desk's "
+        f"Operate the no-show model at probability {chosen:.2f} on calibrated scores (calibrated on the two most "
+        f"recent months with outcomes). On months 19 to 20 this calls {facts['flagged']:.0%} of patients, within the desk's "
         f"capacity, and saves SAR {facts['saving']:,.0f} per 1,000 appointments against calling nobody. "
         f"Recalibrate monthly: the no-show rate moves.")
 print(note)

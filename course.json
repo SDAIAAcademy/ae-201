@@ -78,8 +78,8 @@
     }
   ],
   "case_study": {
-    "name": "Rayhan Family Clinics",
-    "summary": "Rayhan Family Clinics is a fictional private network of 12 family clinics in four Saudi cities. Participants work on 60,000 synthetic appointments over two years to build Hadir, a model that ranks tomorrow's appointments by the risk of a no-show for the desk that makes reminder calls. All data are synthetic, generated with a fixed seed, with planted leakage, missing values, a change over time and one clinic where the first model fails."
+    "name": "A private network of family clinics",
+    "summary": "A fictional private network of 12 family clinics in four Saudi cities (the case organisation). Participants work on 60,000 synthetic appointments over two years to build the no-show model, which ranks tomorrow's appointments by the risk of a no-show for the desk that makes reminder calls. All data are synthetic, generated with a fixed seed, with planted leakage, missing values, a change over time and one clinic where the first model fails."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",

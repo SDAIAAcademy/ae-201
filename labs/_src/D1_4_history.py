@@ -36,12 +36,12 @@ if IN_COLAB:
     os.chdir("/content/ae-201/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rayhan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("clinics.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 import numpy as np
 import pandas as pd
-import rayhan as U
+import clinics as U
 from sklearn.metrics import average_precision_score
 
 raw = U.appointments()
@@ -191,7 +191,7 @@ U.save("D1_4_history.md", "# Lab 1.4: what three history features are worth (ave
 # %% [markdown]
 # ## 6 · One feature, two implementations (5')
 #
-# The booking app that will call Hadir computes its own inputs. Its developers wrote two of them again.
+# The booking app that will call the model computes its own inputs. Its developers wrote two of them again.
 # `lead_days` counts whole 24-hour periods between the booking moment and the appointment moment; your training
 # code counts calendar days. `prior_no_show_rate` is sent as a percentage, as the app's screens show it. Each
 # looks right on its own. When training and serving compute a feature differently, the model meets inputs it

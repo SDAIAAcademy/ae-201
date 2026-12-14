@@ -7,10 +7,11 @@
 #
 # Day 1 · Session 1 (Frame the decision, then the task) · 25 min.
 #
-# Rayhan Family Clinics wants a model, Hadir, that tells the reminder-call desk whom to call. Before any model
-# you write down what is predicted, for which rows and at which moment, and you mark every column that is known
-# at that moment. Then you decide which of the known columns a clinic could justify using. Last, you name the
-# kind of task behind four other questions and compute two regression errors by hand.
+# A private network of family clinics (the case organisation) wants a model, the no-show model, that tells its
+# reminder-call desk whom to call. Before any model you write down what is predicted, for which rows and at which
+# moment, and you mark every column that is known at that moment. Then you decide which of the known columns a
+# clinic could justify using. Last, you name the kind of task behind four other questions and compute two
+# regression errors by hand.
 #
 # **AI policy: AI-tutor.** An assistant may explain a dataframe call; the framing is yours.
 #
@@ -37,12 +38,12 @@ if IN_COLAB:
     os.chdir("/content/ae-201/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rayhan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("clinics.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 import numpy as np
 import pandas as pd
-import rayhan as U
+import clinics as U
 
 raw = U.add_calendar(U.appointments())
 dictionary = U.columns()
@@ -192,7 +193,7 @@ U.check(not decisions["nationality_group"][0] and not decisions["patient_id"][0]
         "nationality group and the patient identifier are not features")
 features = [c for c in known if c not in ("appointment_id", "patient_id", "city", "booked_at", "appointment_at",
                                          "sex", "nationality_group")]
-U.save("D1_1_framing.md", "# Hadir: framing sheet\n\n"
+U.save("D1_1_framing.md", "# No-show model: framing sheet\n\n"
        f"- Target: `{frame['target']}`. Unit: one {frame['unit']}. Moment: {frame['moment']}.\n"
        f"- Population: appointments booked at least one day before ({len(pop):,} of {len(raw):,}).\n"
        f"- No-show rate in the population: {facts['rate_population']:.1%}.\n"

@@ -37,12 +37,12 @@ if IN_COLAB:
     os.chdir("/content/ae-201/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rayhan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("clinics.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 import numpy as np
 import pandas as pd
-import rayhan as U
+import clinics as U
 from sklearn.metrics import roc_auc_score
 
 pred = U.supplied_predictions()
@@ -143,7 +143,7 @@ below = intervals[intervals.high < overall["roc_auc"]]
 target = str(below.sort_values("roc_auc").slice.iloc[0])
 U.keep("d3_3_worst", target)
 print(f"overall ROC AUC {overall['roc_auc']:.3f}; worst slice whose whole interval lies below it: {target}")
-U.check(target == "TAF-2", "the worst slice is the clinic TAF-2")
+U.check(target == "C4-2", "the worst slice is the clinic C4-2")
 
 # %% [markdown]
 # 🔍 **Look at** which intervals stay below the overall score and which reach it. A slice whose interval

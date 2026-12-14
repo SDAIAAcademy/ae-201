@@ -1,4 +1,4 @@
-"""Write the synthetic data of the course: Rayhan Family Clinics, a fictional network of 12 family clinics.
+"""Write the synthetic data of the course: a fictional private network of 12 family clinics (the case organisation).
 
     uv run python prepare_data.py            # writes data/appointments.csv.gz and the small files beside it
 
@@ -13,7 +13,7 @@ Planted on purpose, each found by a named lab:
   - a rising no-show rate, text reminders from month 12 and a change in
     the booking app in month 15                                            (Lab 2.3)
   - billed_sar and waiting_minutes, recorded after the visit               (Labs 1.1 and 2.4)
-  - one clinic, TAF-2, where early and late slots are missed far more
+  - one clinic, C4-2, where early and late slots are missed far more
     often and where distance is mostly not recorded                        (Labs 3.3 and 3.4)
 """
 
@@ -35,12 +35,12 @@ DAYS = 730
 DATA = Path(__file__).resolve().parent / "data"
 
 CLINICS = {  # code: (city, share of patients, typical distance in km, effect on no-shows, typical wait in minutes)
-    "RYD-1": ("Riyadh", 0.12, 6.0, 0.00, 14), "RYD-2": ("Riyadh", 0.11, 7.5, 0.10, 22),
-    "RYD-3": ("Riyadh", 0.10, 5.0, -0.15, 12), "RYD-4": ("Riyadh", 0.08, 9.0, 0.20, 17),
-    "JED-1": ("Jeddah", 0.10, 6.5, 0.05, 15), "JED-2": ("Jeddah", 0.09, 5.5, -0.10, 13),
-    "JED-3": ("Jeddah", 0.08, 8.0, 0.15, 26), "DMM-1": ("Dammam", 0.08, 6.0, -0.05, 12),
-    "DMM-2": ("Dammam", 0.07, 7.0, 0.05, 16), "DMM-3": ("Dammam", 0.05, 5.0, -0.20, 11),
-    "TAF-1": ("Taif", 0.06, 6.0, 0.00, 13), "TAF-2": ("Taif", 0.06, 14.0, -0.10, 15),
+    "C3-1": ("C3", 0.12, 6.0, 0.00, 14), "C3-2": ("C3", 0.11, 7.5, 0.10, 22),
+    "C3-3": ("C3", 0.10, 5.0, -0.15, 12), "C3-4": ("C3", 0.08, 9.0, 0.20, 17),
+    "C2-1": ("C2", 0.10, 6.5, 0.05, 15), "C2-2": ("C2", 0.09, 5.5, -0.10, 13),
+    "C2-3": ("C2", 0.08, 8.0, 0.15, 26), "C1-1": ("C1", 0.08, 6.0, -0.05, 12),
+    "C1-2": ("C1", 0.07, 7.0, 0.05, 16), "C1-3": ("C1", 0.05, 5.0, -0.20, 11),
+    "C4-1": ("C4", 0.06, 6.0, 0.00, 13), "C4-2": ("C4", 0.06, 14.0, -0.10, 15),
 }
 SERVICES = {  # name: (share, effect on no-shows, fee in SAR, extra wait)
     "family_medicine": (0.38, 0.00, 150, 0), "pediatrics": (0.17, -0.05, 160, 3),
@@ -49,7 +49,7 @@ SERVICES = {  # name: (share, effect on no-shows, fee in SAR, extra wait)
 }
 CHANNELS = ["app", "phone", "front_desk", "referral"]
 CHANNEL_EFFECT = {"app": -0.35, "phone": 0.0, "front_desk": -0.35, "referral": -0.15}
-RURAL = "TAF-2"            # the clinic whose patients travel far and whose form does not ask for the address
+RURAL = "C4-2"             # the clinic whose patients travel far and whose form does not ask for the address
 APP_CHANGE_DAY = 426       # one-tap booking arrives in the app: bookings get easier to make and to forget
 SMS_DAY = 11 * 30          # automatic text reminders start for patients who agreed to messages
 
@@ -239,8 +239,8 @@ VALIDATION_TASKS = [
     {"id": "T1", "task": "Predict tomorrow's no-shows for the call list. Most patients have visited before; the "
      "model is retrained each month on all past appointments.", "scheme": "time-ordered",
      "reason": "It is used on the future: train on the past, validate on later months."},
-    {"id": "T2", "task": "Rayhan opens a clinic in a new city next year. The model must rank no-show risk for "
-     "patients it has never seen.", "scheme": "grouped",
+    {"id": "T2", "task": "The clinic network opens a clinic in a new city next year. The model must rank no-show "
+     "risk for patients it has never seen.", "scheme": "grouped",
      "reason": "Every scored patient is new: keep each patient entirely on one side of the split."},
     {"id": "T3", "task": "A one-off audit: 3,000 scanned referral letters from last March, each from a different "
      "patient, are labelled complete or incomplete. A classifier will label the 40,000 remaining letters of the "

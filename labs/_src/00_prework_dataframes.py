@@ -8,9 +8,10 @@
 # Before Day 1 · about two hours with the reading.
 #
 # The course assumes you can filter, group, join and plot a table without looking each call up. This notebook
-# is a refresher on the course's own data, the appointments of Rayhan Family Clinics (a fictional network; the
-# data are synthetic). It ends when all ten self-check questions print a check mark. The supervised entry quiz
-# on the first morning asks questions of the same kind, on paper, without an assistant.
+# is a refresher on the course's own data, the appointments of a private network of family clinics (the case
+# organisation; it is fictional and the data are synthetic). It ends when all ten self-check questions print a
+# check mark. The supervised entry quiz on the first morning asks questions of the same kind, on paper, without
+# an assistant.
 #
 # **AI policy: AI-tutor.** Ask an assistant to explain a call; write the answers yourself.
 #
@@ -28,12 +29,12 @@ if IN_COLAB:
     os.chdir("/content/ae-201/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rayhan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("clinics.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 import numpy as np
 import pandas as pd
-import rayhan as U
+import clinics as U
 
 raw = U.appointments(full=True)
 print(raw.shape)
@@ -50,13 +51,13 @@ print(len(phone), "appointments booked by phone")
 print(raw.loc[raw.age > 110, ["appointment_id", "age"]].head(3))
 
 # %% [markdown]
-# ✏️ **Q1** · How many appointments were booked through the app at clinic `RYD-1`?
+# ✏️ **Q1** · How many appointments were booked through the app at clinic `C3-1`?
 # ✏️ **Q2** · What share of all appointments are no-shows (`no_show == 1`)? Round to three decimals.
 
 # %%
 def q1(raw) -> int:
     # BEGIN SOLUTION
-    return int(((raw.booking_channel == "app") & (raw.clinic == "RYD-1")).sum())
+    return int(((raw.booking_channel == "app") & (raw.clinic == "C3-1")).sum())
     # END SOLUTION
 
 

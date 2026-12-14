@@ -19,10 +19,10 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import rayhan as U  # noqa: E402
+import clinics as U  # noqa: E402
 
 # Two desks record a cancellation made less than two hours before the slot as "cancelled", not as a no-show
-CODED_AS_CANCELLED = ["JED-2", "RYD-3"]
+CODED_AS_CANCELLED = ["C2-2", "C3-3"]
 EVENTS = ["attended", "no contact", "late cancellation", "late arrival, rebooked"]
 
 

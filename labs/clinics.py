@@ -1,12 +1,12 @@
 """Shared helpers for the labs of Machine Learning Foundations and Model Evaluation (SDAIA Academy, AE-201).
 
-Rayhan Family Clinics is a fictional network of 12 family clinics. Every file in data/ is synthetic and written
-by prepare_data.py with a fixed seed. The model the course builds is called Hadir: it ranks tomorrow's
+The case organisation is a fictional private network of 12 family clinics. Every file in data/ is synthetic and
+written by prepare_data.py with a fixed seed. The model the course builds, the no-show model, ranks tomorrow's
 appointments by the risk that the patient does not come, for the desk that makes reminder calls.
 
-    import rayhan as U
+    import clinics as U
     raw = U.appointments()                 # the 60,000 appointments as exported
-    table = U.modelling_table()            # the rows Hadir can score, with calendar and history features
+    table = U.modelling_table()            # the rows the model can score, with calendar and history features
     dev, test = U.dev_test(table)          # months 1 to 20 for all the work; months 21 to 24 stay closed
     folds = U.time_folds(dev)              # five time-ordered folds inside the development months
     pipe = U.make_pipeline(U.logistic())   # impute, encode and scale, fitted on training rows only
@@ -214,7 +214,7 @@ def age_band(age: pd.Series) -> pd.Series:
 
 
 def modelling_table(history: bool = True, full: bool = False) -> pd.DataFrame:
-    """The rows Hadir can score, ready for a pipeline (the reference state most labs start from).
+    """The rows the model can score, ready for a pipeline (the reference state most labs start from).
 
     Same-day bookings are left out: the call list is made the day before. Impossible ages become missing.
     Calendar features are added, and the three history features unless history=False. full=True gives every

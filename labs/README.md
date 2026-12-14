@@ -1,6 +1,6 @@
 # Machine Learning Foundations and Model Evaluation: labs
 
-Hands-on notebooks for the SDAIA Academy course **AE-201 Machine Learning Foundations and Model Evaluation**. Every lab works on **Rayhan Family Clinics**, a fictional network of twelve family clinics, and on **Hadir**, the model that ranks tomorrow's appointments by the risk of a no-show. The 60,000 appointments are synthetic: no row describes a real person. They are modelled on health appointments, so the labs handle them as if they were sensitive.
+Hands-on notebooks for the SDAIA Academy course **AE-201 Machine Learning Foundations and Model Evaluation**. Every lab works on **a fictional private network of twelve family clinics** (the case organisation), and on **the no-show model**, which ranks tomorrow's appointments by the risk of a no-show. The 60,000 appointments are synthetic: no row describes a real person. They are modelled on health appointments, so the labs handle them as if they were sensitive.
 
 A laptop processor or a Colab CPU runtime is enough. No lab calls a hosted model, needs a key or downloads a model.
 
@@ -45,7 +45,7 @@ uv run jupyter lab
 
 ## How a lab works
 
-- Every lab starts from a **supplied reference state**: the data in `data/` and the helper `rayhan.py` (`import rayhan as U`). No lab needs the output of an earlier one. Days 3 and 4 read supplied predictions (`data/validation_predictions.csv.gz`, `data/fold_predictions.csv.gz`) and two supplied files (`data/label_audit.csv`, `data/vendor_scores.csv`).
+- Every lab starts from a **supplied reference state**: the data in `data/` and the helper `clinics.py` (`import clinics as U`). No lab needs the output of an earlier one. Days 3 and 4 read supplied predictions (`data/validation_predictions.csv.gz`, `data/fold_predictions.csv.gz`) and two supplied files (`data/label_audit.csv`, `data/vendor_scores.csv`).
 - Exercises are marked **✏️ Exercise** and raise `NotImplementedError` until you fill them in. The cell after each one falls back on a reference result from `data/reference/`, says that it did, and the rest of the notebook runs.
 - Cells print self-checks (✅ or ❌) on your results.
 - Each lab writes its evidence (a table, a note, a plot) to `artifacts/`, which git ignores.
@@ -83,7 +83,7 @@ Months 1 to 20 are the development months. Months 21 to 24 are the test set: `re
 ```bash
 uv run --locked python reproduce.py                  # rule, logistic regression, boosted trees on five folds
 uv run --locked python reproduce.py --test           # also the test months
-uv run --locked python reproduce.py --save artifacts/hadir.joblib
+uv run --locked python reproduce.py --save artifacts/noshow.joblib
 ```
 
 ## Capstone and follow-up

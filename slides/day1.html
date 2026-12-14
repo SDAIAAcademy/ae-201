@@ -17,16 +17,16 @@
   <aside class="notes"><p>FN-105 showed each of these ideas once on 5,000 tickets. Here they become habits on 60,000 appointments, with a pipeline, a validation scheme and a comparison you can defend. The course serves both the AI Engineering and the Data Science paths: engineers will recognise the serving questions, analysts the statistical ones, and every model needs both.</p></aside>
 </section>
 
-<section class="slide" id="case-rayhan">
+<section class="slide" id="case-clinic-network">
   <div class="kicker">The case study</div>
-  <h2>Rayhan Family Clinics wants to know whom to remind</h2>
+  <h2>A private network of family clinics wants to know whom to remind</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>The network</h4><p class="small mb0">A fictional network of 12 family clinics in four cities. 60,000 synthetic appointments over 24 months.</p></div>
     <div class="card c-coral"><h4>The problem</h4><p class="small mb0">One appointment in six is missed without notice. The reminder desk can call about a quarter of tomorrow's patients.</p></div>
-    <div class="card c-purple"><h4>The model</h4><p class="small mb0">Hadir ranks tomorrow's appointments by the risk of a no-show. You build it and defend its numbers.</p></div>
+    <div class="card c-purple"><h4>The model</h4><p class="small mb0">The no-show model ranks tomorrow's appointments by the risk of a no-show. You build it and defend its numbers.</p></div>
   </div>
   <div class="callout note mt"><b>Synthetic, and treated as sensitive.</b> No row describes a real person; every lab handles the data as health data.</div>
-  <aside class="notes"><p>People you will meet, by role: the medical director decides whether Hadir goes live. The patient access manager runs the reminder-call desk and owns the cost table. The data protection officer signs the framing sheet. The operations analyst wrote the first notebook, which scored far too well; you audit it on Day 2. Setup: everyone ran 00_setup_check.ipynb with the pre-work (Colab, or uv sync then uv run jupyter lab on a laptop). Give five minutes to anyone whose check failed; the usual cause on a laptop is an old Python, which uv sync fixes.</p></aside>
+  <aside class="notes"><p>People you will meet, by role: the medical director decides whether the model goes live. The patient access manager runs the reminder-call desk and owns the cost table. The data protection officer signs the framing sheet. The operations analyst wrote the first notebook, which scored far too well; you audit it on Day 2. Setup: everyone ran 00_setup_check.ipynb with the pre-work (Colab, or uv sync then uv run jupyter lab on a laptop). Give five minutes to anyone whose check failed; the usual cause on a laptop is an old Python, which uv sync fixes.</p></aside>
 </section>
 
 <!-- Session 1 -->
@@ -121,14 +121,14 @@
   <div class="kicker">Which kind of task</div>
   <h2>The decision says what to predict: a class, a number or an order</h2>
   <table class="t small">
-    <tr><th>The decision needs</th><th>Task</th><th>A Rayhan question</th></tr>
+    <tr><th>The decision needs</th><th>Task</th><th>A question at the clinics</th></tr>
     <tr><td>A yes or no per row</td><td>Classification</td><td>Send an automatic text to this patient?</td></tr>
     <tr><td>A number per row</td><td>Regression</td><td>How many minutes will this patient wait?</td></tr>
     <tr class="hl"><td>An order, under a capacity</td><td>Ranking</td><td>Whom does the desk call first, with 200 calls?</td></tr>
     <tr><td>Groups, with no outcome column</td><td>No label</td><td>Which patients behave alike?</td></tr>
   </table>
-  <p class="lead mt">Hadir predicts a class and is used as a ranking: the desk calls a quarter.</p>
-  <aside class="notes"><p>Lab 1.1, task 6 asks the four questions. The waiting time is a post-visit column, forbidden as a feature of Hadir, and a proper target for a waiting-time model: what a column may be depends on the task. Grouping without labels is taught in DS-203. The kind of task also fixes the score: a ranking is scored at the top of the list, which is why Day 1 scores rankings.</p></aside>
+  <p class="lead mt">The no-show model predicts a class and is used as a ranking: the desk calls a quarter.</p>
+  <aside class="notes"><p>Lab 1.1, task 6 asks the four questions. The waiting time is a post-visit column, forbidden as a feature of the no-show model, and a proper target for a waiting-time model: what a column may be depends on the task. Grouping without labels is taught in DS-203. The kind of task also fixes the score: a ranking is scored at the top of the list, which is why Day 1 scores rankings.</p></aside>
 </section>
 
 <section class="slide" id="mae-mape" data-lo="LO1 LO3">
@@ -230,7 +230,7 @@
     <tr><td>A random quarter</td><td class="num">0.203</td><td class="num">26%</td><td class="num">20%</td><td class="num">SAR -707</td></tr>
     <tr class="hl"><td>The card's top quarter</td><td class="num">0.232</td><td class="num">30%</td><td class="num">24%</td><td class="num">SAR -321</td></tr>
   </table>
-  <div class="callout warn mt"><b>The bar for Hadir.</b> A call pays above a 26.7% hit rate; the card reaches 24%.</div>
+  <div class="callout warn mt"><b>The bar for the no-show model.</b> A call pays above a 26.7% hit rate; the card reaches 24%.</div>
   <aside class="notes"><p>From Lab 1.2. Saving per 1,000 appointments against calling nobody: each call SAR 12, each rescued slot SAR 150, three rescues in ten hits. This negative number is the most useful result of Day 1: it says what "good enough" means. Three habits for every baseline: the same rows as every model, one ranking score and one decision score fixed for the week, and the baseline never dropped from a results table. Day 4's paired comparison rests on them.</p></aside>
 </section>
 
@@ -278,12 +278,12 @@
   <div class="cols cols-2 mid">
     <div class="bars">
       <div class="row"><span>Eleven clinics</span><div class="bar c-teal" style="--w:10%"></div><span class="val">5% to 8%</span></div>
-      <div class="row"><span>TAF-2</span><div class="bar c-coral" style="--w:80%"></div><span class="val">63%</span></div>
+      <div class="row"><span>C4-2</span><div class="bar c-coral" style="--w:80%"></div><span class="val">63%</span></div>
     </div>
     <ul class="bullets">
       <li>Share of rows without <code>distance_km</code>, by clinic</li>
       <li>One clinic's registration form does not ask for the address</li>
-      <li>"Missing" there means "patient of TAF-2", not "unknown"</li>
+      <li>"Missing" there means "patient of C4-2", not "unknown"</li>
       <li>Keep a flag that says a value was missing</li>
     </ul>
   </div>
@@ -299,7 +299,7 @@
     <tr><td><code>weight_kg</code> 15.6%: scale skipped</td><td class="num">0.219</td><td class="num">0.217</td><td>-0.02 to +0.02</td></tr>
   </table>
   <p class="lead mt">A flag earns its column when the gap carries the outcome and its cause persists at the moment of prediction. With both flags, average precision rises from 0.246 to 0.329.</p>
-  <aside class="notes"><p>A parallel table, not the appointments: 12,000 synthetic follow-ups of Rayhan's chronic-care desk, months 1 to 18 for training and 19 to 24 for validation, computed by labs/_tools/slide_figures.py. A missing HbA1c means the patient has drifted away from the clinic, which predicts a missed follow-up. Weight is missing when a shift skipped the scale: its flag's coefficient is -0.004, harmless and useless. The imputed median alone cannot carry the signal: it puts the drifting patients in the middle of the normal range. Ask the room for one more case where a gap is a signal.</p></aside>
+  <aside class="notes"><p>A parallel table, not the appointments: 12,000 synthetic follow-ups of the clinic network's chronic-care desk, months 1 to 18 for training and 19 to 24 for validation, computed by labs/_tools/slide_figures.py. A missing HbA1c means the patient has drifted away from the clinic, which predicts a missed follow-up. Weight is missing when a shift skipped the scale: its flag's coefficient is -0.004, harmless and useless. The imputed median alone cannot carry the signal: it puts the drifting patients in the middle of the normal range. Ask the room for one more case where a gap is a signal.</p></aside>
 </section>
 
 <section class="slide" id="impute-encode-scale" data-lo="LO2">
@@ -339,7 +339,7 @@ model.predict_proba(X_batch)
     <div class="card c-teal"><h4>Fitted encoder</h4><p class="small mb0"><code>OneHotEncoder(handle_unknown="ignore")</code>: the same batch gives <b>29</b> columns.</p></div>
     <div class="card c-cyan"><h4>An unseen category</h4><p class="small mb0">A new channel <code>kiosk</code>: still 29 columns; its block is all zeros.</p></div>
   </div>
-  <aside class="notes"><p>Computed by labs/_tools/slide_figures.py on the four LOW columns, training months 1 to 16, and the first day of month 17 at JED-1. The kiosk channel is hypothetical: in the appointments no category of months 17 to 20 is new. Any line that derives columns from the rows being scored (get_dummies, a fresh fit) breaks at serving time; passed as a bare array whose width happens to match, it would put values in the wrong columns without an error. The width is fixed when the encoder is fitted and ships inside the pipeline. With grouping of rare values, an unseen value joins the rare column.</p></aside>
+  <aside class="notes"><p>Computed by labs/_tools/slide_figures.py on the four LOW columns, training months 1 to 16, and the first day of month 17 at C2-1. The kiosk channel is hypothetical: in the appointments no category of months 17 to 20 is new. Any line that derives columns from the rows being scored (get_dummies, a fresh fit) breaks at serving time; passed as a bare array whose width happens to match, it would put values in the wrong columns without an error. The width is fixed when the encoder is fitted and ships inside the pipeline. With grouping of rare values, an unseen value joins the rare column.</p></aside>
 </section>
 
 <section class="slide" id="fit-on-train-only" data-lo="LO2">
@@ -533,7 +533,7 @@ rate = (missed + 3 * overall) / (seen + 3)</code></pre>
 
 <section class="slide" id="check-history" data-lo="LO4">
   <div class="kicker">Checkpoint</div>
-  <h2>Which feature can Hadir use the evening before?</h2>
+  <h2>Which feature can the model use the evening before?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
     <p class="lead">Four candidate features for an appointment on 14 May. Which one exists when the call list is made on 13 May?</p>
     <div class="opts">

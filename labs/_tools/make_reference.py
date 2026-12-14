@@ -20,7 +20,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import prepare_data as G  # noqa: E402
-import rayhan as U  # noqa: E402
+import clinics as U  # noqa: E402
 
 assert not U.QUICK, "run in full mode"
 KEEP = ["appointment_id", "patient_id", "appointment_at", "month", "clinic", "booking_channel", "service", "age",
@@ -53,7 +53,7 @@ def main() -> None:
     raw = U.appointments(full=True)
     monthly = raw.groupby(raw.appointment_at.dt.to_period("M")).no_show.mean()
     first = raw.sort_values("appointment_at").groupby("patient_id").head(1)
-    key = {"q1": int(((raw.booking_channel == "app") & (raw.clinic == "RYD-1")).sum()),
+    key = {"q1": int(((raw.booking_channel == "app") & (raw.clinic == "C3-1")).sum()),
            "q2": round(float(raw.no_show.mean()), 3),
            "q3": raw.drop(columns="waiting_minutes").isna().mean().idxmax(),
            "q4": float(raw.age[raw.age <= 110].median()),

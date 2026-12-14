@@ -40,7 +40,7 @@ Participants build and evaluate a tabular prediction model the way it will be us
 
 ## Case study
 
-**Rayhan Family Clinics** is a fictional private network of 12 family clinics in four cities. Every lab works on its 60,000 synthetic appointments over two years (12,164 patients), to build and evaluate **Hadir**, a model that ranks tomorrow's appointments by the risk of a no-show for the desk that makes reminder calls. Two supplied files extend it: an audit of 600 labels coded twice (Day 3) and a vendor's scores for four months (Day 4).
+The case organisation is **a fictional private network of 12 family clinics** in four cities. Every lab works on its 60,000 synthetic appointments over two years (12,164 patients), to build and evaluate **the no-show model**, which ranks tomorrow's appointments by the risk of a no-show for the desk that makes reminder calls. Two supplied files extend it: an audit of 600 labels coded twice (Day 3) and a vendor's scores for four months (Day 4).
 
 The data are synthetic and generated with a fixed seed by `labs/prepare_data.py`; no row describes a real person. They are modelled on health appointments, so the course treats them as sensitive. Planted on purpose: same-day bookings that cannot be scored the evening before, missing and impossible values, a patient habit that only history features explain, a change in the booking app in month 15, three leaks in a received notebook (a column recorded after the visit, an aggregate that reads the future, repeated patients across random splits) and one clinic where the first model fails.
 

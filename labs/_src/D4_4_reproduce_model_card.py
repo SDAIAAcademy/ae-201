@@ -9,7 +9,7 @@
 #
 # A result that only its author can produce is an anecdote. You check the environment against the lock file,
 # run the course's script twice and from a clean clone, review a notebook a colleague sends you, and only then
-# open the test months, once. The numbers go into the model card of this version: what Hadir is for, where it
+# open the test months, once. The numbers go into the model card of this version: what the model is for, where it
 # fails, what changed since the last version and who is harmed by each kind of error. Last, you choose your
 # capstone dataset.
 #
@@ -37,12 +37,12 @@ if IN_COLAB:
     os.chdir("/content/ae-201/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rayhan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("clinics.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 import numpy as np
 import pandas as pd
-import rayhan as U
+import clinics as U
 import json, shutil, tempfile, tomllib
 from importlib.metadata import PackageNotFoundError, version
 
@@ -149,7 +149,7 @@ def clean_clone() -> tuple[Path, str]:
         # no git here, or the folder is not a repository: copy only the files the script needs
         target = tmp / "copy"
         (target / "data").mkdir(parents=True)
-        for name in ["rayhan.py", "reproduce.py", "data/appointments.csv.gz", "data/columns.csv", "data/cost_table.json"]:
+        for name in ["clinics.py", "reproduce.py", "data/appointments.csv.gz", "data/columns.csv", "data/cost_table.json"]:
             shutil.copy(LABS / name, target / name)
         return target, "a copy of the five files the script reads (git was not available)"
 
@@ -227,7 +227,7 @@ U.check(list(found) == ["rows", "split", "preparation", "tuning", "metric"] and 
 # once. Whatever comes out goes into the card unchanged.
 
 # %%
-saved = Path(tempfile.mkdtemp()) / "hadir.joblib"
+saved = Path(tempfile.mkdtemp()) / "noshow.joblib"
 final = run_script(LABS, "--test", "--save", str(saved))
 test = final["test"]
 for name in first["folds"]:
@@ -245,9 +245,9 @@ U.keep("d4_4_test", test)
 # %%
 import joblib
 
-hadir = joblib.load(saved)
+model = joblib.load(saved)
 tomorrow = U.modelling_table().tail(3)
-print("three appointments scored by the loaded pipeline:", np.round(hadir.predict_proba(U.frame(tomorrow))[:, 1], 3))
+print("three appointments scored by the loaded pipeline:", np.round(model.predict_proba(U.frame(tomorrow))[:, 1], 3))
 print(f"the file: {saved.name}, {saved.stat().st_size / 1024:.0f} KB")
 
 # %% [markdown]
@@ -275,20 +275,20 @@ except NotImplementedError:
     who = U.reference("d4_4_harms")
 U.keep("d4_4_harms", who)
 b, g = first["folds"]["logistic regression"], first["folds"]["boosted trees"]
-card = f"""# Model card: Hadir, no-show risk for reminder calls
+card = f"""# Model card: no-show risk for reminder calls
 
-**Version.** hadir-2 (boosted trees with the slot hour), seed {U.SEED}, trained on months 1 to 20.
+**Version.** noshow-2 (boosted trees with the slot hour), seed {U.SEED}, trained on months 1 to 20.
 **Status.** Draft for review by the medical director and the data protection officer. Not in production.
 
 ## Changes from the previous version
-hadir-1 (Day 2) had no slot hour. hadir-2 adds it after the error analysis of Lab 3.3 (ranking at TAF-2 repaired,
-no other slice worse by more than 0.02). Open before hadir-3: the label note of Lab 3.4 (two desks code late
+noshow-1 (Day 2) had no slot hour. noshow-2 adds it after the error analysis of Lab 3.3 (ranking at C4-2 repaired,
+no other slice worse by more than 0.02). Open before noshow-3: the label note of Lab 3.4 (two desks code late
 cancellations as attended) and the challenger notes of Labs 4.2 and 4.3. Each version keeps its own card.
 
 ## Intended use
-Rank tomorrow's booked appointments at Rayhan Family Clinics by the risk of a no-show, the evening before, so
-that the reminder-call desk calls the patients at highest risk. One prediction per appointment booked at least
-one day ahead.
+Rank tomorrow's booked appointments in a private network of family clinics (the case organisation) by the risk
+of a no-show, the evening before, so that the reminder-call desk calls the patients at highest risk. One
+prediction per appointment booked at least one day ahead.
 
 ## Not for
 Refusing, delaying or overbooking an appointment; any decision about care; same-day bookings; patients of
@@ -350,7 +350,7 @@ for key, d in datasets.items():
 
 def my_choice() -> tuple[str, str]:
     # BEGIN SOLUTION
-    return "wadi_renewals", "a decision with two unequal costs, like the reminder calls, in a sector I do not know"
+    return "gym_renewals", "a decision with two unequal costs, like the reminder calls, in a sector I do not know"
     # END SOLUTION
 
 

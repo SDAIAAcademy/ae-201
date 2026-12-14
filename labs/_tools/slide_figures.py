@@ -2,7 +2,7 @@
 
     uv run python _tools/slide_figures.py
 
-missing    Day 1, session 3, slide missing-flag-decision: a synthetic table of Rayhan's chronic-care desk, where one
+missing    Day 1, session 3, slide missing-flag-decision: a synthetic table of the clinic network's chronic-care desk, where one
            column's absence carries the outcome and another's does not
 unseen     Day 1, session 3, slide serving-shape: columns made from tomorrow's batch against a fitted encoder
 extrapolation  Day 2, session 2, slide beyond-the-range: waiting time against booked load, outside the training range
@@ -27,7 +27,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import rayhan as U  # noqa: E402
+import clinics as U  # noqa: E402
 
 
 def missing() -> None:
@@ -83,9 +83,9 @@ def unseen() -> None:
     X_train = pd.get_dummies(train[cols].astype(str))
     model = LogisticRegression(max_iter=500).fit(X_train, train.no_show)
     first_day = val.appointment_at.dt.normalize().min()
-    batch = val[(val.appointment_at.dt.normalize() == first_day) & (val.clinic == "JED-1")]
+    batch = val[(val.appointment_at.dt.normalize() == first_day) & (val.clinic == "C2-1")]
     X_batch = pd.get_dummies(batch[cols].astype(str))
-    print("train columns", X_train.shape[1], "| tomorrow's batch at JED-1:", len(batch), "rows,", X_batch.shape[1], "columns",
+    print("train columns", X_train.shape[1], "| tomorrow's batch at C2-1:", len(batch), "rows,", X_batch.shape[1], "columns",
           "| day", first_day.date(), "weekday", batch.weekday.iloc[0] if len(batch) else None)
     try:
         model.predict_proba(X_batch)

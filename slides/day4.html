@@ -103,15 +103,15 @@
     <div class="card c-amber"><h4>Undecided</h4><p class="small mb0">The interval contains the minimum.</p></div>
     <div class="card c-coral"><h4>Keep the baseline</h4><p class="small mb0">The whole interval is below it.</p></div>
   </div>
-  <div class="callout note mt"><b>Hadir.</b> The owner's minimum is SAR 150 per 1,000. The interval, +46 to +201, contains it: <b>undecided</b>.</div>
-  <aside class="notes"><p>From Lab 4.1. The minimum is in data/cost_table.json and belongs to the patient access manager, set before the comparison: a change of model costs a review, a deployment and a risk, and the minimum prices them. "Undecided" is honest and useful: two more months of outcomes would narrow the interval. The other argument for the boosted model is yesterday's: it repaired TAF-2.</p></aside>
+  <div class="callout note mt"><b>The no-show model.</b> The owner's minimum is SAR 150 per 1,000. The interval, +46 to +201, contains it: <b>undecided</b>.</div>
+  <aside class="notes"><p>From Lab 4.1. The minimum is in data/cost_table.json and belongs to the patient access manager, set before the comparison: a change of model costs a review, a deployment and a risk, and the minimum prices them. "Undecided" is honest and useful: two more months of outcomes would narrow the interval. The other argument for the boosted model is yesterday's: it repaired C4-2.</p></aside>
 </section>
 
 <section class="slide" id="memo" data-lo="LO7">
   <div class="kicker">What you hand over</div>
   <h2>The comparison memo fits on one page</h2>
   <table class="t small">
-    <tr><th>Section</th><th>What it says for Hadir</th></tr>
+    <tr><th>Section</th><th>What it says for the no-show model</th></tr>
     <tr><td><b>Question</b></td><td>Does the challenger beat the baseline by at least SAR 150 per 1,000?</td></tr>
     <tr><td><b>Method</b></td><td>Same features, same 21,351 rows of five folds; paired bootstrap, 400 resamples, seed 201</td></tr>
     <tr><td><b>Result and verdict</b></td><td>SAR +116, interval +46 to +201: better; undecided against the minimum</td></tr>
@@ -134,7 +134,7 @@
     </div>
     <div class="callout tip why"><b>Why.</b> "Better than zero" and "better by enough to act" are separate claims. Here the first is true and the second is false.</div>
   </div>
-  <aside class="notes"><p>Answer: the first option. Contrast with Hadir, where the interval contains the minimum and the verdict is undecided.</p></aside>
+  <aside class="notes"><p>Answer: the first option. Contrast with the no-show model, where the interval contains the minimum and the verdict is undecided.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-4-1" data-auto="lab" data-lab="4.1">
@@ -317,7 +317,7 @@
   <div class="kicker">The last habit</div>
   <h2>A result that cannot be re-run is an anecdote</h2>
   <table class="t small">
-    <tr><th>A result is four things kept together</th><th>For Hadir</th></tr>
+    <tr><th>A result is four things kept together</th><th>For the no-show model</th></tr>
     <tr><td>A script</td><td><code>reproduce.py</code>: from the raw export to the table</td></tr>
     <tr><td>A seed</td><td>201, passed to everything random</td></tr>
     <tr><td>A locked environment</td><td><code>uv.lock</code>: 112 packages, exact versions</td></tr>
@@ -375,16 +375,16 @@ uv run --locked python reproduce.py --out artifacts/clean.json</code></pre>
     <tr class="hl"><td>Boosted trees</td><td class="num">0.398 (0.059)</td><td class="num">0.500</td><td class="num">0.762</td><td class="num">SAR 2,134</td></tr>
   </table>
   <p class="lead mt">Same order as the folds. Higher scores: the base rate is 0.213 and the histories are longer.</p>
-  <aside class="notes"><p>From Lab 4.4: reproduce.py --test, models trained on months 1 to 20. Average precision moves with the base rate, so compare the test column across methods, not with the fold column. By clinic on the test months: 0.718 (DMM-1) to 0.805 (TAF-1); TAF-2 is no longer the weakest. Had the test changed the order, the honest move is to report that, not to go back and tune. From now on these months are spent.</p></aside>
+  <aside class="notes"><p>From Lab 4.4: reproduce.py --test, models trained on months 1 to 20. Average precision moves with the base rate, so compare the test column across methods, not with the fold column. By clinic on the test months: 0.718 (C1-1) to 0.805 (C4-1); C4-2 is no longer the weakest. Had the test changed the order, the honest move is to report that, not to go back and tune. From now on these months are spent.</p></aside>
 </section>
 
 <section class="slide" id="model-card" data-lo="LO7">
   <div class="kicker">What travels with each version</div>
   <h2>A model card per version says what it is for, and what changed</h2>
   <table class="t small">
-    <tr><th>Section</th><th>For Hadir</th></tr>
-    <tr><td><b>Version</b></td><td>hadir-2: boosted trees with the slot hour, seed 201, months 1 to 20</td></tr>
-    <tr><td><b>Changes from hadir-1</b></td><td>Slot hour added after Lab 3.3; open: the label note, the challenger notes</td></tr>
+    <tr><th>Section</th><th>For the no-show model</th></tr>
+    <tr><td><b>Version</b></td><td>noshow-2: boosted trees with the slot hour, seed 201, months 1 to 20</td></tr>
+    <tr><td><b>Changes from noshow-1</b></td><td>Slot hour added after Lab 3.3; open: the label note, the challenger notes</td></tr>
     <tr><td><b>Intended use</b></td><td>Rank tomorrow's booked appointments for the reminder-call desk</td></tr>
     <tr><td><b>Not for</b></td><td>Refusing, delaying or overbooking; any decision about care; same-day bookings</td></tr>
     <tr><td><b>Where it is weaker</b></td><td>New patients; referrals; after a change such as month 15</td></tr>
@@ -399,15 +399,15 @@ uv run --locked python reproduce.py --out artifacts/clean.json</code></pre>
     <div class="card c-coral"><h4>Missed no-show</h4><p class="small mb0">The slot stays empty; a patient on the waiting list loses an appointment. Patients of a clinic where the model ranks badly carry more of this.</p></div>
     <div class="card c-amber"><h4>Needless call</h4><p class="small mb0">A patient who was coming is interrupted and may feel distrusted. Groups flagged more often get more of these calls.</p></div>
   </div>
-  <aside class="notes"><p>The slices of Day 3 make both concrete: recall of 15.5% at TAF-2 before the fix; false alarms of 24.5% for patients aged 18 to 29 against 5.6% for those of 65 and over. The cost table prices the errors for the clinic; the card says who else pays. Transparency and accountability are among the SDAIA AI Ethics Principles.</p></aside>
+  <aside class="notes"><p>The slices of Day 3 make both concrete: recall of 15.5% at C4-2 before the fix; false alarms of 24.5% for patients aged 18 to 29 against 5.6% for those of 65 and over. The cost table prices the errors for the clinic; the card says who else pays. Transparency and accountability are among the SDAIA AI Ethics Principles.</p></aside>
 </section>
 
 <section class="slide" id="handover" data-lo="LO7">
   <div class="kicker">The hand-over</div>
   <h2>Preparation and model leave as one file</h2>
-  <pre class="code" data-file="Lab 4.4"><code class="language-python">joblib.dump(pipe, "artifacts/hadir.joblib")      # preparation and model together
-hadir = joblib.load("artifacts/hadir.joblib")    # 287 KB
-hadir.predict_proba(tomorrow)[:, 1]              # raw rows in, probabilities out</code></pre>
+  <pre class="code" data-file="Lab 4.4"><code class="language-python">joblib.dump(pipe, "artifacts/noshow.joblib")     # preparation and model together
+model = joblib.load("artifacts/noshow.joblib")   # 287 KB
+model.predict_proba(tomorrow)[:, 1]              # raw rows in, probabilities out</code></pre>
   <p class="lead mt">No second copy of the imputation to drift. Load only files you produced: unpickling runs code.</p>
   <aside class="notes"><p>From Lab 4.4: reproduce.py --save. The file is tied to the library versions in the lock file. Features computed outside the pipeline (history, calendar) need the shared function and the parity test of Lab 1.4. This file is where AE-205 starts: a saved pipeline behind a service, in a container, with monitoring.</p></aside>
 </section>
@@ -451,9 +451,9 @@ hadir.predict_proba(tomorrow)[:, 1]              # raw rows in, probabilities ou
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Dataset</th><th>Question</th></tr>
-      <tr><td>Wadi Fitness Clubs</td><td>Which memberships will not be renewed?</td></tr>
-      <tr><td>Jisr Vehicle Inspection Centres</td><td>Which booked vehicles will fail?</td></tr>
-      <tr><td>Dar Al-Itqan Training Institute</td><td>Which enrolments will be dropped?</td></tr>
+      <tr><td>A gym chain</td><td>Which memberships will not be renewed?</td></tr>
+      <tr><td>A vehicle inspection operator</td><td>Which booked vehicles will fail?</td></tr>
+      <tr><td>A training institute</td><td>Which enrolments will be dropped?</td></tr>
     </table>
     <ul class="bullets">
       <li>A public repository with a README that reports seven things: the template is <code>labs/capstone/TEMPLATE_README.md</code></li>
