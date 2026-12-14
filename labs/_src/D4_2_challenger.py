@@ -5,7 +5,7 @@
 # %% [markdown]
 # # Lab 4.2 · Challengers from a tool and a vendor
 #
-# Day 4 · Session 2 (Automated and pretrained challengers on equal terms) · 25 min.
+# Day 4 · Session 2 (Automated and pretrained challengers) · 25 min.
 #
 # Two challengers arrive without anyone on the team writing a model. An automated tool tries several model
 # families and reports a leaderboard; a vendor offers a pretrained no-show model and a figure from its brochure.

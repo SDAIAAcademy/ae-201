@@ -24,7 +24,7 @@ uv run jupyter lab
 |---|---|---|---|
 | 0 | Pre-work | [`00_prework_dataframes.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/00_prework_dataframes.ipynb) | AI-tutor |
 | 0 | Setup | [`00_setup_check.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/00_setup_check.ipynb) | |
-| 1 | A prediction is a decision: framing and task choice | [`D1_1_frame.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_1_frame.ipynb) | AI-tutor |
+| 1 | Frame the decision, then the task | [`D1_1_frame.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_1_frame.ipynb) | AI-tutor |
 | 1 | Baselines before models | [`D1_2_baselines.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_2_baselines.ipynb) | AI-tutor |
 | 1 | Features in a pipeline | [`D1_3_pipeline.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_3_pipeline.ipynb) | **AI-off** |
 | 1 | Time, history and one implementation | [`D1_4_history.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_4_history.ipynb) | AI-tutor |
@@ -37,9 +37,9 @@ uv run jupyter lab
 | 3 | Errors by slice, and one fix | [`D3_3_slices.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_3_slices.ipynb) | AI-tutor |
 | 3 | Labels you can trust | [`D3_4_label_quality.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_4_label_quality.ipynb) | AI-tutor |
 | 4 | Is the challenger better | [`D4_1_paired_bootstrap.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_1_paired_bootstrap.ipynb) | AI-tutor |
-| 4 | Automated and pretrained challengers on equal terms | [`D4_2_challenger.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_2_challenger.ipynb) | AI-tutor |
+| 4 | Automated and pretrained challengers | [`D4_2_challenger.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_2_challenger.ipynb) | AI-tutor |
 | 4 | Champion and challenger in use | [`D4_3_mirrored.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_3_mirrored.ipynb) | AI-tutor |
-| 4 | Reproducible results, a review and a model card | [`D4_4_reproduce_model_card.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_4_reproduce_model_card.ipynb) | AI-tutor |
+| 4 | Reproduce, review and a model card | [`D4_4_reproduce_model_card.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_4_reproduce_model_card.ipynb) | AI-tutor |
 
 **AI-tutor** means an assistant may explain a call or an error; the reasoning and the written answers are yours. **AI-off** applies to the first attempt of the core step of each of Days 1 to 3: the pipeline, the choice of split and the metrics by hand. The capstone is AI-full and defended live.
 

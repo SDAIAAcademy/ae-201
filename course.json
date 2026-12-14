@@ -99,7 +99,7 @@
       "deck": "slides/day1.html",
       "sessions": [
         {
-          "title": "A prediction is a decision: framing and task choice",
+          "title": "Frame the decision, then the task",
           "outcomes": [
             "State the target, the unit and the moment of a prediction from the decision it serves",
             "Separate the columns known at the moment of prediction from those recorded later, and justify the ones kept",
@@ -684,7 +684,7 @@
           "summary": "Two models, the same rows: the difference, its interval, and the smallest difference worth acting on."
         },
         {
-          "title": "Automated and pretrained challengers on equal terms",
+          "title": "Automated and pretrained challengers",
           "outcomes": [
             "Run an automated challenger and score it on the champion's rows, features, metric and budget",
             "Explain why a tool's own validation score can differ from the score on future months",
@@ -769,7 +769,7 @@
           "summary": "Once a model acts, comparisons mislead: self-selected pilots, outcomes changed by calls. A mirrored run, a hold-back and a review of disagreements."
         },
         {
-          "title": "Reproducible results, a review and a model card",
+          "title": "Reproduce, review and a model card",
           "outcomes": [
             "Re-run an experiment from a clean clone with a recorded seed and environment, and open the untouched test set once",
             "Review someone else's notebook in a fixed order: rows, split, preparation, tuning, metric",

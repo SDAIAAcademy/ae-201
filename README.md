@@ -31,10 +31,10 @@ Participants build and evaluate a tabular prediction model the way it will be us
 
 | Unit | Title | Sessions | Slides |
 |---|---|---|---|
-| Day 1 | Frame and prepare | A prediction is a decision: framing and task choice; Baselines before models; Features in a pipeline; Time, history and one implementation | [`slides/day1.html`](slides/day1.html) |
+| Day 1 | Frame and prepare | Frame the decision, then the task; Baselines before models; Features in a pipeline; Time, history and one implementation | [`slides/day1.html`](slides/day1.html) |
 | Day 2 | Models and validation | Linear models and regularisation; Boosted trees and an honest search; The validation scheme decides the score; Hunting leakage | [`slides/day2.html`](slides/day2.html) |
 | Day 3 | Metrics, errors and labels | Metrics that match the decision; Calibration by bands and thresholds; Errors by slice, and one fix; Labels you can trust | [`slides/day3.html`](slides/day3.html) |
-| Day 4 | Compare, adopt and report | Is the challenger better; Automated and pretrained challengers on equal terms; Champion and challenger in use; Reproducible results, a review and a model card | [`slides/day4.html`](slides/day4.html) |
+| Day 4 | Compare, adopt and report | Is the challenger better; Automated and pretrained challengers; Champion and challenger in use; Reproduce, review and a model card | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone: a prediction project and its defence |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
 

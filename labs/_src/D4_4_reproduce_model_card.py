@@ -5,7 +5,7 @@
 # %% [markdown]
 # # Lab 4.4 · Reproduce, review, model card
 #
-# Day 4 · Session 4 (Reproducible results, a review and a model card) · 25 min.
+# Day 4 · Session 4 (Reproduce, review and a model card) · 25 min.
 #
 # A result that only its author can produce is an anecdote. You check the environment against the lock file,
 # run the course's script twice and from a clean clone, review a notebook a colleague sends you, and only then

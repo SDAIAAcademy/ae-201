@@ -5,7 +5,7 @@
 # %% [markdown]
 # # Lab 1.1 · Frame the no-show task
 #
-# Day 1 · Session 1 (A prediction is a decision: framing and task choice) · 25 min.
+# Day 1 · Session 1 (Frame the decision, then the task) · 25 min.
 #
 # Rayhan Family Clinics wants a model, Hadir, that tells the reminder-call desk whom to call. Before any model
 # you write down what is predicted, for which rows and at which moment, and you mark every column that is known
