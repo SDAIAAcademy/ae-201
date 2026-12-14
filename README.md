@@ -53,22 +53,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Frame the no-show task | [`D1_1_frame.ipynb`](labs/D1_1_frame.ipynb) |
-| 1.2 | Day 1 · Session 2 | Two baselines on a holdout | [`D1_2_baselines.ipynb`](labs/D1_2_baselines.ipynb) |
-| 1.3 | Day 1 · Session 3 | One pipeline inside cross-validation | [`D1_3_pipeline.ipynb`](labs/D1_3_pipeline.ipynb) |
-| 1.4 | Day 1 · Session 4 | Three history features | [`D1_4_history.ipynb`](labs/D1_4_history.ipynb) |
-| 2.1 | Day 2 · Session 1 | Five regularisation strengths | [`D2_1_regularisation.ipynb`](labs/D2_1_regularisation.ipynb) |
-| 2.2 | Day 2 · Session 2 | A forest and a boosted model | [`D2_2_trees_boosting.ipynb`](labs/D2_2_trees_boosting.ipynb) |
-| 2.3 | Day 2 · Session 3 | One model, three schemes | [`D2_3_validation_schemes.ipynb`](labs/D2_3_validation_schemes.ipynb) |
-| 2.4 | Day 2 · Session 4 | Three planted leaks | [`D2_4_leakage.ipynb`](labs/D2_4_leakage.ipynb) |
-| 3.1 | Day 3 · Session 1 | Three thresholds and a curve | [`D3_1_metrics.ipynb`](labs/D3_1_metrics.ipynb) |
-| 3.2 | Day 3 · Session 2 | Calibrate and choose a threshold | [`D3_2_calibration_threshold.ipynb`](labs/D3_2_calibration_threshold.ipynb) |
-| 3.3 | Day 3 · Session 3 | Errors by clinic, age band and channel | [`D3_3_slices.ipynb`](labs/D3_3_slices.ipynb) |
-| 3.4 | Day 3 · Session 4 | One change, every slice | [`D3_4_fix_one_failure.ipynb`](labs/D3_4_fix_one_failure.ipynb) |
-| 4.1 | Day 4 · Session 1 | A paired bootstrap | [`D4_1_paired_bootstrap.ipynb`](labs/D4_1_paired_bootstrap.ipynb) |
-| 4.2 | Day 4 · Session 2 | A nested search | [`D4_2_nested_search.ipynb`](labs/D4_2_nested_search.ipynb) |
-| 4.3 | Day 4 · Session 3 | Predict waiting time | [`D4_3_waiting_time.ipynb`](labs/D4_3_waiting_time.ipynb) |
-| 4.4 | Day 4 · Session 4 | Reproduce, model card, capstone choice | [`D4_4_reproduce_model_card.ipynb`](labs/D4_4_reproduce_model_card.ipynb) |
+| 1.1 | Day 1 · Session 1 | Frame the no-show task | [`D1_1_frame.ipynb`](labs/D1_1_frame.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_1_frame.ipynb) |
+| 1.2 | Day 1 · Session 2 | Two baselines on a holdout | [`D1_2_baselines.ipynb`](labs/D1_2_baselines.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_2_baselines.ipynb) |
+| 1.3 | Day 1 · Session 3 | One pipeline inside cross-validation | [`D1_3_pipeline.ipynb`](labs/D1_3_pipeline.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_3_pipeline.ipynb) |
+| 1.4 | Day 1 · Session 4 | Three history features | [`D1_4_history.ipynb`](labs/D1_4_history.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_4_history.ipynb) |
+| 2.1 | Day 2 · Session 1 | Five regularisation strengths | [`D2_1_regularisation.ipynb`](labs/D2_1_regularisation.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_1_regularisation.ipynb) |
+| 2.2 | Day 2 · Session 2 | A forest and a boosted model | [`D2_2_trees_boosting.ipynb`](labs/D2_2_trees_boosting.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_2_trees_boosting.ipynb) |
+| 2.3 | Day 2 · Session 3 | One model, three schemes | [`D2_3_validation_schemes.ipynb`](labs/D2_3_validation_schemes.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_3_validation_schemes.ipynb) |
+| 2.4 | Day 2 · Session 4 | Three planted leaks | [`D2_4_leakage.ipynb`](labs/D2_4_leakage.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_4_leakage.ipynb) |
+| 3.1 | Day 3 · Session 1 | Three thresholds and a curve | [`D3_1_metrics.ipynb`](labs/D3_1_metrics.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_1_metrics.ipynb) |
+| 3.2 | Day 3 · Session 2 | Calibrate and choose a threshold | [`D3_2_calibration_threshold.ipynb`](labs/D3_2_calibration_threshold.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_2_calibration_threshold.ipynb) |
+| 3.3 | Day 3 · Session 3 | Errors by clinic, age band and channel | [`D3_3_slices.ipynb`](labs/D3_3_slices.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_3_slices.ipynb) |
+| 3.4 | Day 3 · Session 4 | One change, every slice | [`D3_4_fix_one_failure.ipynb`](labs/D3_4_fix_one_failure.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_4_fix_one_failure.ipynb) |
+| 4.1 | Day 4 · Session 1 | A paired bootstrap | [`D4_1_paired_bootstrap.ipynb`](labs/D4_1_paired_bootstrap.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_1_paired_bootstrap.ipynb) |
+| 4.2 | Day 4 · Session 2 | A nested search | [`D4_2_nested_search.ipynb`](labs/D4_2_nested_search.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_2_nested_search.ipynb) |
+| 4.3 | Day 4 · Session 3 | Predict waiting time | [`D4_3_waiting_time.ipynb`](labs/D4_3_waiting_time.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_3_waiting_time.ipynb) |
+| 4.4 | Day 4 · Session 4 | Reproduce, model card, capstone choice | [`D4_4_reproduce_model_card.ipynb`](labs/D4_4_reproduce_model_card.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_4_reproduce_model_card.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
