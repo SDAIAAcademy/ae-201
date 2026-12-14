@@ -161,7 +161,7 @@ Lab 4.1 · 25 min
 
 Run a paired bootstrap over validation folds, report the difference between challenger and baseline with a 95% interval and judge it against the clinic's minimum effect.
 
-[D4_1_paired_bootstrap.ipynb](https://sdaiaacademy.github.io/ae-201/labs/D4_1_paired_bootstrap.ipynb)
+[D4_1_paired_bootstrap.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_1_paired_bootstrap.ipynb)
 
 - [ ] Fold scores of both models and their differences (5 min)
 - [ ] Paired bootstrap of the ranking difference (7 min)
@@ -268,7 +268,7 @@ Lab 4.2 · 25 min
 
 Run a small hyperparameter search with nested validation and compare it with the untuned model.
 
-[D4_2_nested_search.ipynb](https://sdaiaacademy.github.io/ae-201/labs/D4_2_nested_search.ipynb)
+[D4_2_nested_search.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_2_nested_search.ipynb)
 
 - [ ] The untuned model on the outer folds (4 min)
 - [ ] A grid of six settings on inner folds (7 min)
@@ -420,7 +420,7 @@ Lab 4.3 · 25 min
 
 Predict waiting time with the same pipeline and report mean absolute error against a median baseline.
 
-[D4_3_waiting_time.ipynb](https://sdaiaacademy.github.io/ae-201/labs/D4_3_waiting_time.ipynb)
+[D4_3_waiting_time.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_3_waiting_time.ipynb)
 
 - [ ] The target and its rows: attended appointments (4 min)
 - [ ] The median baseline: two error measures (5 min)
@@ -550,7 +550,7 @@ Lab 4.4 · 25 min
 
 Lock the environment, re-run from a clean clone and draft the model card, then choose the capstone dataset.
 
-[D4_4_reproduce_model_card.ipynb](https://sdaiaacademy.github.io/ae-201/labs/D4_4_reproduce_model_card.ipynb)
+[D4_4_reproduce_model_card.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_4_reproduce_model_card.ipynb)
 
 - [ ] The environment against the lock file (4 min)
 - [ ] Run the script twice with one seed (6 min)

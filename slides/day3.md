@@ -158,7 +158,7 @@ Lab 3.1 · 25 min
 
 Compute precision, recall and F1 at three thresholds and the area under the precision-recall curve, for two models on the same validation rows.
 
-[D3_1_metrics.ipynb](https://sdaiaacademy.github.io/ae-201/labs/D3_1_metrics.ipynb)
+[D3_1_metrics.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_1_metrics.ipynb)
 
 - [ ] The confusion matrix at 0.5, from four counts (5 min)
 - [ ] Precision, recall and F1 at three thresholds (7 min)
@@ -312,7 +312,7 @@ Lab 3.2 · 25 min
 
 Draw a calibration plot, calibrate the boosted model that was trained with class weights and choose the threshold with the lowest expected cost.
 
-[D3_2_calibration_threshold.ipynb](https://sdaiaacademy.github.io/ae-201/labs/D3_2_calibration_threshold.ipynb)
+[D3_2_calibration_threshold.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_2_calibration_threshold.ipynb)
 
 - [ ] Calibration table and plot for two models (6 min)
 - [ ] Calibrate on one block, check on the next (7 min)
@@ -429,7 +429,7 @@ Lab 3.3 · 25 min
 
 Break errors down by clinic, age band and booking channel, put an interval on the weakest slices and name the worst one.
 
-[D3_3_slices.ipynb](https://sdaiaacademy.github.io/ae-201/labs/D3_3_slices.ipynb)
+[D3_3_slices.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_3_slices.ipynb)
 
 - [ ] Overall errors at the operating threshold (4 min)
 - [ ] A slice table: counts, rates and ranking (7 min)
@@ -537,7 +537,7 @@ Lab 3.4 · 25 min
 
 Test one feature or data change aimed at the worst slice named in a supplied error table and report its effect on all slices.
 
-[D3_4_fix_one_failure.ipynb](https://sdaiaacademy.github.io/ae-201/labs/D3_4_fix_one_failure.ipynb)
+[D3_4_fix_one_failure.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_4_fix_one_failure.ipynb)
 
 - [ ] Read the supplied error table; write a hypothesis (4 min)
 - [ ] Change A: fill missing distance from the district (6 min)

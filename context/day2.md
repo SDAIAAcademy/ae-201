@@ -160,7 +160,7 @@ Lab 2.1 · 25 min
 
 Fit logistic regression at five regularisation strengths, plot validation score against strength and choose one.
 
-[D2_1_regularisation.ipynb](https://sdaiaacademy.github.io/ae-201/labs/D2_1_regularisation.ipynb)
+[D2_1_regularisation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_1_regularisation.ipynb)
 
 - [ ] One strength: training against validation (5 min)
 - [ ] Five strengths over the time-ordered folds (7 min)
@@ -275,7 +275,7 @@ Lab 2.2 · 25 min
 
 Train a random forest and a gradient-boosted model, compare training and validation scores, and put the baseline, the linear and the boosted model in one table over the same folds.
 
-[D2_2_trees_boosting.ipynb](https://sdaiaacademy.github.io/ae-201/labs/D2_2_trees_boosting.ipynb)
+[D2_2_trees_boosting.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_2_trees_boosting.ipynb)
 
 - [ ] One deep tree: training against validation (4 min)
 - [ ] A random forest: the same two scores (6 min)
@@ -402,7 +402,7 @@ Lab 2.3 · 25 min
 
 Score one model under random, patient-grouped and time-ordered splits, compare each estimate with what happened in the following months, and choose the scheme for five described tasks.
 
-[D2_3_validation_schemes.ipynb](https://sdaiaacademy.github.io/ae-201/labs/D2_3_validation_schemes.ipynb)
+[D2_3_validation_schemes.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_3_validation_schemes.ipynb)
 
 - [ ] Random five-fold on months 1 to 16 (5 min)
 - [ ] Patient-grouped five-fold, and the overlap check (5 min)
@@ -526,7 +526,7 @@ Lab 2.4 · 25 min
 
 Find the three planted leaks in a received pipeline with timestamps, duplicate checks and feature importance, remove each and write the audit note.
 
-[D2_4_leakage.ipynb](https://sdaiaacademy.github.io/ae-201/labs/D2_4_leakage.ipynb)
+[D2_4_leakage.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_4_leakage.ipynb)
 
 - [ ] Run the received pipeline; write down its score (3 min)
 - [ ] Time stamps: the column recorded after the visit (5 min)

@@ -173,7 +173,7 @@ Lab 1.1 · 25 min
 
 Write the target, unit and prediction time for the no-show task, mark which columns are known at that time and decide which of them the clinic can justify.
 
-[D1_1_frame.ipynb](https://sdaiaacademy.github.io/ae-201/labs/D1_1_frame.ipynb)
+[D1_1_frame.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_1_frame.ipynb)
 
 - [ ] Read the export and its data dictionary (4 min)
 - [ ] Write the target, the unit and the moment (5 min)
@@ -286,7 +286,7 @@ Lab 1.2 · 25 min
 
 Build a majority-class and a simple rule baseline and score both on a time-ordered holdout: ranking, and the saving when the desk calls a quarter.
 
-[D1_2_baselines.ipynb](https://sdaiaacademy.github.io/ae-201/labs/D1_2_baselines.ipynb)
+[D1_2_baselines.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_2_baselines.ipynb)
 
 - [ ] Split off a time-ordered holdout; read the base rate (4 min)
 - [ ] The majority baseline and what it hides (5 min)
@@ -452,7 +452,7 @@ Lab 1.3 · 25 min
 
 Assemble imputation, encoding and scaling into one pipeline, run it inside time-ordered folds and pass the provided leakage test that the usual shortcut fails.
 
-[D1_3_pipeline.ipynb](https://sdaiaacademy.github.io/ae-201/labs/D1_3_pipeline.ipynb)
+[D1_3_pipeline.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_3_pipeline.ipynb)
 
 - [ ] Data checks: missing shares and impossible values (4 min)
 - [ ] The shortcut, and the leakage test that catches it (4 min)
@@ -577,7 +577,7 @@ Lab 1.4 · 25 min
 
 Add three history features computed only from past appointments, pass the provided time-travel test and measure what the features are worth.
 
-[D1_4_history.ipynb](https://sdaiaacademy.github.io/ae-201/labs/D1_4_history.ipynb)
+[D1_4_history.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_4_history.ipynb)
 
 - [ ] Calendar features from the two time stamps (4 min)
 - [ ] The tempting feature and the time-travel test (4 min)
