@@ -3,21 +3,24 @@
   "engine": "1",
   "id": "ae-201",
   "code": "AE-201",
-  "version": "2027.2.0",
+  "version": "2027.3.0",
   "lang": "en",
   "title": {
     "en": "Machine Learning Foundations and Model Evaluation",
     "ar": "أسس تعلم الآلة وتقييم النماذج"
   },
-  "tagline": "Build a tabular prediction model and evaluate it the way an engineer would ship it: a baseline, a pipeline, honest validation, a threshold from costs, and a comparison with an interval",
-  "description": "Participants build and evaluate a tabular prediction model the way an engineer would ship it. On synthetic appointment data from a fictional clinic network they frame the prediction, prepare features inside a pipeline, set a baseline, move to regularised linear models and boosted trees, choose a validation scheme that matches time and patient grouping, find and remove planted leakage, pick metrics and a threshold from the cost of each error, analyse errors by slice, and compare two models with an interval rather than a single score. Every result is reproduced from a script with a fixed seed.",
+  "tagline": "Build a tabular prediction model and evaluate it the way it will be used: the task and its framing, a baseline, a pipeline, honest validation, labels you can trust, a threshold from costs, and a comparison with an interval",
+  "description": "Participants build and evaluate a tabular prediction model the way it will be used. The course serves both the AI Engineering and the Data Science badges. On synthetic appointment data from a fictional clinic network they frame the prediction and choose the kind of task, prepare features inside one pipeline used for training and serving, set a baseline, move to regularised linear models and boosted trees tuned without fooling themselves, choose a validation scheme that matches time and patient grouping, find and remove planted leakage, pick metrics and a threshold from the cost of each error, analyse errors by slice, test whether the labels can be trusted, and compare models, including automated and pretrained challengers, with an interval rather than a single score, before and after a model is in use. Every result is reproduced from a script with a fixed seed and each version gets a model card.",
   "track": "ai-engineering",
   "level": 200,
   "badge": {
-    "name": "AI Engineering",
+    "name": {
+      "en": "AI Engineering and Data Science",
+      "ar": "هندسة الذكاء الاصطناعي وعلم البيانات"
+    },
     "level": "Assistant"
   },
-  "audience": "Practitioners. Graduates and early-career developers who have completed the FN courses or passed the placement test, and software engineers moving into AI work.",
+  "audience": "Practitioners. Graduates and early-career developers or analysts who have completed the FN courses or passed the placement test, software engineers moving into AI work, and analysts moving into data science.",
   "prerequisites": [
     "FN-101 Python for Data and AI Work",
     "FN-103 Mathematics for Machine Learning: Vectors, Gradients and Probability",
@@ -33,45 +36,45 @@
   "outcomes": [
     {
       "id": "LO1",
-      "text": "Distinguish random, grouped and time-ordered validation and state which one each described prediction task requires, given five short task descriptions with their data-collection process",
+      "text": "Distinguish classification, regression and ranking tasks and random, grouped and time-ordered validation, and state which task type and scheme each described prediction task requires, given five short task descriptions with their data-collection process",
       "level": "Awareness",
-      "evidence": "a table with the chosen scheme and a one-line reason per task, matching the reference on at least four of five"
+      "evidence": "a table with the task type, the chosen scheme and a one-line reason per task, matching the reference on at least four of five"
     },
     {
       "id": "LO2",
-      "text": "Prepare a feature pipeline that imputes, encodes and scales inside cross-validation so that no statistic is computed on held-out rows, given the clinic appointment table with missing values, dates and high-cardinality categories",
+      "text": "Prepare a feature pipeline that checks invalid values, imputes with missing-value indicators, encodes categories including unseen ones and scales inside cross-validation, as one implementation for training and serving, given the clinic appointment table with missing values, dates and high-cardinality categories",
       "level": "Applied",
-      "evidence": "a pipeline script that runs end to end with a fixed seed and passes a provided leakage test"
+      "evidence": "a pipeline script that runs end to end with a fixed seed and passes a provided leakage test and a parity test"
     },
     {
       "id": "LO3",
-      "text": "Implement a baseline, a regularised linear model and a gradient-boosted tree model and score each on the same validation splits, given the prepared features and a time-ordered split",
+      "text": "Implement a baseline, a regularised linear model and a gradient-boosted tree model, tune with nested validation and score each on the same validation splits, given the prepared features and a time-ordered split",
       "level": "Applied",
       "evidence": "a results table with the mean and spread over folds for the three models"
     },
     {
       "id": "LO4",
-      "text": "Analyse a dataset for target leakage and train-test contamination and remove each problem found, given the appointment data with three planted leaks: a column recorded after the visit, repeated patients across splits and a future aggregate",
+      "text": "Analyse a dataset for target leakage and train-test contamination, including repeated use of the test set, and remove each problem found, given the appointment data with three planted leaks: a column recorded after the visit, repeated patients across splits and a future aggregate",
       "level": "Applied",
       "evidence": "a leakage audit note naming each leak, how it was found and the score before and after removal"
     },
     {
       "id": "LO5",
-      "text": "Compute ranking, threshold and calibration metrics and choose an operating threshold from a stated cost of each error type, given validation probabilities and the clinic's cost table for missed no-shows and needless reminder calls",
+      "text": "Compute ranking, threshold and calibration metrics, read calibration by bands and choose an operating threshold from a stated cost of each error or a recall floor, given validation probabilities and the clinic's cost table for missed no-shows and needless reminder calls",
       "level": "Applied",
       "evidence": "a precision-recall curve, a calibration plot and the chosen threshold with its expected cost"
     },
     {
       "id": "LO6",
-      "text": "Analyse errors by subgroup and slice to find where the model fails, then test one data or feature change aimed at the worst slice, given validation predictions joined to clinic, age band and booking channel",
+      "text": "Analyse errors by subgroup and slice, and the agreement of the labels themselves, to find where the model fails, then test one data or feature change aimed at the worst slice, given validation predictions joined to clinic, age band and booking channel and a doubly labelled audit sample",
       "level": "Applied",
-      "evidence": "an error table for at least three slices and the measured effect of the change on every slice"
+      "evidence": "an error table for at least three slices, the labels' kappa and noise ceiling, and the measured effect of the change on every slice"
     },
     {
       "id": "LO7",
-      "text": "Evaluate whether a challenger model beats the baseline using a paired comparison with a confidence interval and a stated minimum effect, given two trained models, the validation folds and a minimum improvement set by the clinic",
+      "text": "Evaluate whether a challenger model, including one from an automated tool or a vendor, beats the incumbent using a paired comparison on the same rows with a confidence interval and a stated minimum effect, before and after the model is in use, given two trained models, the validation folds and a minimum improvement set by the clinic",
       "level": "Performance",
-      "evidence": "a one-page comparison memo whose numbers a reviewer reproduces from the repository"
+      "evidence": "a one-page comparison memo and a model card per version whose numbers a reviewer reproduces from the repository"
     }
   ],
   "case_study": {
@@ -96,11 +99,11 @@
       "deck": "slides/day1.html",
       "sessions": [
         {
-          "title": "A prediction is a decision at a moment",
+          "title": "A prediction is a decision: framing and task choice",
           "outcomes": [
             "State the target, the unit and the moment of a prediction from the decision it serves",
-            "Separate the columns known at the moment of prediction from those recorded later",
-            "Decide which known columns a clinic can justify using for the stated purpose"
+            "Separate the columns known at the moment of prediction from those recorded later, and justify the ones kept",
+            "Choose classification, regression or ranking from what the decision needs, and compute MAE and MAPE by hand"
           ],
           "lo": [
             "LO1",
@@ -109,34 +112,38 @@
           "lab": {
             "id": "1.1",
             "title": "Frame the no-show task",
-            "summary": "Write the target, unit and prediction time for the no-show task, mark which columns are known at that time and decide which of them the clinic can justify.",
+            "summary": "Write the target, unit and prediction time, mark the columns known then, decide which the clinic can justify, then name four task types and compute MAE and MAPE by hand.",
             "minutes": 25,
             "href": "D1_1_frame.ipynb",
             "steps": [
               {
                 "text": "Read the export and its data dictionary",
-                "minutes": 4
+                "minutes": 3
               },
               {
                 "text": "Write the target, the unit and the moment",
-                "minutes": 5
+                "minutes": 4
               },
               {
                 "text": "Keep the rows the model can score at that moment",
-                "minutes": 5
+                "minutes": 4
               },
               {
                 "text": "Mark the columns known at that moment",
-                "minutes": 6
+                "minutes": 5
               },
               {
                 "text": "Data minimisation: which known columns to use",
+                "minutes": 4
+              },
+              {
+                "text": "Task type, and MAE and MAPE by hand",
                 "minutes": 5
               }
             ],
             "stretch": "The break-even probability of a reminder call"
           },
-          "summary": "Target, unit and moment of prediction; the decision behind it; which columns exist at that moment."
+          "summary": "Target, unit and moment of prediction; the columns that exist then; the kind of task the decision needs."
         },
         {
           "title": "Baselines before models",
@@ -183,8 +190,8 @@
         {
           "title": "Features in a pipeline",
           "outcomes": [
-            "Run data checks before training and read where values are missing",
-            "Assemble imputation, encoding and scaling into one pipeline",
+            "Run data checks for invalid values and missing values, and test whether missingness carries information",
+            "Assemble imputation with indicator flags, encoding that accepts unseen categories, and scaling into one pipeline",
             "Run the pipeline inside cross-validation and pass a leakage test"
           ],
           "lo": [
@@ -220,14 +227,14 @@
             ],
             "stretch": "Target encoding for the district, inside the pipeline"
           },
-          "summary": "Checks, imputation, encoding and scaling as one object that learns only from training rows."
+          "summary": "Checks for invalid and missing values, then imputation, encoding and scaling in one object that learns from training rows only and accepts unseen categories."
         },
         {
-          "title": "Time, lags and history",
+          "title": "Time, history and one implementation",
           "outcomes": [
             "Derive calendar features from two time stamps",
-            "Compute history features from earlier rows only, with smoothing for short histories",
-            "Prove with a time-travel test that a feature does not read the future"
+            "Compute history features from earlier rows only and prove with a time-travel test that they do not read the future",
+            "Detect train-serve skew with a parity test between two implementations of a feature"
           ],
           "lo": [
             "LO2",
@@ -235,35 +242,39 @@
           ],
           "lab": {
             "id": "1.4",
-            "title": "Three history features",
-            "summary": "Add three history features computed only from past appointments, pass the provided time-travel test and measure what the features are worth.",
+            "title": "Three history features and a parity test",
+            "summary": "Add three history features computed only from past appointments, pass the provided time-travel test, measure what the features are worth, then find the train-serve skew between two implementations of one feature.",
             "minutes": 25,
             "href": "D1_4_history.ipynb",
             "steps": [
               {
                 "text": "Calendar features from the two time stamps",
-                "minutes": 4
+                "minutes": 3
               },
               {
                 "text": "The tempting feature and the time-travel test",
-                "minutes": 4
+                "minutes": 3
               },
               {
                 "text": "Prior visits and days since the last visit",
-                "minutes": 6
+                "minutes": 5
               },
               {
                 "text": "Prior no-show rate: past only, smoothed",
-                "minutes": 7
+                "minutes": 6
               },
               {
                 "text": "Pass the test and measure the gain",
-                "minutes": 4
+                "minutes": 3
+              },
+              {
+                "text": "One feature, two implementations: a parity test",
+                "minutes": 5
               }
             ],
             "stretch": "A lag feature: missed the previous appointment"
           },
-          "summary": "Features from time stamps and from a patient's past, built so that they never read the future."
+          "summary": "Calendar and history features that never read the future, computed by one implementation in training and in serving."
         }
       ],
       "subtitle": "From a desk's question to a table a model can learn from, without reading the future"
@@ -317,53 +328,54 @@
           "summary": "Logistic regression as a weighted sum, and the penalty that keeps the weights honest."
         },
         {
-          "title": "Trees and boosting",
+          "title": "Boosted trees and an honest search",
           "outcomes": [
-            "Describe how bagging and boosting each change bias and variance",
-            "Train a random forest and a gradient-boosted model and compare training with validation scores",
-            "Read feature importance and name two of its limits"
+            "Compare one deep tree with a boosted model on training and validation scores",
+            "Explain why a tree model cannot extrapolate beyond the range of its training data",
+            "Tune with nested validation and explain why the best score of a search, or of repeated looks at a test set, is optimistic"
           ],
           "lo": [
-            "LO3"
+            "LO3",
+            "LO4"
           ],
           "lab": {
             "id": "2.2",
-            "title": "A forest and a boosted model",
-            "summary": "Train a random forest and a gradient-boosted model, compare training and validation scores, and put the baseline, the linear and the boosted model in one table over the same folds.",
+            "title": "Boosted trees and a nested search",
+            "summary": "Compare one deep tree with a boosted model, put the baseline, the linear and the boosted model in one table over the same folds, see the winner's curse in isolation and run a small nested search.",
             "minutes": 25,
-            "href": "D2_2_trees_boosting.ipynb",
+            "href": "D2_2_boosting_search.ipynb",
             "steps": [
               {
-                "text": "One deep tree: training against validation",
+                "text": "One deep tree and a boosted model: training against validation",
+                "minutes": 5
+              },
+              {
+                "text": "The boosted model, tree by tree",
                 "minutes": 4
-              },
-              {
-                "text": "A random forest: the same two scores",
-                "minutes": 6
-              },
-              {
-                "text": "A boosted model, tree by tree",
-                "minutes": 7
               },
               {
                 "text": "Three models on the same folds: mean and spread",
+                "minutes": 5
+              },
+              {
+                "text": "The winner's curse: the best of forty equal models",
                 "minutes": 4
               },
               {
-                "text": "Importance two ways: gain and permutation",
-                "minutes": 4
+                "text": "A nested search: inner folds choose, outer folds score",
+                "minutes": 7
               }
             ],
             "stretch": "Early stopping on a validation block"
           },
-          "summary": "From one tree to a forest to boosting: what each adds, and how to read training against validation scores."
+          "summary": "Many shallow trees against one deep one, what trees do outside the training range, and a search scored on folds it never saw."
         },
         {
           "title": "The validation scheme decides the score",
           "outcomes": [
             "Distinguish random, grouped and time-ordered validation",
             "Score one model under the three schemes and explain each gap",
-            "State which scheme a described prediction task requires, with a reason"
+            "State which scheme a described task requires, and when a small holdout needs repeated folds"
           ],
           "lo": [
             "LO1"
@@ -398,7 +410,7 @@
             ],
             "stretch": "A gap of one month between training and validation"
           },
-          "summary": "Random, grouped and time-ordered validation answer different questions; the task decides which one is asked."
+          "summary": "Random, grouped and time-ordered validation answer different questions; the task decides which one is asked, and a small holdout needs more than one look."
         },
         {
           "title": "Hunting leakage",
@@ -443,20 +455,20 @@
           "summary": "Three ways the answer reaches the model, and three moves that find them."
         }
       ],
-      "subtitle": "Two model families, three ways to validate, and three leaks to find"
+      "subtitle": "Two model families, a search that does not fool you, three ways to validate, and three leaks to find"
     },
     {
       "id": "day3",
       "kind": "day",
-      "title": "Metrics and errors",
+      "title": "Metrics, errors and labels",
       "deck": "slides/day3.html",
       "sessions": [
         {
           "title": "Metrics that match the decision",
           "outcomes": [
-            "Compute precision, recall and F1 from a confusion matrix by hand",
+            "Compute precision, recall and class F1 from a confusion matrix by hand",
             "Read ROC and precision-recall curves and say when each misleads",
-            "Choose the metric that matches a stated decision"
+            "Set a threshold from a recall floor, and a release gate on per-class metrics"
           ],
           "lo": [
             "LO5"
@@ -491,12 +503,12 @@
             ],
             "stretch": "Precision in the daily top twenty"
           },
-          "summary": "From four counts to precision, recall and two curves; which of them the desk's decision needs."
+          "summary": "From four counts to precision, recall and two curves; a recall floor, and a release gate per class."
         },
         {
-          "title": "Calibration and thresholds",
+          "title": "Calibration by bands and thresholds",
           "outcomes": [
-            "Draw and read a calibration plot",
+            "Read calibration band by band of predicted probability",
             "Calibrate a model's probabilities on held-out rows",
             "Choose an operating threshold from the cost of each error"
           ],
@@ -533,99 +545,100 @@
             ],
             "stretch": "Sigmoid against isotonic calibration"
           },
-          "summary": "Whether a predicted 30% means 30%, how class weights break that, and how costs set the threshold."
+          "summary": "Whether a predicted 30% means 30%, band by band; how class weights break that; how costs set the threshold."
         },
         {
-          "title": "Error analysis by slice",
+          "title": "Errors by slice, and one fix",
           "outcomes": [
-            "Break a model's errors down by slice with counts",
-            "Tell a real gap from noise with an interval per slice",
-            "Check a feature for being a proxy of a protected attribute"
-          ],
-          "lo": [
-            "LO6"
-          ],
-          "lab": {
-            "id": "3.3",
-            "title": "Errors by clinic, age band and channel",
-            "summary": "Break errors down by clinic, age band and booking channel, put an interval on the weakest slices and name the worst one.",
-            "minutes": 25,
-            "href": "D3_3_slices.ipynb",
-            "steps": [
-              {
-                "text": "Overall errors at the operating threshold",
-                "minutes": 4
-              },
-              {
-                "text": "A slice table: counts, rates and ranking",
-                "minutes": 7
-              },
-              {
-                "text": "Three families of slices",
-                "minutes": 5
-              },
-              {
-                "text": "Intervals for the weakest slices",
-                "minutes": 5
-              },
-              {
-                "text": "Name the worst slice; say who is affected",
-                "minutes": 4
-              }
-            ],
-            "stretch": "Is the district a proxy for nationality group?"
-          },
-          "summary": "An average hides groups: errors by clinic, age band and booking channel, with counts and intervals."
-        },
-        {
-          "title": "Fixing one failure",
-          "outcomes": [
-            "Turn a failing slice into a testable hypothesis",
-            "Test one feature or data change against the unchanged model",
+            "Break errors down by slice with counts and an interval per slice, and check whom the data represents",
+            "Test one change aimed at the worst slice against the unchanged model",
             "Report the effect of a change on every slice, not only the target"
           ],
           "lo": [
             "LO6"
           ],
           "lab": {
-            "id": "3.4",
-            "title": "One change, every slice",
-            "summary": "Test one feature or data change aimed at the worst slice named in a supplied error table and report its effect on all slices.",
+            "id": "3.3",
+            "title": "Errors by slice, and one fix",
+            "summary": "Break errors down by clinic, age band and booking channel, put an interval on the weakest slices, name the worst one, then test two candidate changes one at a time and report their effect on all slices.",
             "minutes": 25,
-            "href": "D3_4_fix_one_failure.ipynb",
+            "href": "D3_3_slices.ipynb",
             "steps": [
               {
-                "text": "Read the supplied error table; write a hypothesis",
-                "minutes": 4
-              },
-              {
-                "text": "Change A: fill missing distance from the district",
+                "text": "A slice table for three families",
                 "minutes": 6
               },
               {
-                "text": "Change B: give the model the slot hour",
+                "text": "Intervals for the weakest slices; name the worst",
                 "minutes": 6
+              },
+              {
+                "text": "Two suspects, tested one at a time",
+                "minutes": 7
               },
               {
                 "text": "The effect on every slice",
-                "minutes": 5
+                "minutes": 4
               },
               {
                 "text": "The fix report: keep or drop each change",
-                "minutes": 4
+                "minutes": 2
               }
             ],
-            "stretch": "Recent months weighted more"
+            "stretch": "Is the district a proxy for nationality group?"
           },
-          "summary": "A hypothesis, one change, and its measured effect on the slice it was aimed at and on every other slice."
+          "summary": "An average hides groups: errors by clinic, age band and channel with intervals, then one change measured on every slice."
+        },
+        {
+          "title": "Labels you can trust",
+          "outcomes": [
+            "Compute agreement and Cohen's kappa between two labellers by hand",
+            "Estimate the noise ceiling that label errors put on any reported score",
+            "Write a labelling rule and a relabelling plan for the ambiguous cases"
+          ],
+          "lo": [
+            "LO6",
+            "LO5"
+          ],
+          "lab": {
+            "id": "3.4",
+            "title": "Labels you can trust",
+            "summary": "Measure how far two coders agree on 600 relabelled appointments, find the events they disagree on, estimate the noise ceiling on every reported score and write the label note.",
+            "minutes": 25,
+            "href": "D3_4_label_quality.ipynb",
+            "steps": [
+              {
+                "text": "The events behind the labels",
+                "minutes": 4
+              },
+              {
+                "text": "Agreement and Cohen's kappa by hand",
+                "minutes": 6
+              },
+              {
+                "text": "Where the coders part; the written guideline",
+                "minutes": 4
+              },
+              {
+                "text": "The noise ceiling: what a perfect model would score",
+                "minutes": 6
+              },
+              {
+                "text": "The label note: guideline, relabelling, re-check",
+                "minutes": 5
+              }
+            ],
+            "stretch": "How many audit rows would a kappa of 0.8 need?"
+          },
+          "summary": "The target is a record made by people: agreement beyond chance, the ceiling that label noise sets, and a rule that removes the ambiguity."
         }
       ],
-      "subtitle": "Scores that match the decision, probabilities that mean what they say, and where the model fails"
+      "subtitle": "Scores that match the decision, probabilities that mean what they say, where the model fails, and whether the labels can be trusted"
     },
     {
       "id": "day4",
       "kind": "day",
-      "title": "Compare and report",
+      "title": "Compare, adopt and report",
       "deck": "slides/day4.html",
       "sessions": [
         {
@@ -671,123 +684,123 @@
           "summary": "Two models, the same rows: the difference, its interval, and the smallest difference worth acting on."
         },
         {
-          "title": "Searching without fooling yourself",
+          "title": "Automated and pretrained challengers on equal terms",
           "outcomes": [
-            "Explain why the best score of a search is an optimistic estimate",
-            "Run a small search with nested validation",
-            "Compare a tuned model with the untuned one on folds the search never saw"
+            "Run an automated challenger and score it on the champion's rows, features, metric and budget",
+            "Explain why a tool's own validation score can differ from the score on future months",
+            "Check a vendor's performance claim on the clinic's own months before adoption"
           ],
           "lo": [
-            "LO3",
-            "LO7"
-          ],
-          "lab": {
-            "id": "4.2",
-            "title": "A nested search",
-            "summary": "Run a small hyperparameter search with nested validation and compare it with the untuned model.",
-            "minutes": 25,
-            "href": "D4_2_nested_search.ipynb",
-            "steps": [
-              {
-                "text": "The untuned model on the outer folds",
-                "minutes": 4
-              },
-              {
-                "text": "A grid of six settings on inner folds",
-                "minutes": 7
-              },
-              {
-                "text": "The winner's curse: the best of forty equal models",
-                "minutes": 4
-              },
-              {
-                "text": "The nested estimate on the outer folds",
-                "minutes": 6
-              },
-              {
-                "text": "Tuned against untuned, with an interval",
-                "minutes": 4
-              }
-            ],
-            "stretch": "A random search with the same budget"
-          },
-          "summary": "A search picks the luckiest setting as well as the best one; nested validation prices the luck."
-        },
-        {
-          "title": "Regression in the same frame",
-          "outcomes": [
-            "Frame a regression task with its target, unit and moment",
-            "Score a regression with mean absolute error against a median baseline",
-            "Reuse one preparation pipeline for a second target"
-          ],
-          "lo": [
+            "LO7",
             "LO3"
           ],
           "lab": {
-            "id": "4.3",
-            "title": "Predict waiting time",
-            "summary": "Predict waiting time with the same pipeline and report mean absolute error against a median baseline.",
+            "id": "4.2",
+            "title": "Challengers from a tool and a vendor",
+            "summary": "Run a stand-in automated tool with its defaults, score its blend on the champion's months with a paired interval, check a vendor's claim on the clinic's own months and write the challenger note.",
             "minutes": 25,
-            "href": "D4_3_waiting_time.ipynb",
+            "href": "D4_2_challenger.ipynb",
             "steps": [
               {
-                "text": "The target and its rows: attended appointments",
-                "minutes": 4
-              },
-              {
-                "text": "The median baseline: two error measures",
+                "text": "The automated challenger with its defaults",
                 "minutes": 5
               },
               {
-                "text": "A linear and a boosted regressor in the pipeline",
-                "minutes": 8
+                "text": "The same rows, features and metric as the champion",
+                "minutes": 6
               },
               {
-                "text": "Errors by clinic and by hour",
+                "text": "A paired interval for the difference",
                 "minutes": 4
               },
               {
-                "text": "The results table and one line for operations",
+                "text": "A vendor's claim, checked on your months",
+                "minutes": 6
+              },
+              {
+                "text": "The challenger note",
                 "minutes": 4
               }
             ],
-            "stretch": "Predict the 80th percentile of the wait"
+            "stretch": "Give the tool the same budget as the champion's search"
           },
-          "summary": "A number in place of a class: the same frame, pipeline and validation, with errors in minutes."
+          "summary": "A tool and a vendor's pretrained model as challengers: same rows, features and metric, and every claim checked on your data."
         },
         {
-          "title": "Reproducible results and a model card",
+          "title": "Champion and challenger in use",
           "outcomes": [
-            "Record the seed and the environment a result depends on",
-            "Re-run an experiment from a clean clone and compare the numbers",
-            "Draft a model card that states use, limits and who is harmed by each error"
+            "Explain why a pilot in self-selected units cannot separate the model from the unit",
+            "Compare two models in a mirrored run on the same rows, with a hold-back group when decisions change outcomes",
+            "Review the rows on which two models disagree"
           ],
           "lo": [
-            "LO3",
             "LO7"
           ],
           "lab": {
+            "id": "4.3",
+            "title": "Champion and challenger in use",
+            "summary": "Compare the two models through a volunteer pilot and through a mirrored run on the same appointments, read the rows they disagree on, see how calls bend outcomes and write the comparison note.",
+            "minutes": 25,
+            "href": "D4_3_mirrored.ipynb",
+            "steps": [
+              {
+                "text": "A pilot in volunteer clinics",
+                "minutes": 5
+              },
+              {
+                "text": "Mirrored: both models on the same rows",
+                "minutes": 6
+              },
+              {
+                "text": "The rows where they disagree",
+                "minutes": 5
+              },
+              {
+                "text": "Calls change outcomes: a random hold-back group",
+                "minutes": 5
+              },
+              {
+                "text": "The comparison note",
+                "minutes": 4
+              }
+            ],
+            "stretch": "A blind review of disagreement rows"
+          },
+          "summary": "Once a model acts, comparisons mislead: self-selected pilots, outcomes changed by calls. A mirrored run, a hold-back and a review of disagreements."
+        },
+        {
+          "title": "Reproducible results, a review and a model card",
+          "outcomes": [
+            "Re-run an experiment from a clean clone with a recorded seed and environment, and open the untouched test set once",
+            "Review someone else's notebook in a fixed order: rows, split, preparation, tuning, metric",
+            "Write a model card per version that states use, limits, changes and who is harmed by each error"
+          ],
+          "lo": [
+            "LO7",
+            "LO3"
+          ],
+          "lab": {
             "id": "4.4",
-            "title": "Reproduce, model card, capstone choice",
-            "summary": "Lock the environment, re-run from a clean clone and draft the model card, then choose the capstone dataset.",
+            "title": "Reproduce, review, model card",
+            "summary": "Check the environment against the lock file, re-run from a clean clone, review a received notebook in order, open the test set once and write the model card of this version, then choose the capstone dataset.",
             "minutes": 25,
             "href": "D4_4_reproduce_model_card.ipynb",
             "steps": [
               {
                 "text": "The environment against the lock file",
-                "minutes": 4
+                "minutes": 3
               },
               {
-                "text": "Run the script twice with one seed",
-                "minutes": 6
+                "text": "Run twice, then from a clean clone",
+                "minutes": 5
               },
               {
-                "text": "Re-run from a clean clone",
-                "minutes": 6
+                "text": "Review a received notebook in order",
+                "minutes": 5
               },
               {
-                "text": "Open the test set once; draft the model card",
-                "minutes": 6
+                "text": "Open the test set once; the model card of this version",
+                "minutes": 9
               },
               {
                 "text": "Choose the capstone dataset",
@@ -796,10 +809,10 @@
             ],
             "stretch": "Change the seed: how far do the numbers move?"
           },
-          "summary": "A result is a script, a seed, a locked environment and a clean clone; the model card says what it is for."
+          "summary": "Script, seed, lock file and clean clone; a notebook review in order; a model card per version."
         }
       ],
-      "subtitle": "A difference with an interval, a search that does not fool you, and results anyone can re-run"
+      "subtitle": "A difference with an interval, challengers on equal terms, a comparison in use, and results anyone can re-run"
     },
     {
       "id": "capstone",
@@ -954,6 +967,10 @@
         {
           "title": "Kapoor and Narayanan (2022). Leakage and the Reproducibility Crisis in ML-based Science",
           "url": "https://arxiv.org/abs/2207.07048"
+        },
+        {
+          "title": "Zinkevich. Rules of Machine Learning: Best Practices for ML Engineering (training-serving skew)",
+          "url": "https://developers.google.com/machine-learning/guides/rules-of-ml"
         }
       ]
     },
@@ -983,6 +1000,14 @@
         {
           "title": "Cawley and Talbot (2010). On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation",
           "url": "https://jmlr.org/papers/v11/cawley10a.html"
+        },
+        {
+          "title": "AutoGluon documentation: Tabular essentials",
+          "url": "https://auto.gluon.ai/stable/tutorials/tabular/tabular-essentials.html"
+        },
+        {
+          "title": "Hollmann and others (2025). Accurate predictions on small data with a tabular foundation model. Nature",
+          "url": "https://doi.org/10.1038/s41586-024-08328-6"
         }
       ]
     },
@@ -1000,6 +1025,23 @@
         {
           "title": "SciPy reference: scipy.stats.bootstrap",
           "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html"
+        },
+        {
+          "title": "Kohavi, Tang and Xu (2020). Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing",
+          "url": "https://doi.org/10.1017/9781108653985"
+        }
+      ]
+    },
+    {
+      "group": "Label quality",
+      "items": [
+        {
+          "title": "Cohen (1960). A Coefficient of Agreement for Nominal Scales. Educational and Psychological Measurement",
+          "url": "https://doi.org/10.1177/001316446002000104"
+        },
+        {
+          "title": "Northcutt, Athalye and Mueller (2021). Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks",
+          "url": "https://arxiv.org/abs/2103.14749"
         }
       ]
     },

@@ -1,5 +1,20 @@
 # Changes
 
+## 2027.3.0 (2026-12-14)
+
+One shared course on the AI Engineering and Data Science paths: AE-201 absorbs DS-204. Sixteen teaching sessions kept; overlapping sessions merged to make room.
+
+- Badge: AI Engineering and Data Science (Assistant level). Audience adds analysts. Outcomes LO1 to LO7 extended (task type, invalid values and unseen categories, one implementation, repeated test-set use, calibration by bands and recall floors, label agreement, automated and vendor challengers before and after use, a model card per version).
+- Day 1: session 1 adds task choice (classification, regression, ranking) and MAE and MAPE by hand (Lab 1.1, task 6); session 4 becomes "Time, history and one implementation" with train-serve skew and a parity test (Lab 1.4, task 6).
+- Day 2: session 2 becomes "Boosted trees and an honest search": the forest and importance slides go; extrapolation beyond the training range, the winner's curse, test-set reuse and the nested search move here from Day 4 (Lab 2.2 replaces Labs 2.2 and 4.2). Session 3 adds small holdouts and repeated folds.
+- Day 3: session 1 adds a release gate (recall floor, per-class gates); session 2 becomes calibration by bands (the logit and softmax slides go to AE-202); sessions 3 and 4 merge into "Errors by slice, and one fix" with a representativeness slide (Lab 3.3 replaces Labs 3.3 and 3.4); new session 4 "Labels you can trust": kappa by hand, a written rule, the noise ceiling, a relabelling plan (Lab 3.4, data/label_audit.csv).
+- Day 4: session 2 "Automated and pretrained challengers on equal terms" (Lab 4.2, a readable stand-in tool and data/vendor_scores.csv) replaces the nested search; session 3 "Champion and challenger in use" (Lab 4.3: volunteer pilot, mirrored run, disagreements, hold-back) replaces regression and forecasting (forecasting is DS-304's); session 4 adds the review of a received notebook and a model card per version.
+- Removed: labs D2_2_trees_boosting, D3_4_fix_one_failure, D4_2_nested_search, D4_3_waiting_time; data/slice_errors.csv, data/monthly_counts.csv, _tools/make_monthly.py.
+- Added: labs D2_2_boosting_search, D3_4_label_quality, D4_2_challenger, D4_3_mirrored; _tools/make_audit_vendor.py; slide figures for extrapolation and small holdouts in _tools/slide_figures.py.
+- Bank: 23 exam-style practice items (two "Choose TWO"), three items removed with their topics (importance, seasonal naive, logit threshold), references of moved items updated.
+- Pace: every day within 1,900 to 2,600 words on screen.
+- Sources: Cohen (1960), Northcutt and others (2021), Zinkevich's Rules of Machine Learning, Kohavi, Tang and Xu (2020), AutoGluon, Hollmann and others (2025).
+
 ## 2027.2.0 (2026-11-24)
 
 - Added: `missing-flag-decision` (day 1): when a missing value carries the outcome, and a missingness flag beside imputation.

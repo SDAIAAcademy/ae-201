@@ -5,9 +5,9 @@
 
 AI Engineering Track · SDAIA Academy · AE-201 · Level 200
 
-Build a tabular prediction model and evaluate it the way an engineer would ship it: a baseline, a pipeline, honest validation, a threshold from costs, and a comparison with an interval
+Build a tabular prediction model and evaluate it the way it will be used: the task and its framing, a baseline, a pipeline, honest validation, labels you can trust, a threshold from costs, and a comparison with an interval
 
-Participants build and evaluate a tabular prediction model the way an engineer would ship it. On synthetic appointment data from a fictional clinic network they frame the prediction, prepare features inside a pipeline, set a baseline, move to regularised linear models and boosted trees, choose a validation scheme that matches time and patient grouping, find and remove planted leakage, pick metrics and a threshold from the cost of each error, analyse errors by slice, and compare two models with an interval rather than a single score. Every result is reproduced from a script with a fixed seed.
+Participants build and evaluate a tabular prediction model the way it will be used. The course serves both the AI Engineering and the Data Science badges. On synthetic appointment data from a fictional clinic network they frame the prediction and choose the kind of task, prepare features inside one pipeline used for training and serving, set a baseline, move to regularised linear models and boosted trees tuned without fooling themselves, choose a validation scheme that matches time and patient grouping, find and remove planted leakage, pick metrics and a threshold from the cost of each error, analyse errors by slice, test whether the labels can be trusted, and compare models, including automated and pretrained challengers, with an interval rather than a single score, before and after a model is in use. Every result is reproduced from a script with a fixed seed and each version gets a model card.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -31,16 +31,16 @@ Participants build and evaluate a tabular prediction model the way an engineer w
 
 | Unit | Title | Sessions | Slides |
 |---|---|---|---|
-| Day 1 | Frame and prepare | A prediction is a decision at a moment; Baselines before models; Features in a pipeline; Time, lags and history | [`slides/day1.html`](slides/day1.html) |
-| Day 2 | Models and validation | Linear models and regularisation; Trees and boosting; The validation scheme decides the score; Hunting leakage | [`slides/day2.html`](slides/day2.html) |
-| Day 3 | Metrics and errors | Metrics that match the decision; Calibration and thresholds; Error analysis by slice; Fixing one failure | [`slides/day3.html`](slides/day3.html) |
-| Day 4 | Compare and report | Is the challenger better; Searching without fooling yourself; Regression in the same frame; Reproducible results and a model card | [`slides/day4.html`](slides/day4.html) |
+| Day 1 | Frame and prepare | A prediction is a decision: framing and task choice; Baselines before models; Features in a pipeline; Time, history and one implementation | [`slides/day1.html`](slides/day1.html) |
+| Day 2 | Models and validation | Linear models and regularisation; Boosted trees and an honest search; The validation scheme decides the score; Hunting leakage | [`slides/day2.html`](slides/day2.html) |
+| Day 3 | Metrics, errors and labels | Metrics that match the decision; Calibration by bands and thresholds; Errors by slice, and one fix; Labels you can trust | [`slides/day3.html`](slides/day3.html) |
+| Day 4 | Compare, adopt and report | Is the challenger better; Automated and pretrained challengers on equal terms; Champion and challenger in use; Reproducible results, a review and a model card | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone: a prediction project and its defence |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
 
 ## Case study
 
-**Rayhan Family Clinics** is a fictional private network of 12 family clinics in Riyadh, Jeddah, Dammam and Taif. Every lab works on its 60,000 synthetic appointments over two years (12,164 patients), to build and evaluate **Hadir**, a model that ranks tomorrow's appointments by the risk of a no-show for the desk that makes reminder calls. A second target, the waiting time, is used for one regression session, and 48 months of laboratory tests and vaccine doses per category for a monthly forecast with a seasonal-naive baseline.
+**Rayhan Family Clinics** is a fictional private network of 12 family clinics in four cities. Every lab works on its 60,000 synthetic appointments over two years (12,164 patients), to build and evaluate **Hadir**, a model that ranks tomorrow's appointments by the risk of a no-show for the desk that makes reminder calls. Two supplied files extend it: an audit of 600 labels coded twice (Day 3) and a vendor's scores for four months (Day 4).
 
 The data are synthetic and generated with a fixed seed by `labs/prepare_data.py`; no row describes a real person. They are modelled on health appointments, so the course treats them as sensitive. Planted on purpose: same-day bookings that cannot be scored the evening before, missing and impossible values, a patient habit that only history features explain, a change in the booking app in month 15, three leaks in a received notebook (a column recorded after the visit, an aggregate that reads the future, repeated patients across random splits) and one clinic where the first model fails.
 
@@ -56,19 +56,19 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 1.1 | Day 1 · Session 1 | Frame the no-show task | [`D1_1_frame.ipynb`](labs/D1_1_frame.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_1_frame.ipynb) |
 | 1.2 | Day 1 · Session 2 | Two baselines on a holdout | [`D1_2_baselines.ipynb`](labs/D1_2_baselines.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_2_baselines.ipynb) |
 | 1.3 | Day 1 · Session 3 | One pipeline inside cross-validation | [`D1_3_pipeline.ipynb`](labs/D1_3_pipeline.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_3_pipeline.ipynb) |
-| 1.4 | Day 1 · Session 4 | Three history features | [`D1_4_history.ipynb`](labs/D1_4_history.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_4_history.ipynb) |
+| 1.4 | Day 1 · Session 4 | Three history features and a parity test | [`D1_4_history.ipynb`](labs/D1_4_history.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_4_history.ipynb) |
 | 2.1 | Day 2 · Session 1 | Five regularisation strengths | [`D2_1_regularisation.ipynb`](labs/D2_1_regularisation.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_1_regularisation.ipynb) |
-| 2.2 | Day 2 · Session 2 | A forest and a boosted model | [`D2_2_trees_boosting.ipynb`](labs/D2_2_trees_boosting.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_2_trees_boosting.ipynb) |
+| 2.2 | Day 2 · Session 2 | Boosted trees and a nested search | [`D2_2_boosting_search.ipynb`](labs/D2_2_boosting_search.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_2_boosting_search.ipynb) |
 | 2.3 | Day 2 · Session 3 | One model, three schemes | [`D2_3_validation_schemes.ipynb`](labs/D2_3_validation_schemes.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_3_validation_schemes.ipynb) |
 | 2.4 | Day 2 · Session 4 | Three planted leaks | [`D2_4_leakage.ipynb`](labs/D2_4_leakage.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_4_leakage.ipynb) |
 | 3.1 | Day 3 · Session 1 | Three thresholds and a curve | [`D3_1_metrics.ipynb`](labs/D3_1_metrics.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_1_metrics.ipynb) |
 | 3.2 | Day 3 · Session 2 | Calibrate and choose a threshold | [`D3_2_calibration_threshold.ipynb`](labs/D3_2_calibration_threshold.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_2_calibration_threshold.ipynb) |
-| 3.3 | Day 3 · Session 3 | Errors by clinic, age band and channel | [`D3_3_slices.ipynb`](labs/D3_3_slices.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_3_slices.ipynb) |
-| 3.4 | Day 3 · Session 4 | One change, every slice | [`D3_4_fix_one_failure.ipynb`](labs/D3_4_fix_one_failure.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_4_fix_one_failure.ipynb) |
+| 3.3 | Day 3 · Session 3 | Errors by slice, and one fix | [`D3_3_slices.ipynb`](labs/D3_3_slices.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_3_slices.ipynb) |
+| 3.4 | Day 3 · Session 4 | Labels you can trust | [`D3_4_label_quality.ipynb`](labs/D3_4_label_quality.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_4_label_quality.ipynb) |
 | 4.1 | Day 4 · Session 1 | A paired bootstrap | [`D4_1_paired_bootstrap.ipynb`](labs/D4_1_paired_bootstrap.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_1_paired_bootstrap.ipynb) |
-| 4.2 | Day 4 · Session 2 | A nested search | [`D4_2_nested_search.ipynb`](labs/D4_2_nested_search.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_2_nested_search.ipynb) |
-| 4.3 | Day 4 · Session 3 | Predict waiting time | [`D4_3_waiting_time.ipynb`](labs/D4_3_waiting_time.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_3_waiting_time.ipynb) |
-| 4.4 | Day 4 · Session 4 | Reproduce, model card, capstone choice | [`D4_4_reproduce_model_card.ipynb`](labs/D4_4_reproduce_model_card.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_4_reproduce_model_card.ipynb) |
+| 4.2 | Day 4 · Session 2 | Challengers from a tool and a vendor | [`D4_2_challenger.ipynb`](labs/D4_2_challenger.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_2_challenger.ipynb) |
+| 4.3 | Day 4 · Session 3 | Champion and challenger in use | [`D4_3_mirrored.ipynb`](labs/D4_3_mirrored.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_3_mirrored.ipynb) |
+| 4.4 | Day 4 · Session 4 | Reproduce, review, model card | [`D4_4_reproduce_model_card.ipynb`](labs/D4_4_reproduce_model_card.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_4_reproduce_model_card.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
@@ -143,6 +143,7 @@ Each line is a capability; the examples are interchangeable.
 - [scikit-learn user guide: Imputation of missing values](https://scikit-learn.org/stable/modules/impute.html)
 - [scikit-learn user guide: Cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html)
 - [Kapoor and Narayanan (2022). Leakage and the Reproducibility Crisis in ML-based Science](https://arxiv.org/abs/2207.07048)
+- [Zinkevich. Rules of Machine Learning: Best Practices for ML Engineering (training-serving skew)](https://developers.google.com/machine-learning/guides/rules-of-ml)
 
 ### Models and search
 
@@ -152,12 +153,20 @@ Each line is a capability; the examples are interchangeable.
 - [scikit-learn user guide: Permutation feature importance](https://scikit-learn.org/stable/modules/permutation_importance.html)
 - [scikit-learn user guide: Tuning the hyper-parameters of an estimator](https://scikit-learn.org/stable/modules/grid_search.html)
 - [Cawley and Talbot (2010). On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation](https://jmlr.org/papers/v11/cawley10a.html)
+- [AutoGluon documentation: Tabular essentials](https://auto.gluon.ai/stable/tutorials/tabular/tabular-essentials.html)
+- [Hollmann and others (2025). Accurate predictions on small data with a tabular foundation model. Nature](https://doi.org/10.1038/s41586-024-08328-6)
 
 ### Metrics, calibration and comparison
 
 - [scikit-learn user guide: Metrics and scoring](https://scikit-learn.org/stable/modules/model_evaluation.html)
 - [scikit-learn user guide: Probability calibration](https://scikit-learn.org/stable/modules/calibration.html)
 - [SciPy reference: scipy.stats.bootstrap](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html)
+- [Kohavi, Tang and Xu (2020). Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing](https://doi.org/10.1017/9781108653985)
+
+### Label quality
+
+- [Cohen (1960). A Coefficient of Agreement for Nominal Scales. Educational and Psychological Measurement](https://doi.org/10.1177/001316446002000104)
+- [Northcutt, Athalye and Mueller (2021). Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks](https://arxiv.org/abs/2103.14749)
 
 ### Reproducibility and reporting
 
