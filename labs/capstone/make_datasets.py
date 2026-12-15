@@ -21,37 +21,37 @@ START = pd.Timestamp("2025-01-01")
 DAYS = 540
 
 SPECS = {
-    "wadi_renewals": dict(
-        seed=2011, rows=12000, entities=4200, organisation="Wadi Fitness Clubs, a fictional chain of nine gyms",
+    "gym_renewals": dict(
+        seed=2011, rows=12000, entities=4200, organisation="A fictional chain of nine gyms",
         question="Which memberships that end next month will not be renewed?",
         decision="A retention call with an offer costs SAR 25 and keeps a member who would have left one time in "
                  "four; a lapsed membership loses SAR 600. The team can call a fifth of expiring memberships.",
         entity="member_id", prefix="M", time="period_end", target="lapsed", rate=0.24,
-        sites=("club", ["WADI-" + c for c in "ABCDEFGHI"]),
+        sites=("club", ["CLUB-" + c for c in "ABCDEFGHI"]),
         cats={"plan": ["monthly", "quarterly", "annual", "student"], "joined_channel": ["walk_in", "app", "referral", "corporate"],
               "payment_method": ["card", "direct_debit", "cash"]},
         nums={"tenure_months": (1, 60), "visits_last_30d": (0, 26), "visits_prev_30d": (0, 26), "age": (16, 70),
               "price_sar": (120, 480), "complaints_90d": (0, 4)},
         driver="visits_last_30d", driver_sign=-1, missing="age", post="exit_survey_score", aggregate="member_lapse_rate"),
-    "jisr_retests": dict(
-        seed=2012, rows=11000, entities=6500, organisation="Jisr Vehicle Inspection Centres, a fictional operator of seven centres",
+    "inspection_retests": dict(
+        seed=2012, rows=11000, entities=6500, organisation="A fictional operator of seven vehicle inspection centres",
         question="Which vehicles booked for inspection next week will fail and need a retest?",
         decision="A pre-inspection checklist sent by a clerk costs SAR 8 and prevents a failure one time in five; a "
                  "failed inspection costs the centre SAR 90 in lane time. Clerks can reach a third of bookings.",
         entity="vehicle_id", prefix="V", time="inspection_date", target="failed", rate=0.21,
-        sites=("centre", ["JISR-" + str(i) for i in range(1, 8)]),
+        sites=("centre", ["CENTRE-" + str(i) for i in range(1, 8)]),
         cats={"vehicle_type": ["sedan", "suv", "pickup", "van", "truck"], "fuel": ["petrol", "diesel", "hybrid"],
               "owner_type": ["private", "fleet", "taxi"]},
         nums={"vehicle_age_years": (1, 25), "mileage_thousand_km": (5, 420), "days_since_last_inspection": (30, 900),
               "previous_failures": (0, 5), "booking_lead_days": (0, 30), "tyres_age_years": (0, 9)},
         driver="vehicle_age_years", driver_sign=1, missing="mileage_thousand_km", post="retest_fee_sar", aggregate="vehicle_fail_rate"),
-    "itqan_completions": dict(
-        seed=2013, rows=10000, entities=5200, organisation="Dar Al-Itqan Training Institute, a fictional provider of short professional courses",
+    "training_completions": dict(
+        seed=2013, rows=10000, entities=5200, organisation="A fictional institute that runs short professional courses",
         question="Which enrolments starting next month will be dropped before the course ends?",
         decision="A call from an adviser costs SAR 30 and keeps a learner who would have dropped one time in three; "
                  "a dropped enrolment loses SAR 900 in fees and a seat. Advisers can call a quarter of enrolments.",
         entity="learner_id", prefix="L", time="start_date", target="dropped", rate=0.19,
-        sites=("branch", ["ITQAN-RYD", "ITQAN-JED", "ITQAN-DMM", "ITQAN-ABH", "ITQAN-ONLINE"]),
+        sites=("branch", ["BRANCH-1", "BRANCH-2", "BRANCH-3", "BRANCH-4", "BRANCH-ONLINE"]),
         cats={"course_area": ["data", "management", "language", "finance", "design"], "delivery": ["in_person", "online", "blended"],
               "sponsor": ["self", "employer", "scholarship"]},
         nums={"course_weeks": (2, 16), "placement_score": (20, 100), "prior_courses": (0, 9), "age": (18, 58),
@@ -100,8 +100,8 @@ def make(key: str) -> pd.DataFrame:
     miss = rng.random(n) < np.where(ent_site[ent] == 0, 0.55, 0.06)   # one site hardly records this column
     df.loc[miss, s["missing"]] = np.nan
     df[s["target"]] = y
-    post = np.where(y == 1, rng.integers(1, 6, n), 0) if key != "itqan_completions" else np.where(y == 1, 0, (rng.random(n) < 0.93).astype(int))
-    if key == "jisr_retests":
+    post = np.where(y == 1, rng.integers(1, 6, n), 0) if key != "training_completions" else np.where(y == 1, 0, (rng.random(n) < 0.93).astype(int))
+    if key == "inspection_retests":
         post = np.where(y == 1, np.where(rng.random(n) < 0.95, 45, 0), 0)
     df[s["post"]] = post
     df[s["aggregate"]] = df.groupby(s["entity"])[s["target"]].transform("mean").round(3)

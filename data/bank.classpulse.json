@@ -6,31 +6,31 @@
     "los": [
       {
         "code": "LO1",
-        "description": "Distinguish random, grouped and time-ordered validation and state which one each described prediction task requires, given five short task descriptions with their data-collection process"
+        "description": "Distinguish classification, regression and ranking tasks and random, grouped and time-ordered validation, and state which task type and scheme each described prediction task requires, given five short task descriptions with their data-collection process"
       },
       {
         "code": "LO2",
-        "description": "Prepare a feature pipeline that imputes, encodes and scales inside cross-validation so that no statistic is computed on held-out rows, given the clinic appointment table with missing values, dates and high-cardinality categories"
+        "description": "Prepare a feature pipeline that checks invalid values, imputes with missing-value indicators, encodes categories including unseen ones and scales inside cross-validation, as one implementation for training and serving, given the clinic appointment table with missing values, dates and high-cardinality categories"
       },
       {
         "code": "LO3",
-        "description": "Implement a baseline, a regularised linear model and a gradient-boosted tree model and score each on the same validation splits, given the prepared features and a time-ordered split"
+        "description": "Implement a baseline, a regularised linear model and a gradient-boosted tree model, tune with nested validation and score each on the same validation splits, given the prepared features and a time-ordered split"
       },
       {
         "code": "LO4",
-        "description": "Analyse a dataset for target leakage and train-test contamination and remove each problem found, given the appointment data with three planted leaks: a column recorded after the visit, repeated patients across splits and a future aggregate"
+        "description": "Analyse a dataset for target leakage and train-test contamination, including repeated use of the test set, and remove each problem found, given the appointment data with three planted leaks: a column recorded after the visit, repeated patients across splits and a future aggregate"
       },
       {
         "code": "LO5",
-        "description": "Compute ranking, threshold and calibration metrics and choose an operating threshold from a stated cost of each error type, given validation probabilities and the clinic's cost table for missed no-shows and needless reminder calls"
+        "description": "Compute ranking, threshold and calibration metrics, read calibration by bands and choose an operating threshold from a stated cost of each error or a recall floor, given validation probabilities and the clinic's cost table for missed no-shows and needless reminder calls"
       },
       {
         "code": "LO6",
-        "description": "Analyse errors by subgroup and slice to find where the model fails, then test one data or feature change aimed at the worst slice, given validation predictions joined to clinic, age band and booking channel"
+        "description": "Analyse errors by subgroup and slice, and the agreement of the labels themselves, to find where the model fails, then test one data or feature change aimed at the worst slice, given validation predictions joined to clinic, age band and booking channel and a doubly labelled audit sample"
       },
       {
         "code": "LO7",
-        "description": "Evaluate whether a challenger model beats the baseline using a paired comparison with a confidence interval and a stated minimum effect, given two trained models, the validation folds and a minimum improvement set by the clinic"
+        "description": "Evaluate whether a challenger model, including one from an automated tool or a vendor, beats the incumbent using a paired comparison on the same rows with a confidence interval and a stated minimum effect, before and after the model is in use, given two trained models, the validation folds and a minimum improvement set by the clinic"
       }
     ]
   },
@@ -67,14 +67,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000,
       "slide": 14
     },
     {
       "id": "check-accuracy-q1",
       "type": "single",
-      "prompt": "A vendor reports that its no-show model is 82% accurate on Rayhan's months 17 to 20, where 19.5% of appointments were missed. What is the fair reading?",
+      "prompt": "A vendor's no-show model is 82% accurate on months 17 to 20, where 19.5% of appointments were missed. What is the fair reading?",
       "options": [
         "Almost nothing: predicting \"comes\" for everyone scores 80.5%",
         "It finds 82% of the no-shows",
@@ -103,9 +103,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
-      "slide": 24
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000,
+      "slide": 22
     },
     {
       "id": "check-scaler-q1",
@@ -139,14 +139,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
-      "slide": 37
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000,
+      "slide": 35
     },
     {
       "id": "check-history-q1",
       "type": "single",
-      "prompt": "Four candidate features for an appointment on 14 May. Which one is available when the call list is made on 13 May?",
+      "prompt": "Four candidate features for an appointment on 14 May. Which one exists when the call list is made on 13 May?",
       "options": [
         "The patient's no-show rate over all appointments in the export",
         "The patient's no-show rate over appointments before 13 May",
@@ -175,14 +175,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
-      "slide": 47
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000,
+      "slide": 46
     },
     {
       "id": "review-day1-q1",
       "type": "single",
-      "prompt": "You spoiled half of a fold's held-out rows with absurd values. With the pipeline, no untouched held-out prediction moved. What does that show?",
+      "prompt": "You spoiled half of a fold's held-out rows. With the pipeline, no untouched held-out prediction moved. What does that show?",
       "options": [
         "The model is accurate on the held-out rows",
         "No statistic used for a held-out row was computed from held-out rows",
@@ -211,14 +211,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000,
       "slide": 3
     },
     {
       "id": "check-penalty-q1",
       "type": "single",
-      "prompt": "A colleague fits five strengths. The training score is best at C = 10; the mean validation log loss is best at C = 0.01. Which one goes into the pipeline, and why?",
+      "prompt": "Five strengths: the training score is best at C = 10, the mean validation log loss at C = 0.01. Which goes into the pipeline?",
       "options": [
         "C = 10: it fits the data best",
         "C = 1: a compromise between the two",
@@ -247,23 +247,23 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
-      "slide": 12
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000,
+      "slide": 11
     },
     {
-      "id": "check-train-val-q1",
+      "id": "check-nested-q1",
       "type": "single",
-      "prompt": "A boosted model with 600 trees scores 0.532 on its training months and 0.426 on the next four months. With 100 trees it scored 0.399 and 0.446. What do you do?",
+      "prompt": "A colleague tries 60 settings on five validation folds. The best scores 0.412; the untuned model scored 0.398 on the same folds. What may the report say?",
       "options": [
-        "Keep 100 trees: beyond that, the extra trees fit the training months only",
-        "Keep 600 trees: 0.532 is the best score in the table",
-        "Train 1,200 trees: the training score is still rising",
-        "Drop boosting: a gap between the two scores means the model is broken"
+        "Tuning raises the score from 0.398 to 0.412",
+        "Tuning has no effect; 0.412 is pure luck",
+        "Nothing yet about the gain: score the chosen setting on folds the search never saw",
+        "Score all 60 settings on the test months and report the best"
       ],
       "key": {
         "indices": [
-          0
+          2
         ]
       },
       "lo": [
@@ -273,24 +273,24 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Training up and validation down is variance. The setting is chosen where validation peaks.",
+      "explanation": "The folds that chose the winner cannot also price it. Nested validation, or one untouched block, gives the estimate.",
       "misconceptions": [
+        "Reports the maximum of 60 tries as an estimate: it contains the luck of the winner on those folds",
+        "Assumes tuning cannot help: the gain may be partly real, and only fresh rows can say how much",
         "",
-        "Chooses by the training score: 0.532 measures memory of the training months, not use on later ones",
-        "Extrapolates the training curve: validation has already peaked and is falling, so more trees add variance",
-        "Blames the family for one setting: at 100 trees the same model has the best validation score of the table"
+        "Opens the test set to settle a choice: the test months would then be spent and could no longer be reported"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
-      "slide": 21
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000,
+      "slide": 23
     },
     {
       "id": "check-scheme-q1",
       "type": "single",
-      "prompt": "A model predicts whether a wound photo shows an infection. There are 9,000 photos of 600 patients, all taken last month. It will be used on patients who join the service later this year. How do you validate?",
+      "prompt": "A model predicts whether a wound photo shows an infection: 9,000 photos of 600 patients, all from last month. It will be used on patients who join later this year. How do you validate?",
       "options": [
         "Random five-fold over the 9,000 photos",
         "Time-ordered: train on the first three weeks, validate on the last",
@@ -319,14 +319,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
-      "slide": 31
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000,
+      "slide": 34
     },
     {
       "id": "check-leak-q1",
       "type": "single",
-      "prompt": "A model predicts, when a loan is granted, whether it will be repaid late. Which of these features leaks the target?",
+      "prompt": "When a loan is granted, a model predicts whether it will be repaid late. Which feature leaks the target?",
       "options": [
         "The applicant's declared monthly salary",
         "The number of reminder letters sent to the borrower",
@@ -355,14 +355,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
-      "slide": 41
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000,
+      "slide": 43
     },
     {
       "id": "review-day2-q1",
       "type": "single",
-      "prompt": "Rayhan opens a clinic in a new city next year. Hadir must rank no-show risk for patients it has never seen. Which validation tells you what to expect there?",
+      "prompt": "The case organisation, a private network of family clinics, opens a clinic in a new city next year. The model must rank no-show risk for patients it has never seen. Which validation tells you what to expect there?",
       "options": [
         "Random five-fold over all appointments",
         "Time-ordered folds, as for the daily call list",
@@ -391,14 +391,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000,
       "slide": 3
     },
     {
       "id": "check-metric-q1",
       "type": "single",
-      "prompt": "At a threshold of 0.30 the model flags 1,429 appointments; 655 of them are no-shows. There are 1,755 no-shows in all. What are precision and recall?",
+      "prompt": "At 0.30 the model flags 1,429 appointments; 655 are no-shows. There are 1,755 no-shows in all. What are precision and recall?",
       "options": [
         "Precision 0.373, recall 0.458",
         "Precision 0.458, recall 0.373",
@@ -427,14 +427,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
-      "slide": 12
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000,
+      "slide": 13
     },
     {
       "id": "check-calibration-q1",
       "type": "single",
-      "prompt": "A model trained with balanced class weights has a ROC AUC of 0.74 and a mean prediction of 0.46, where 19.5% of patients do not come. The desk wants to call everyone above the break-even of 0.267. What do you say?",
+      "prompt": "A model trained with balanced class weights: ROC AUC 0.74, mean prediction 0.46, where 19.5% of patients do not come. The desk wants to call everyone above the break-even of 0.267. What do you say?",
       "options": [
         "Go ahead: a ROC AUC of 0.74 shows the model is good",
         "The model is useless and must be retrained from nothing",
@@ -463,9 +463,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
-      "slide": 24
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000,
+      "slide": 23
     },
     {
       "id": "check-slices-q1",
@@ -499,23 +499,23 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
-      "slide": 33
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000,
+      "slide": 35
     },
     {
-      "id": "check-fix-q1",
+      "id": "check-kappa-q1",
       "type": "single",
-      "prompt": "A change aimed at one clinic lifts its ROC AUC from 0.52 to 0.70. Overall the score rises by 0.004. For patients aged 65 and over it falls from 0.725 to 0.650. What do you report?",
+      "prompt": "Two reviewers label 200 support tickets as urgent or not. Both urgent: 30. Both not: 140. Only A urgent: 10. Only B urgent: 20. What is Cohen's kappa?",
       "options": [
-        "Keep it: the target slice and the overall score both improved",
-        "Keep it: what matters is that the overall score did not fall",
-        "Not yet: report the fall for older patients and look for its cause before deciding",
-        "Drop it and do not mention it: it harmed a slice"
+        "0.85",
+        "0.57",
+        "0.65",
+        "0.20"
       ],
       "key": {
         "indices": [
-          2
+          1
         ]
       },
       "lo": [
@@ -525,24 +525,24 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A gain for one group paid for by another is a decision for the owner, made with the full table.",
+      "explanation": "Observed 0.85; chance 0.2 × 0.25 + 0.8 × 0.75 = 0.65; kappa (0.85 − 0.65) / 0.35 = 0.57.",
       "misconceptions": [
-        "Reads the target slice and the average only: the fall for older patients is hidden by both",
-        "Lets the average decide: a gain of 0.004 overall is compatible with a serious loss for one group",
+        "Reports the raw agreement, 170 / 200: it ignores the agreement two reviewers would reach by chance",
         "",
-        "Drops the evidence with the change: the gain at the clinic is real and the report must say so"
+        "Reports the chance agreement, 0.2 × 0.25 + 0.8 × 0.75, not the agreement beyond it",
+        "Subtracts chance from observed but does not divide by the agreement that was possible beyond chance, 1 − 0.65"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
-      "slide": 42
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000,
+      "slide": 43
     },
     {
       "id": "review-day3-q1",
       "type": "single",
-      "prompt": "A call costs SAR 12. A call to a would-be no-show rescues a SAR 150 slot three times in ten. Above which no-show probability does a call pay, and what must be true of the model's scores?",
+      "prompt": "A call costs SAR 12 and rescues a SAR 150 slot three times in ten when it reaches a would-be no-show. Above which probability does a call pay, and what must be true of the scores?",
       "options": [
         "Above 0.5; nothing else is needed",
         "Above 0.08; the scores must rank well",
@@ -571,14 +571,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000,
       "slide": 3
     },
     {
       "id": "check-interval-q1",
       "type": "single",
-      "prompt": "A challenger saves SAR 90 more per 1,000 than the baseline, with a 95% interval of SAR +60 to +120. The owner's minimum effect is SAR 150. What do you report?",
+      "prompt": "A challenger saves SAR 90 more per 1,000 than the baseline, 95% interval SAR +60 to +120. The owner's minimum effect is SAR 150. What do you report?",
       "options": [
         "The challenger is better, and not by enough: keep the baseline",
         "Adopt the challenger: the interval does not contain zero",
@@ -607,19 +607,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000,
       "slide": 12
     },
     {
-      "id": "check-nested-q1",
+      "id": "check-challenger-q1",
       "type": "single",
-      "prompt": "A colleague tries 60 settings on five validation folds. The best setting scores 0.412; the untuned model scored 0.398 on the same folds. What may the report say?",
+      "prompt": "A vendor's pretrained model claims ROC AUC 0.88. Scored on your last four months it reaches 0.79; your champion reaches 0.76 on the same rows, paired interval of the difference +0.01 to +0.05. What next?",
       "options": [
-        "Tuning raises the score from 0.398 to 0.412",
-        "Tuning has no effect; 0.412 is pure luck",
-        "Nothing yet about the gain: score the chosen setting on folds the search never saw",
-        "Score all 60 settings on the test months and report the best"
+        "Adopt it now: it beats the champion on your own rows",
+        "Reject it: it falls well short of its own claim",
+        "Check its calibration, slices and serving inputs on your rows, then weigh the gain against the minimum effect",
+        "Ask the vendor for its validation folds and decide on those"
       ],
       "key": {
         "indices": [
@@ -633,60 +633,60 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The folds that chose the winner cannot also price it. Nested validation, or one untouched block, gives the estimate.",
+      "explanation": "Equal terms settle the ranking; adoption still needs the checks any model of your own would face.",
       "misconceptions": [
-        "Reports the maximum of 60 tries as an estimate: it contains the luck of the winner on those folds",
-        "Assumes tuning cannot help: the gain may be partly real, and only fresh rows can say how much",
+        "Stops at ranking: calibration, slices and the way its inputs are computed in use are still unchecked",
+        "Judges it by its brochure: the claim is irrelevant once the model is measured on your rows, where it is ahead",
         "",
-        "Opens the test set to settle a choice: the test months would then be spent and could no longer be reported"
+        "Trusts rows the vendor chose: the comparison that counts is the one on your months, which you already have"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
-      "slide": 21
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000,
+      "slide": 19
     },
     {
-      "id": "check-regression-q1",
+      "id": "check-mirrored-q1",
       "type": "single",
-      "prompt": "A model predicts delivery time with a mean absolute error of 9 minutes on time-ordered folds. Always predicting the median of the training months gives 9.4 minutes. What do you conclude?",
+      "prompt": "A new credit model runs in four branches whose managers asked for it; the others keep the old model. After a month the four show 12% fewer missed payments. What is the main problem?",
       "options": [
-        "The model is good: 9 minutes is a small error",
-        "It barely beats a constant: the features carry little signal, or the frame is wrong",
-        "Report the squared error instead, where the model may look better",
-        "Use a larger model: the error will fall"
+        "A month is too short: run the same pilot for a year",
+        "Nothing: 12% is well above any minimum effect",
+        "The new model should first be retrained on the four branches",
+        "The branches chose themselves, so the gap mixes branches and models"
       ],
       "key": {
         "indices": [
-          1
+          3
         ]
       },
       "lo": [
-        "LO3"
+        "LO7"
       ],
       "weight": 1,
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "An error is read next to its baseline, on the same folds and with the same measure, exactly as on Day 1.",
+      "explanation": "Score every account with both models, let one act, and keep a random hold-back.",
       "misconceptions": [
-        "Judges the error without a floor: 9 minutes says nothing until it is set against what a constant achieves",
-        "",
-        "Changes the measure to change the answer: the baseline must be scored with the same measure, whatever it is",
-        "Reaches for capacity before diagnosis: if the features do not carry the signal, a larger model fits noise"
+        "Adds time to a flawed design: a year of self-selected branches still compares branches as much as models",
+        "Reads a gap from a biased design as a gain: its size says nothing until branch and model are separated",
+        "Changes the model, not the design: retraining does not make the four branches like the others",
+        ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
-      "slide": 32
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000,
+      "slide": 26
     },
     {
       "id": "check-reproduce-q1",
       "type": "single",
-      "prompt": "A reviewer clones your repository, runs your script with your seed and gets an average precision of 0.391 where your README says 0.398. Your own two runs agree exactly. What do you check first?",
+      "prompt": "A reviewer clones your repository, runs your script with your seed and gets 0.391 where your README says 0.398. Your own two runs agree exactly. What do you check first?",
       "options": [
         "Whether the reviewer installed from the lock file, and whether every input is in the repository",
         "The seed: randomness explains a difference of this size",
@@ -715,9 +715,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
-      "slide": 42
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000,
+      "slide": 37
     },
     {
       "id": "q-lo1-new-branch",
@@ -751,8 +751,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo1-weekly-forecast",
@@ -761,7 +761,7 @@
       "options": [
         "Five folds are too few for monthly data",
         "The folds should be stratified by hospital size",
-        "Shuffling changes the base rate of each fold",
+        "Shuffling changes the base rate of each fold from one month to the next",
         "Training folds contain months after the validated ones"
       ],
       "key": {
@@ -786,8 +786,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo1-one-row-each",
@@ -821,8 +821,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo1-gap-reading",
@@ -856,8 +856,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo2-scaler-all-rows",
@@ -891,8 +891,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo2-new-category",
@@ -926,8 +926,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo2-serving-width",
@@ -961,8 +961,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo2-missing-flag",
@@ -971,7 +971,7 @@
       "options": [
         "The true distance of the patients without one",
         "A reason to drop the distance column",
-        "A guarantee that the imputation does not leak",
+        "A guarantee that the imputation does not leak across the validation folds",
         "A way to learn that a missing value is itself informative"
       ],
       "key": {
@@ -996,8 +996,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo2-missing-informative",
@@ -1031,8 +1031,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo2-target-encoding",
@@ -1042,7 +1042,7 @@
         "Rates are numbers, and districts are categories",
         "The rate should have been scaled first",
         "Each row's own outcome is inside the rate it is given",
-        "Districts with few rows get a rate of zero"
+        "Districts with few rows get a rate of zero, which the model cannot use"
       ],
       "key": {
         "indices": [
@@ -1066,8 +1066,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo3-same-folds",
@@ -1076,7 +1076,7 @@
       "options": [
         "All three must be scored on the same validation rows",
         "The baseline must be removed once a model beats it",
-        "Each model must be given its best split",
+        "Each model must be given the split on which it scores best",
         "The boosted model must be scored on more folds"
       ],
       "key": {
@@ -1101,15 +1101,15 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo3-forest-gap",
       "type": "single",
       "prompt": "A random forest scores 0.67 average precision on its training rows and 0.44 on validation rows. A colleague calls it badly overfitted and wants to discard it. What is the sound reading?",
       "options": [
-        "The gap proves the forest memorised and cannot be used",
+        "The gap proves that the forest memorised its rows and cannot be used",
         "The training score is the forest's real quality",
         "The forest should be compared on its training score",
         "A large gap is normal for a forest; judge it on validation"
@@ -1136,8 +1136,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo3-more-trees",
@@ -1147,7 +1147,7 @@
         "600 trees, the highest training score",
         "About 100 to 150 trees, where validation peaks",
         "600 trees with a higher learning rate",
-        "25 trees, to be safe against overfitting"
+        "25 trees, to be safe against overfitting on the training rows"
       ],
       "key": {
         "indices": [
@@ -1171,8 +1171,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo3-strong-penalty",
@@ -1206,78 +1206,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
-    },
-    {
-      "id": "q-lo3-importance",
-      "type": "single",
-      "prompt": "In a boosted model, distance has a high gain importance and a permutation importance near zero on validation rows. Which reading fits both numbers?",
-      "options": [
-        "Distance causes no-shows, and the validation rows are wrong",
-        "The trees split on distance often, and those splits carry little on new rows",
-        "Permutation importance is unreliable for numeric columns",
-        "Distance should get a larger weight in the model"
-      ],
-      "key": {
-        "indices": [
-          1
-        ]
-      },
-      "lo": [
-        "LO3"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "Gain counts what the trees used on training rows; permutation measures what the validation score needs. A continuous column can be used a lot and matter little.",
-      "misconceptions": [
-        "Reads importance as cause and blames the data for disagreeing",
-        "",
-        "Dismisses the measure that looks at new rows: it is the one closer to what matters",
-        "Treats importance as a dial to set: importance is read from a model, not given to it"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
-    },
-    {
-      "id": "q-lo3-seasonal-naive",
-      "type": "single",
-      "prompt": "A pharmacy chain forecasts monthly units of inhalers per region for each month of next year, at the end of December, from three years of history. Units grow about 8% a year and peak each winter. Which baseline should a forecasting model have to beat?",
-      "options": [
-        "Same month last year, scaled by last year's growth",
-        "December's value, repeated for every month",
-        "The mean of all thirty-six months",
-        "Same month last year, divided by last year's growth"
-      ],
-      "key": {
-        "indices": [
-          0
-        ]
-      },
-      "lo": [
-        "LO3"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "The same month a year earlier carries the season, and a growth factor computed from history carries the trend; both are known in December.",
-      "misconceptions": [
-        "",
-        "Ignores the season: a winter peak and a summer low get the same number",
-        "Averages away both the trend and the season: every month gets one middle value",
-        "Reverses the trend: units grow, so dividing by the growth moves every forecast the wrong way"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo4-discharge-code",
@@ -1287,7 +1217,7 @@
         "Whether the code exists at the moment of prediction",
         "Whether the code has too many categories",
         "Whether the model needs more trees",
-        "Whether the score holds on the training rows"
+        "Whether the score still holds when measured on the training rows"
       ],
       "key": {
         "indices": [
@@ -1311,8 +1241,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo4-hidden-second",
@@ -1322,7 +1252,7 @@
         "Report 0.905: the leak has been removed",
         "Put the column back: the model was better with it",
         "Keep auditing: 0.905 is still implausible for this task",
-        "Switch to a simpler model to lower the score"
+        "Switch to a simpler model so that the score falls to a believable level"
       ],
       "key": {
         "indices": [
@@ -1346,8 +1276,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo4-future-aggregate",
@@ -1381,8 +1311,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo4-untouched-test",
@@ -1416,8 +1346,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo5-by-hand",
@@ -1451,8 +1381,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo5-roc-flatters",
@@ -1486,8 +1416,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo5-class-weights",
@@ -1521,8 +1451,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo5-threshold-from-costs",
@@ -1556,8 +1486,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo5-calibration-rows",
@@ -1591,43 +1521,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
-    },
-    {
-      "id": "q-lo5-logit-threshold",
-      "type": "single",
-      "prompt": "A colleague's code sets risk = model.decision_function(X) for a logistic regression and calls every patient with risk above 0.267, the break-even probability. The risk values run from -4.5 to 2.1. What is wrong?",
-      "options": [
-        "Nothing: 0.267 is the break-even, so the rule holds",
-        "The cut should be 0.5, the usual one for a classifier",
-        "Some scores are negative, so use their absolute values first",
-        "The scores are logits; apply the sigmoid before the cut"
-      ],
-      "key": {
-        "indices": [
-          3
-        ]
-      },
-      "lo": [
-        "LO5"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "decision_function returns the weighted sum before the squeeze. A probability threshold applies only after the sigmoid; 0.267 on logits is a cut at probability 0.566.",
-      "misconceptions": [
-        "Reads any score as a probability: values below 0 and above 1 cannot be probabilities",
-        "Changes the cut and keeps the wrong scale: 0.5 on logits is still not a probability",
-        "Treats the sign as noise: a negative logit is a low risk, and folding it makes low risks look high",
-        ""
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo5-f1",
@@ -1636,7 +1531,7 @@
       "options": [
         "F1 cannot be computed when classes are imbalanced",
         "F1 weighs the two errors equally; the costs do not",
-        "F1 always selects the threshold 0.5",
+        "F1 always selects a threshold of 0.5, whatever the costs are",
         "F1 ignores the true positives"
       ],
       "key": {
@@ -1661,8 +1556,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo6-low-recall-slice",
@@ -1696,8 +1591,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo6-small-slice",
@@ -1731,8 +1626,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo6-fix-other-slices",
@@ -1742,7 +1637,7 @@
         "Its effect on every other slice and on the overall score",
         "Its importance rank in the new model",
         "The training score of the new model",
-        "A second feature that helps the same clinic"
+        "A second feature that helps the same clinic, to confirm the first one"
       ],
       "key": {
         "indices": [
@@ -1766,8 +1661,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo6-plausible-cause",
@@ -1801,8 +1696,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo6-proxy",
@@ -1836,8 +1731,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo7-paired",
@@ -1846,7 +1741,7 @@
       "options": [
         "The folds are too similar to each other",
         "Both models were trained with the same seed",
-        "The difference is always smaller than the scores",
+        "The difference between two scores is always smaller than the scores themselves",
         "What makes a fold hard is hard for both models; pairing removes it"
       ],
       "key": {
@@ -1871,8 +1766,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo7-minimum-effect",
@@ -1906,8 +1801,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo7-twenty-challengers",
@@ -1941,8 +1836,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo7-best-of-search",
@@ -1960,7 +1855,7 @@
         ]
       },
       "lo": [
-        "LO7"
+        "LO3"
       ],
       "weight": 1,
       "scored": true,
@@ -1976,8 +1871,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     },
     {
       "id": "q-lo7-reproduce",
@@ -1986,7 +1881,7 @@
       "options": [
         "The reviewer's computer is slower",
         "A file or change that was never committed",
-        "The memo used too many decimals",
+        "The memo reported the scores with too many decimals for a reviewer",
         "The folds were time-ordered"
       ],
       "key": {
@@ -2011,8 +1906,920 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo1-crew-hours",
+      "type": "single",
+      "prompt": "A facilities analyst predicts how many hours each repair job will take, so that supervisors can book crews. A sample of five finished jobs:\nJob 1: actual 2 hours; predicted 3.\nJob 2: actual 4 hours; predicted 4.\nJob 3: actual 10 hours; predicted 7.\nJob 4: actual 8 hours; predicted 10.\nJob 5: actual 1 hour; predicted 2.\nSupervisors book crews in whole hours. Which error figure should the analyst report, and why?",
+      "options": [
+        "MAE of 1.4 hours: it is in the unit crews are booked in, and every hour of error counts the same",
+        "MAPE of 41%: a percentage lets the supervisors compare short and long jobs on one fair scale",
+        "RMSE of about 1.7 hours: of the three figures it is the one least affected by a single large miss",
+        "MAPE of 26%: the one-hour job is an outlier and should be dropped before the error is computed"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Absolute errors 1, 0, 3, 2 and 1 sum to 7, so MAE = 7 / 5 = 1.4 hours, and each hour of error counts once. Percentage errors 50%, 0%, 30%, 25% and 100% average 41%, and the one-hour job contributes almost half of that. RMSE, the square root of 15 / 5, is about 1.7 hours and gives the largest miss the most weight. MAE is in hours, the unit of the decision.",
+      "misconceptions": [
+        "",
+        "The one-hour job alone adds 100 of the 205 percentage points: MAPE is dominated by the smallest actual values",
+        "Reverses the property: RMSE squares the errors, so the three-hour miss weighs most; it is the figure most affected by large misses",
+        "Removes a real job to make a percentage behave: short jobs will recur, and MAE needs no such removal"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo1-permit-ranking",
+      "type": "single",
+      "prompt": "A city's permit office receives about 1,200 building applications a month. Inspectors can review 300 in the first week, and managers want them to start with the applications most likely to need changes. The engineering team has 30,000 past applications, each labelled as needing changes or not; 34% needed changes. How should the team frame the model?",
+      "options": [
+        "Regression on the number of changes each application needs, with the largest predictions reviewed first",
+        "Classification with a threshold of 0.5, sending every application above it to the inspectors in the first week",
+        "Clustering of the applications into groups, with inspectors reviewing the group that looks most complex",
+        "Classification that outputs a probability, used to rank each month's applications and send the top 300 first"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The decision is an order under a fixed capacity: a classifier's probability ranks the month's applications and the first 300 go to inspectors. About 34% of 1,200, roughly 408 applications, need changes, so a fixed threshold can exceed the capacity.",
+      "misconceptions": [
+        "Needs a label the office does not have: the records say whether changes were needed, not how many",
+        "Ignores the capacity: with 34% needing changes, a fixed cut can flag far more than the 300 the inspectors can review",
+        "Throws away the 30,000 labels that say directly which applications needed changes",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo3-churn-capacity",
+      "type": "single",
+      "prompt": "A retention analyst compares a new churn model with the team's current rule on last month's subscriptions:\nSubscriptions: 20,000; churned 1,800 (9%).\nModel at a threshold of 0.5: accuracy 91.2%; flags 400, of whom 220 churned.\nRule (contract ends within 30 days): flags 2,000, of whom 700 churned.\nThe retention team can make 2,000 calls a month. Which conclusion is best supported?",
+      "options": [
+        "Neither settles it: compare the model's top 2,000 with the rule's list of 2,000",
+        "The model is better: its accuracy of 91.2% is far above what the rule's list achieves",
+        "The model is better: 55% of its flags churned, against 35% of the rule's flags",
+        "The rule is better: it finds 39% of the churners, against 12% for the model"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Flagging nobody gives 18,200 / 20,000 = 91.0% accuracy. Precision is 220 / 400 = 55% for the model and 700 / 2,000 = 35% for the rule; recall is 220 / 1,800 = 12% and 700 / 1,800 = 39%. The lists differ in size, so only a comparison at the team's capacity of 2,000 answers the question.",
+      "misconceptions": [
+        "",
+        "Flagging nobody already scores 91.0% accuracy; 0.2 points above that says almost nothing",
+        "Compares precision on lists of 400 and 2,000: a short list is usually purer, and the team has 2,000 calls",
+        "Compares recall on lists of different sizes: the model has not yet been asked for 2,000 names"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo2-pump-profile",
+      "type": "single",
+      "prompt": "An engineer profiles the training table of a model that predicts pump failure within 30 days:\ntemperature_c: 112 rows hold -999, the logger's code for a failed reading.\nlast_service_days: 18% missing; failure rate 9% where missing and 3% where present.\nfirmware: 14 versions; 3 versions appear only in the latest month.\nserial_number: different on every row.\nWhich preparation plan, fitted inside the pipeline, handles all four facts?",
+      "options": [
+        "Keep -999 as a value, impute medians without flags, encode firmware as numbers, keep serial_number",
+        "Treat -999 as missing, impute and flag gaps, encode firmware with an unknown level, drop serial_number",
+        "Drop every row with -999 or a missing value, one-hot encode firmware, and keep serial_number",
+        "Treat -999 as missing, drop last_service_days because of its gaps, and fit the firmware encoder on all rows first"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A code such as -999 is an invalid value, not a temperature. The gaps in last_service_days carry the outcome (9% against 3%), so impute them and add a flag. New firmware versions must not break the encoder. A serial number identifies a row and predicts nothing about new pumps.",
+      "misconceptions": [
+        "Lets a logger code act as a temperature and hides gaps that carry three times the failure rate",
+        "",
+        "Discards 18% of rows, the pumps most likely to fail, and turns an identifier into a feature",
+        "Throws away a column whose gaps are informative and fits the encoder on rows that later validate it"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo2-new-plan",
+      "type": "multi",
+      "prompt": "An analyst's churn model one-hot encodes plan_type with pd.get_dummies on the training months, which have five plans. The monthly scoring script calls pd.get_dummies again on the new month. This month a sixth plan was launched and holds 7% of customers, and one old plan has no customers left. Which TWO changes make the scoring safe? (Choose TWO.)",
+      "options": [
+        "Run pd.get_dummies on the training and scoring months together, and refit the model every month",
+        "Fit one encoder on the training months, save it with the model and reuse it at scoring",
+        "Drop plan_type from the model, because its categories may change from one month to the next",
+        "Set the encoder to ignore unseen plans, so the new plan maps to zeros, and monitor its share"
+      ],
+      "key": {
+        "indices": [
+          1,
+          3
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Encoding each month again produces a different set of columns: the new plan adds one and the empty plan removes one, so values slide into the wrong positions. One encoder fitted on training rows fixes the width; ignoring unseen plans keeps the new plan's 7% scorable, and monitoring its share says when to retrain.",
+      "misconceptions": [
+        "Fits the preparation on the rows being scored, and makes every month's model a different model",
+        "",
+        "Throws away a useful column to avoid an encoding fault that a fitted encoder already prevents",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo2-parity-first",
+      "type": "single",
+      "prompt": "A delivery platform's late-arrival model went live four weeks ago. The team collects these facts:\nOffline validation, last two months: average precision 0.41.\nFirst four weeks in production: average precision 0.22.\nParity check on 500 live requests: days_since_last_order equal on 61% of rows, one day lower on 39%.\nTraining computes the feature in a nightly SQL job; the service computes it in application code.\nWhat should the team do first?",
+      "options": [
+        "Retrain on the four production weeks, because the drop shows that customer behaviour has changed",
+        "Recalibrate the probabilities on production rows, because the live scores are no longer probabilities",
+        "Compute the feature in one shared function for training and serving, then rerun the parity check",
+        "Add more trees, so that the model tolerates small differences between training and serving inputs"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Training and serving compute days_since_last_order differently, and 39% of live rows differ: train-serve skew. Fix the cause with one implementation, confirm it with the parity check, and only then judge drift from the production score.",
+      "misconceptions": [
+        "Assumes drift when the parity check has already found two implementations that disagree on 39% of rows",
+        "Repairs the scale, not the input: the model still receives values it never learnt from",
+        "",
+        "Treats a defect in the inputs as a weakness of the model; more capacity does not fix a skewed feature"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo2-calendar-known",
+      "type": "single",
+      "prompt": "An analyst predicts, the evening before, whether each of tomorrow's home deliveries will arrive late. Late deliveries are 12% on public holidays and 5% on other days. Which feature set can the model use?",
+      "options": [
+        "Tomorrow's weekday, whether tomorrow is a public holiday, and tomorrow's final number of orders",
+        "Tomorrow's weekday, whether tomorrow is a public holiday, and each driver's actual start of shift tomorrow",
+        "Only last year's late rate for the same date, because calendar columns repeat every year",
+        "Tomorrow's weekday, whether tomorrow is a public holiday, and the orders booked for tomorrow so far"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Calendar facts about tomorrow (the weekday, a public holiday) are known in advance, and so is the count of orders booked so far. Tomorrow's final count and the actual shift starts are recorded after the moment of prediction.",
+      "misconceptions": [
+        "The final count is known only at the end of tomorrow, after the prediction is made",
+        "The actual start of a shift is recorded tomorrow; only the planned start is known the evening before",
+        "Drops calendar columns that are known in advance and carry the holiday effect of 12% against 5%",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo2-region-codes",
+      "type": "single",
+      "prompt": "An insurer's claims team builds a logistic regression that predicts, when a motor claim is filed, whether it will need a site inspection. Auditors require a linear model whose coefficients can be read. The training table holds 48,000 claims from 14 regions. An analyst encoded the region as region_code, an integer from 1 to 14 in alphabetical order, and the model gives it one coefficient, +0.06. Inspection rates by region range from 8% to 31% and do not rise or fall with the code. Next quarter a 15th region joins and will send about 9% of claims. The claims director wants the model released next month and asks what must change first. What should the analyst recommend?",
+      "options": [
+        "Keep region_code as it is: a coefficient of +0.06 shows that the invented order does little harm",
+        "Keep region_code, and leave the new region's claims unscored until a year of its outcomes is collected",
+        "Replace region_code by each region's inspection rate, computed on all 48,000 claims before the data are split",
+        "One-hot encode the region in the pipeline, map unseen regions to zeros, and monitor the new region's share"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "An integer code forces one slope across an alphabetical order, so a region's effect can only rise or fall with its code. With rates from 8% to 31% that do not follow the code, the small coefficient means the regional signal is lost. One-hot encoding gives each region its own coefficient, which auditors can still read. An encoder fitted inside the pipeline that ignores unseen values scores the 15th region without an error, and its share is watched.",
+      "misconceptions": [
+        "Reads a small slope as a small problem: the code forces one slope across an alphabetical order, so the regional signal is lost",
+        "Keeps the invented order and drops 9% of claims from the decision, although a fitted encoder can score an unseen region",
+        "Target encoding fitted before the split puts each held-out claim's own outcome into its feature",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo3-tolerance-rule",
+      "type": "single",
+      "prompt": "An engineer fits a logistic regression at five penalty settings and records the mean log loss over five time-ordered folds (lower is better; a smaller C means a stronger penalty):\nC = 0.001: validation 0.3521; training 0.3515.\nC = 0.01: validation 0.3488; training 0.3460.\nC = 0.1: validation 0.3481; training 0.3431.\nC = 1: validation 0.3479; training 0.3410.\nC = 10: validation 0.3492; training 0.3398.\nThe team's rule, fixed in advance: among settings within 0.001 of the best validation score, take the strongest penalty. Which setting does the rule choose?",
+      "options": [
+        "C = 0.01: it is within 0.001 of the best, and its penalty is the strongest of those",
+        "C = 1: it has the best validation log loss, so the tolerance has nothing to add",
+        "C = 0.001: it has the strongest penalty of all five settings, which is what the rule rewards",
+        "C = 10: it has the best training log loss, so it fits the data most closely"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The best validation log loss is 0.3479 at C = 1. Within 0.001 of it are C = 0.01 (0.3488), C = 0.1 (0.3481) and C = 1. A smaller C means a stronger penalty, so the rule picks C = 0.01.",
+      "misconceptions": [
+        "",
+        "Ignores the tolerance: 0.3488 and 0.3481 are within 0.001 of 0.3479, and the rule prefers the stronger penalty",
+        "0.3521 is 0.0042 above the best, outside the tolerance",
+        "Chooses on training rows, where a weaker penalty always looks better"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo3-beyond-range",
+      "type": "single",
+      "prompt": "An energy analyst trains a gradient-boosted model to predict a building's monthly electricity use from its floor area and age. The training buildings range from 500 to 8,000 square metres. A new building of 15,000 square metres gets almost the same prediction as the largest training buildings. What explains this?",
+      "options": [
+        "The model is overfitted to the training buildings and should be given a stronger penalty",
+        "Trees predict from their leaves, so beyond the largest training value the predictions stay flat",
+        "The new building is an outlier and should be removed before the model predicts for it",
+        "The learning rate is too low, so the model has not yet learnt the full effect of a larger floor area"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A tree's prediction is the mean of a leaf. For any area above 8,000 square metres the splits send the building to the same leaves as the largest training buildings, so the prediction does not grow. Check whether inputs fall inside the training range, and state the range in the model card.",
+      "misconceptions": [
+        "Overfitting is not the cause: even a well-tuned tree model cannot extend a trend past its last split",
+        "",
+        "Removes the case the analyst must answer; the problem is the model's range, not the building",
+        "More training adds no leaves beyond the training range: the flat line remains"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo4-spent-test",
+      "type": "single",
+      "prompt": "A payments team prepares a fraud model for the risk committee, which wants a figure it can rely on for next quarter. The team tried 80 hyperparameter settings on five time-ordered folds of months 1 to 18. The best setting scored 0.612 average precision on those folds; the untuned model scored 0.590. The team then opened its test set, months 19 to 21, after each of six feature changes, and kept the four changes that raised the test score. The final test score is 0.634, and month 21 has just ended. The committee has rejected two earlier models whose live scores fell short of their reported figures. Labels for a month arrive about four weeks after it ends, and the committee meets in eight weeks. Which report should the engineering lead prepare?",
+      "options": [
+        "Report 0.634, because the test months were never used to train the model",
+        "Report 0.612, because the five folds hold more rows than the test months",
+        "Call both optimistic, rerun the whole procedure with nested validation, and confirm on month 22",
+        "Report 0.623, the average of the fold score and the test score, as a balanced estimate of the two"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The best of 80 settings is optimistic on the folds that chose it (the winner's curse), and the test months were used six times to choose features, so they became validation rows. Nested validation estimates the whole procedure of searching and fitting; a month that took no part in any choice, month 22, confirms it before the committee meets.",
+      "misconceptions": [
+        "The test months chose four features, so they are spent: their score now contains the luck of those choices",
+        "0.612 is the best of 80 settings on the folds that chose it, the one figure known to flatter",
+        "",
+        "Averaging two optimistic figures gives an optimistic figure"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo1-small-holdout",
+      "type": "single",
+      "prompt": "A data scientist has 1,250 labelled survey responses and compares two models:\nOne random holdout of 250 rows: model A ROC AUC 0.781; model B 0.764.\nTen repeats of five-fold cross-validation on all 1,250 rows: A mean 0.752, standard deviation over the 50 folds 0.021; B mean 0.761, standard deviation 0.019.\nB scores higher than A in 34 of the 50 folds.\nWhich conclusion is best supported?",
+      "options": [
+        "A is better: it wins on the holdout, which neither model saw during training",
+        "B is better by 0.009, and the small standard deviations show that this gap is certain",
+        "A is better: averaging each model's holdout and fold scores gives 0.767 against 0.763 for B",
+        "B is slightly ahead on the repeated folds; 250 rows cannot separate two models this close"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "With 250 rows a ROC AUC moves by several hundredths between random holdouts. Repeated k-fold uses every row many times, and B leads on the mean and in 34 of 50 folds. Because the folds overlap, use their spread to compare, not as a confidence interval.",
+      "misconceptions": [
+        "Trusts one small holdout: a gap of 0.017 on 250 rows is well within its noise",
+        "The 50 folds share rows, so their spread understates the uncertainty; the gap is suggestive, not certain",
+        "Mixes a noisy figure into a steadier one; the average inherits the holdout's noise",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo1-new-pharmacies",
+      "type": "single",
+      "prompt": "A pharmacy chain predicts, each evening, which medicines will run out of stock the next day at each pharmacy. It has three years of daily records from 28 pharmacies. Next quarter it opens 12 new pharmacies, and the operations director needs an estimate of the model's ROC AUC there before agreeing to use it at the new sites. The analyst reports three validation schemes:\nRandom five-fold over all rows: 0.88.\nTime-ordered, trained on the first 30 months, validated on the last 6: 0.84.\nGrouped and time-ordered, trained on the first 30 months of 21 pharmacies, validated on the last 6 months of the other 7: 0.79.\nWhich figure should the analyst give the director?",
+      "options": [
+        "0.79: the new sites are later in time and unseen, like the seven held-out pharmacies",
+        "0.84: the model will be used on later days, so time order alone matches the way it is used",
+        "0.86: the mean of the random and time-ordered figures, since both use all 28 pharmacies",
+        "0.88: random folds use every row for both training and validation, so this estimate is the steadiest"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "At the new sites every pharmacy is unseen and every day is later than training, so validation must hold out both whole pharmacies and later months. Random folds let the model meet the same pharmacies and days; time order alone still lets it meet the same pharmacies. The 0.09 between 0.88 and 0.79 is what knowing the pharmacy and the period was worth.",
+      "misconceptions": [
+        "",
+        "Answers the question for the existing pharmacies: the new sites are also pharmacies the model has never seen",
+        "Averages two estimates that both include known pharmacies; neither describes the new sites",
+        "Prefers a steady number to a relevant one: random folds score pharmacies and days the model has already met"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo4-escalation-columns",
+      "type": "multi",
+      "prompt": "A support platform's model predicts, when a ticket is created, whether it will be escalated. It scores ROC AUC 0.96 on random folds. The data dictionary:\nproduct_area: recorded at creation.\ncustomer_tier: recorded at creation.\nresolution_minutes: recorded when the ticket closes; median 410 for escalated tickets, 35 for others.\ncustomer_escalation_rate: share of the customer's tickets escalated, over the whole table, this ticket included.\ncreated_weekday: recorded at creation.\nWhich TWO columns must be removed or rebuilt before the score can be trusted? (Choose TWO.)",
+      "options": [
+        "customer_tier, because customers on higher tiers are escalated more often than others",
+        "resolution_minutes, because it is recorded after the escalation it is meant to predict",
+        "created_weekday, because the day a ticket is created cannot influence its escalation",
+        "customer_escalation_rate, because it includes this ticket's own outcome and later tickets"
+      ],
+      "key": {
+        "indices": [
+          1,
+          3
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "At creation the resolution time does not exist yet, and an aggregate over the whole table reads this ticket's outcome and the future. Remove the first and rebuild the rate from earlier tickets only. The other three columns are known at the moment of prediction.",
+      "misconceptions": [
+        "A column known at creation that predicts the outcome is signal, not leakage",
+        "",
+        "A weak column is not a leaked one: it is known at creation and harmless",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo5-class-gate",
+      "type": "single",
+      "prompt": "A support team's intent classifier must pass a release gate: F1 of at least 0.70 for every class. Its confusion matrix on 500 held-out messages, by actual class:\nActual billing (200): predicted billing 170; technical 20; cancellation 10.\nActual technical (250): predicted billing 15; technical 225; cancellation 10.\nActual cancellation (50): predicted billing 10; technical 15; cancellation 25.\nAccuracy is 0.84. Does the model pass the gate?",
+      "options": [
+        "No: cancellation has precision 25 / 45 and recall 25 / 50, so its F1 is about 0.53",
+        "Yes: accuracy is 0.84 and the mean F1 of the three classes is about 0.76",
+        "No: cancellation precision is 25 / 500 = 0.05, far below the gate of 0.70",
+        "Yes: billing and technical, which carry 90% of the messages, both have an F1 above 0.86"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Cancellation: 10 + 10 + 25 = 45 messages were predicted as cancellation, 25 correctly, so precision is 0.56; 25 of 50 cancellations were found, so recall is 0.50; F1 = 2 × 0.56 × 0.50 / 1.06 = 0.53. Billing (0.86) and technical (0.88) pass; the gate fails on one class.",
+      "misconceptions": [
+        "",
+        "Averages hide a class: the gate asks every class to pass on its own",
+        "Divides by all messages; precision divides by the 45 messages predicted as cancellation",
+        "Weights the gate by traffic; the rule is per class, and cancellations are costly to miss"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo5-recall-floor",
+      "type": "single",
+      "prompt": "A public health analyst sets the threshold for a model that invites households to a free hearing check. The programme director requires that at least 80% of households with hearing loss are invited, and a check is cheap. Results on last year's data, with 300 households with hearing loss:\nThreshold 0.20: recall 0.91; precision 0.18; invited 1,520.\nThreshold 0.30: recall 0.84; precision 0.24; invited 1,050.\nThreshold 0.40: recall 0.78; precision 0.31; invited 755.\nThreshold 0.50: recall 0.66; precision 0.38; invited 520.\nWhich threshold should the analyst choose?",
+      "options": [
+        "0.50: it has the best balance of precision and recall, with the highest F1",
+        "0.30: the highest threshold that meets the floor, so the fewest needless checks",
+        "0.40: its recall of 0.78 is close enough to the director's floor of 0.80",
+        "0.20: it finds the most cases, and with a cheap check more invitations are always safer"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Thresholds 0.20 and 0.30 meet the floor of 0.80. Of the two, 0.30 has the higher precision (0.24 against 0.18) and invites 470 fewer households, so it meets the requirement at the lowest cost.",
+      "misconceptions": [
+        "F1 ignores the director's floor: a recall of 0.66 leaves a third of the cases uninvited",
+        "",
+        "A floor is a floor: 0.78 leaves 66 households uninvited where the rule allows at most 60",
+        "Invites 470 more households than 0.30 to find 21 more cases, with no requirement asking for it"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo5-bands-overconfident",
+      "type": "single",
+      "prompt": "A claims platform routes a claim to manual review when the model's probability of a problem is above 0.45, a threshold set from the cost of a review. Calibration by bands on the last two months, ten bands of equal size:\nBand 1: mean predicted 0.04; observed 0.05.\nBand 5: mean predicted 0.20; observed 0.21.\nBand 9: mean predicted 0.55; observed 0.38.\nBand 10: mean predicted 0.80; observed 0.52.\nThe ROC AUC is 0.83. What should the engineer conclude?",
+      "options": [
+        "The model is ready to use: a ROC AUC of 0.83 shows its probabilities can be trusted",
+        "Retrain with balanced class weights, so that the top bands come closer to the observed rates",
+        "Ranking is sound but the top bands are overconfident: calibrate on recent months, check on later ones",
+        "Raise the threshold by 0.17, the gap seen in band 9, and keep the model and its scores as they are"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The low bands match; band 9 predicts 0.55 for an observed 0.38 and band 10 predicts 0.80 for 0.52. A cost-based threshold needs calibrated probabilities. Fit a calibration map on one block of recent held-out months and check it on the months after before applying 0.45.",
+      "misconceptions": [
+        "ROC AUC measures order only; bands 9 and 10 overstate the risk by 0.17 and 0.28",
+        "Class weights inflate probabilities further; they do not repair calibration",
+        "",
+        "Shifts by guesswork: the gap differs between bands, from 0.01 to 0.28, and nothing checks the result"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo5-meter-visits",
+      "type": "single",
+      "prompt": "A water utility sends a technician to check meters that a model flags as likely to be faulty. A visit costs SAR 90. A faulty meter left unchecked loses SAR 600 of unbilled water before the next reading, and a visit to a faulty meter always fixes it. The model's probabilities were calibrated last month on held-out meters and checked on the month after. This month's 6,000 meters, by band of calibrated probability:\nAbove 0.30: 420 meters; mean probability 0.46.\n0.15 to 0.30: 780 meters; mean probability 0.21.\n0.10 to 0.15: 900 meters; mean probability 0.12.\nBelow 0.10: 3,900 meters; mean probability 0.04.\nThe field manager has crews for at most 1,000 visits this month and no budget for overtime. Which meters should be visited?",
+      "options": [
+        "Only the 420 meters above 0.30, because below one half a visit is more likely to be wasted",
+        "1,000 meters drawn at random from the 2,100 above 0.10, so that every band gets some visits",
+        "The 1,000 highest-scored meters: all 420 above 0.30 and the top 580 of the next band",
+        "All 1,200 meters above the break-even probability of 0.15, with overtime crews added this month"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A visit pays when p × 600 > 90, that is above p = 0.15. That holds for 420 + 780 = 1,200 meters, more than the 1,000 visits available, so the crews take the highest probabilities first: all 420 above 0.30 (0.46 × 600 − 90 = SAR 186 expected per visit) and 580 of the 780 in the next band (0.21 × 600 − 90 = SAR 36). A visit between 0.10 and 0.15 loses about SAR 18 (0.12 × 600 − 90).",
+      "misconceptions": [
+        "Treats 0.5 as the cut: a visit at 0.21 still gains SAR 36, because a missed fault costs far more than a visit",
+        "Spreads visits for balance: about a third go to meters below 0.30, and those between 0.10 and 0.15 lose money",
+        "",
+        "Ignores the stated capacity: the crews can make 1,000 visits and there is no budget for overtime"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo6-next-year-mix",
+      "type": "single",
+      "prompt": "A distributor's analyst predicts how many days late each invoice will be paid. On this year's 14,040 invoices the mean absolute error (MAE) is 4.4 days. By region:\nCapital: 12,600 invoices; MAE 4.0 days.\nRegion B: 900 invoices; MAE 9.0 days.\nRegion C: 540 invoices; MAE 6.0 days.\nNext year the company expects 50% of invoices from the capital, 30% from region B and 20% from region C. The finance director wants one planning figure for next year's error, to set the collection budget, and asks which region adds most to it. What should the analyst report?",
+      "options": [
+        "4.4 days: the error measured this year on all 14,040 invoices, the largest sample available",
+        "About 6.3 days: the plain average of the three regional errors",
+        "4.0 days: the capital's error, because it rests on the most invoices",
+        "About 5.9 days: regional errors weighted by next year's mix, with region B adding the most"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A score is an average over the rows in their proportions. This year: (12,600 × 4.0 + 900 × 9.0 + 540 × 6.0) / 14,040 = 4.4 days. Next year: 0.5 × 4.0 + 0.3 × 9.0 + 0.2 × 6.0 = 5.9 days, of which region B adds 2.7. Region C's figure rests on only 540 invoices, so it is the least certain one and worth checking as its invoices arrive.",
+      "misconceptions": [
+        "Weights the regions by this year's mix, in which region B is only 6% of invoices",
+        "Gives each region a third of the weight, which matches neither year's mix",
+        "Ignores half of next year's invoices, which come from regions where the model is weaker",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo6-kappa-gate",
+      "type": "single",
+      "prompt": "Two reviewers label the same 400 customer messages as a complaint or not, to build a training set. The guideline requires a Cohen's kappa of at least 0.80 before the labels are used:\nBoth say complaint: 50.\nBoth say not a complaint: 300.\nOnly reviewer A says complaint: 30.\nOnly reviewer B says complaint: 20.\nWhat is kappa, and what should the team do?",
+      "options": [
+        "About 0.59: below 0.80, so write a rule for disputed cases and relabel a sample",
+        "0.875: above 0.80, so the labels can be used for training as they are",
+        "About 0.18: far below 0.80, so the whole labelled set must be thrown away",
+        "0.695: below 0.80, so add a third reviewer to break every tie between the first two"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Observed agreement is 350 / 400 = 0.875. Reviewer A says complaint for 80 of 400 (0.20), reviewer B for 70 (0.175). Chance agreement = 0.20 × 0.175 + 0.80 × 0.825 = 0.695. Kappa = (0.875 − 0.695) / (1 − 0.695) = 0.59.",
+      "misconceptions": [
+        "",
+        "Reports raw agreement, 350 / 400, and ignores the agreement expected by chance",
+        "Subtracts chance from observed agreement but does not divide by the room above chance, 1 − 0.695",
+        "Reports chance agreement as kappa; a tie-breaker also hides the unclear rule behind the disagreements"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo6-branch-relabel",
+      "type": "single",
+      "prompt": "An insurer's model flags claims for fraud review. An audit compares 1,000 recorded labels with the adjudicated outcome. The written rule says a claim withdrawn by the customer after questions counts as suspected fraud, but one branch records such claims as not fraud. 40 recorded labels differ from the adjudicated ones, and 36 of them come from that branch. At the review threshold the model's precision on recorded labels is 0.62. That branch handles about a fifth of all claims. The head of claims proposes retraining next month on twice as many rows; relabelling one branch's rows would take the claims team two weeks. What should the analyst recommend?",
+      "options": [
+        "Retrain on twice as many rows, because more data averages out the label errors in time",
+        "Relabel that branch's rows by the written rule, recheck agreement, then retrain",
+        "Relabel only the claims that the model flags but the records call not fraud",
+        "Drop that branch from the data, because its labels cannot be trusted"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "36 of the 40 differences (90%) come from one branch applying a different rule, so the noise is systematic. Relabel by the written rule on both training and validation rows, measure agreement on a fresh sample, then retrain and report every branch. Precision on the recorded labels understates the model there, because true fraud recorded as not fraud counts as a false alarm.",
+      "misconceptions": [
+        "The errors are systematic, from one branch's rule; more rows of the same kind repeat them",
+        "",
+        "Bends the labels towards the model: the branch's rows that the model misses keep their wrong label",
+        "The model is used at that branch too; relabelling by the rule keeps its rows usable"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo7-five-fold-verdict",
+      "type": "single",
+      "prompt": "A data scientist compares a challenger B with the current model A on the same five time-ordered folds, by average precision:\nFold 1: A 0.612; B 0.630.\nFold 2: A 0.588; B 0.601.\nFold 3: A 0.640; B 0.651.\nFold 4: A 0.575; B 0.596.\nFold 5: A 0.603; B 0.612.\nA paired bootstrap of the validation rows within each fold gives a 95% interval for the mean difference of +0.008 to +0.021. Before the comparison, the product owner set a minimum effect of +0.010 and the rule: adopt only when the whole interval clears it. What is the verdict?",
+      "options": [
+        "Adopt B: it scores higher than A in all five folds",
+        "Adopt B: its mean gain of +0.014 is above the owner's minimum of +0.010",
+        "Undecided: the mean gain is +0.014, but the interval still includes the minimum of +0.010",
+        "Keep A: each model's scores vary by about 0.06 across the folds, more than their difference"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO7"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The differences +0.018, +0.013, +0.011, +0.021 and +0.009 average +0.0144. The interval, +0.008 to +0.021, lies above zero, so B is better; it also contains +0.010, so whether B is better by enough is undecided. More rows would narrow it.",
+      "misconceptions": [
+        "Winning every fold shows that B is better, not that it is better by the minimum the owner set",
+        "Reads the point estimate only: the interval reaches down to +0.008, below the minimum",
+        "",
+        "Compares unpaired spreads; the paired differences vary far less, and all favour B"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo7-tool-and-vendor",
+      "type": "single",
+      "prompt": "A logistics platform's champion model predicts late deliveries. On the last two months, held out in time, it scores average precision 0.48 and ROC AUC 0.78. An automated machine learning tool, run on the 18 earlier months, reports 0.57 average precision for its best blend on its own random 20% holdout. A vendor offers a pretrained model with a claimed ROC AUC of 0.90 on millions of deliveries elsewhere. Scored by the vendor on the platform's last two months, it reaches ROC AUC 0.71. It also needs live weather forecasts, which the platform's feature service does not store. Each extra model in production costs the team about two days of monitoring a month. The product owner wants a decision this week. Which decision is best supported?",
+      "options": [
+        "Adopt the tool's blend: its 0.57 beats the champion's 0.48 by a wide margin",
+        "Adopt the vendor's model: its claimed 0.90 is far above the champion's 0.78",
+        "Keep the champion and drop both challengers, since outside models cannot be compared fairly",
+        "Keep the champion, score the tool's blend on the same months, and set the vendor aside"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO7"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The tool's 0.57 comes from a random split of earlier months, so it cannot be set beside 0.48: score its blend on the same two months with a paired interval. The vendor's model ranks below the champion on the platform's rows and needs an input the platform cannot serve.",
+      "misconceptions": [
+        "Compares scores on different rows: a random holdout of earlier months against two later months",
+        "Trusts a figure from other data; on the platform's own months it ranks worse, 0.71 against 0.78",
+        "Equal terms make a fair comparison possible: the same rows, the same metric and a paired interval",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo7-calls-bend",
+      "type": "single",
+      "prompt": "A collections team runs a mirrored (shadow) comparison for eight weeks. Both models score every overdue account. The champion's top 20% receive a phone call; the challenger's list is only recorded. Accounts on the champion's list only repaid 61%; accounts on the challenger's list only repaid 48%. The analyst must say which model better finds the accounts that would not repay without a call. What should the analyst do?",
+      "options": [
+        "Keep a random 10% of accounts uncalled and compare the two lists within that group",
+        "Report the champion as better, because its accounts repaid 61% against 48%",
+        "Swap the two models' roles for the next eight weeks and compare the two periods",
+        "Let team leaders who volunteer use the challenger, so each model acts on its own accounts"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO7"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The champion's calls changed the outcomes on its own list, so 61% against 48% mixes the model with the effect of the call. Within a random group that gets no call the outcomes are untouched and the two lists compare fairly. The price is no calls for that group, which the team must accept.",
+      "misconceptions": [
+        "",
+        "Only the champion's list was called, so its repayment includes the effect of the calls",
+        "Two periods differ in season and economy, so the comparison mixes time with model",
+        "Volunteers choose themselves, so their accounts may differ from the rest"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo7-first-fault",
+      "type": "single",
+      "prompt": "A colleague asks you to review a no-show notebook before its score is reported. Its steps, in order:\nStep 1: load bookings made at least one day ahead.\nStep 2: build features, including refund_amount, which is recorded after the appointment.\nStep 3: fit a scaler on all rows.\nStep 4: split the rows at random, 80% and 20%.\nStep 5: choose the best of 50 settings by accuracy on the 20%.\nStep 6: report accuracy on the 20%: 0.93.\nReviewing in the order the data flows, which finding comes first?",
+      "options": [
+        "Step 3: the scaler is fitted on all rows before the split, so validation leaks into training",
+        "Step 2: refund_amount is recorded after the outcome, so no later step can rescue the score",
+        "Step 5: the setting is chosen on the same rows that also report the final score",
+        "Step 6: accuracy is the wrong metric for a call list that has a fixed daily capacity"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO7"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Each stage can spoil every stage after it: rows and columns, split, preparation, tuning, metric. A column recorded after the outcome makes every later number meaningless, so it is the first finding; the review still lists the others, stage by stage.",
+      "misconceptions": [
+        "A real problem, but later in the flow: the leaked column already spoils every score after Step 2",
+        "",
+        "A real problem, but the review reaches it only after rows, split and preparation",
+        "A real problem at the last stage; the order of the review puts the columns first"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
+    },
+    {
+      "id": "q-lo7-card-per-version",
+      "type": "single",
+      "prompt": "A credit team's model card describes version 2, trained on months 1 to 18, with ROC AUC 0.74 on later months. Version 3 adds a feature, is trained on months 1 to 24 and scores 0.77 on its own later months. A teammate proposes to edit version 2's card so that it shows version 3's figures. What should the team do instead?",
+      "options": [
+        "Edit the card in place, because only the version in production needs documentation",
+        "Record version 3's figures in the code repository's changelog and leave the card as it was",
+        "Keep version 2's card unchanged and write a version 3 card with a section on what changed",
+        "Write a version 3 card only when a regulator or an auditor asks for one"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO7"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Each version keeps its own card, so a decision can be traced to the model that made it. The version 3 card gives its own data, validation and figures, and a section on changes: the new feature, the longer training window, and the fact that 0.77 and 0.74 were measured on different months.",
+      "misconceptions": [
+        "Erases what was known when version 2 made decisions; an audit of past decisions needs it",
+        "Leaves the card describing a model no longer in use, while the figures that matter sit elsewhere",
+        "",
+        "A card written after the fact cannot show what was known at release"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797324054000,
+      "updatedAt": 1797324054000
     }
   ]
 }

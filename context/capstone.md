@@ -1,7 +1,7 @@
 ---
 course: "Machine Learning Foundations and Model Evaluation"
 code: "AE-201"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -43,9 +43,9 @@ AI Engineering Track · 4 teaching days + capstone day · 8 min talk and demo ·
 
 | Dataset | Question |
 | --- | --- |
-| Wadi Fitness Clubs | Which memberships will not be renewed? |
-| Jisr Vehicle Inspection Centres | Which booked vehicles will fail? |
-| Dar Al-Itqan Training Institute | Which enrolments will be dropped? |
+| A gym chain | Which memberships will not be renewed? |
+| A vehicle inspection operator | Which booked vehicles will fail? |
+| A training institute | Which enrolments will be dropped? |
 
 #### [capstone#readme-reports] Seven things a reviewer looks for, in this order
 
@@ -146,6 +146,7 @@ Clone your own repository into a new folder and run it once more. Open the READM
 - **Your project stays yours:** keep it reproducible and add the next slice, the next month of data, the next comparison
 - **AE-205 Deploying AI Services:** the saved pipeline of Lab 4.4 becomes a containerised, monitored service
 - **AE-202 Deep Learning and Generative AI Fundamentals:** the same evaluation habits, on models that learn their own features
+- **On the Data Science path, DS-305 and DS-304:** validating a model you did not build, and forecasting a series in time
 
 #### [capstone#thanks] Thank you
 

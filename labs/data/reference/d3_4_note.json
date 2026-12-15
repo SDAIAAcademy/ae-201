@@ -1,0 +1,5 @@
+{
+ "rule": "A no-show is a slot lost without two hours' notice: no contact, a cancellation less than two hours before the slot, or an arrival too late to be seen and rebooked. A cancellation two hours or more before the slot is not a no-show and the row leaves the population.",
+ "relabel": "Every training and validation row of the two desks that code late cancellations as cancelled, relabelled from the desk register's cancellation time; no other clinic is changed.",
+ "check": "Two coders label a fresh sample of 50 rows per clinic with the written rule; kappa must stay at or above 0.9, then the model is retrained and every slice score is reported again."
+}

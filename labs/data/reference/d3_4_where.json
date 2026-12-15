@@ -1,0 +1,37 @@
+{
+ "__frame__": {
+  "columns": [
+   "size",
+   "disagreements",
+   "share"
+  ],
+  "index": [
+   "attended",
+   "late arrival, rebooked",
+   "late cancellation",
+   "no contact"
+  ],
+  "data": [
+   [
+    470,
+    15,
+    0.0319148936
+   ],
+   [
+    13,
+    9,
+    0.6923076923
+   ],
+   [
+    32,
+    24,
+    0.75
+   ],
+   [
+    85,
+    1,
+    0.0117647059
+   ]
+  ]
+ }
+}

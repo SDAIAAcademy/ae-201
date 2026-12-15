@@ -1,7 +1,7 @@
 ---
 course: "Machine Learning Foundations and Model Evaluation"
 code: "AE-201"
-version: "2027.2.0"
+version: "2027.3.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -10,23 +10,23 @@ source: "https://sdaiaacademy.github.io/ae-201/"
 
 # Machine Learning Foundations and Model Evaluation
 
-Build a tabular prediction model and evaluate it the way an engineer would ship it: a baseline, a pipeline, honest validation, a threshold from costs, and a comparison with an interval
+Build a tabular prediction model and evaluate it the way it will be used: the task and its framing, a baseline, a pipeline, honest validation, labels you can trust, a threshold from costs, and a comparison with an interval
 
-Participants build and evaluate a tabular prediction model the way an engineer would ship it. On synthetic appointment data from a fictional clinic network they frame the prediction, prepare features inside a pipeline, set a baseline, move to regularised linear models and boosted trees, choose a validation scheme that matches time and patient grouping, find and remove planted leakage, pick metrics and a threshold from the cost of each error, analyse errors by slice, and compare two models with an interval rather than a single score. Every result is reproduced from a script with a fixed seed.
+Participants build and evaluate a tabular prediction model the way it will be used. The course serves both the AI Engineering and the Data Science badges. On synthetic appointment data from a fictional clinic network they frame the prediction and choose the kind of task, prepare features inside one pipeline used for training and serving, set a baseline, move to regularised linear models and boosted trees tuned without fooling themselves, choose a validation scheme that matches time and patient grouping, find and remove planted leakage, pick metrics and a threshold from the cost of each error, analyse errors by slice, test whether the labels can be trusted, and compare models, including automated and pretrained challengers, with an interval rather than a single score, before and after a model is in use. Every result is reproduced from a script with a fixed seed and each version gets a model card.
 
-- **Audience:** Practitioners. Graduates and early-career developers who have completed the FN courses or passed the placement test, and software engineers moving into AI work.
+- **Audience:** Practitioners. Graduates and early-career developers or analysts who have completed the FN courses or passed the placement test, software engineers moving into AI work, and analysts moving into data science.
 - **Prerequisites:** FN-101 Python for Data and AI Work; FN-103 Mathematics for Machine Learning: Vectors, Gradients and Probability; FN-104 SQL and Data Wrangling; FN-105 How Machine Learning and Language Models Work; Writes Python functions and uses dataframes to filter, join and group a table; Computes a mean, a variance and a conditional probability by hand
-- **Case study:** Rayhan Family Clinics: Rayhan Family Clinics is a fictional private network of 12 family clinics in four Saudi cities. Participants work on 60,000 synthetic appointments over two years to build Hadir, a model that ranks tomorrow's appointments by the risk of a no-show for the desk that makes reminder calls. All data are synthetic, generated with a fixed seed, with planted leakage, missing values, a change over time and one clinic where the first model fails.
+- **Case study:** A private network of family clinics: A fictional private network of 12 family clinics in four Saudi cities (the case organisation). Participants work on 60,000 synthetic appointments over two years to build the no-show model, which ranks tomorrow's appointments by the risk of a no-show for the desk that makes reminder calls. All data are synthetic, generated with a fixed seed, with planted leakage, missing values, a change over time and one clinic where the first model fails.
 
 ## Outcomes
 
-- LO1 (Awareness): Distinguish random, grouped and time-ordered validation and state which one each described prediction task requires, given five short task descriptions with their data-collection process
-- LO2 (Applied): Prepare a feature pipeline that imputes, encodes and scales inside cross-validation so that no statistic is computed on held-out rows, given the clinic appointment table with missing values, dates and high-cardinality categories
-- LO3 (Applied): Implement a baseline, a regularised linear model and a gradient-boosted tree model and score each on the same validation splits, given the prepared features and a time-ordered split
-- LO4 (Applied): Analyse a dataset for target leakage and train-test contamination and remove each problem found, given the appointment data with three planted leaks: a column recorded after the visit, repeated patients across splits and a future aggregate
-- LO5 (Applied): Compute ranking, threshold and calibration metrics and choose an operating threshold from a stated cost of each error type, given validation probabilities and the clinic's cost table for missed no-shows and needless reminder calls
-- LO6 (Applied): Analyse errors by subgroup and slice to find where the model fails, then test one data or feature change aimed at the worst slice, given validation predictions joined to clinic, age band and booking channel
-- LO7 (Performance): Evaluate whether a challenger model beats the baseline using a paired comparison with a confidence interval and a stated minimum effect, given two trained models, the validation folds and a minimum improvement set by the clinic
+- LO1 (Awareness): Distinguish classification, regression and ranking tasks and random, grouped and time-ordered validation, and state which task type and scheme each described prediction task requires, given five short task descriptions with their data-collection process
+- LO2 (Applied): Prepare a feature pipeline that checks invalid values, imputes with missing-value indicators, encodes categories including unseen ones and scales inside cross-validation, as one implementation for training and serving, given the clinic appointment table with missing values, dates and high-cardinality categories
+- LO3 (Applied): Implement a baseline, a regularised linear model and a gradient-boosted tree model, tune with nested validation and score each on the same validation splits, given the prepared features and a time-ordered split
+- LO4 (Applied): Analyse a dataset for target leakage and train-test contamination, including repeated use of the test set, and remove each problem found, given the appointment data with three planted leaks: a column recorded after the visit, repeated patients across splits and a future aggregate
+- LO5 (Applied): Compute ranking, threshold and calibration metrics, read calibration by bands and choose an operating threshold from a stated cost of each error or a recall floor, given validation probabilities and the clinic's cost table for missed no-shows and needless reminder calls
+- LO6 (Applied): Analyse errors by subgroup and slice, and the agreement of the labels themselves, to find where the model fails, then test one data or feature change aimed at the worst slice, given validation predictions joined to clinic, age band and booking channel and a doubly labelled audit sample
+- LO7 (Performance): Evaluate whether a challenger model, including one from an automated tool or a vendor, beats the incumbent using a paired comparison on the same rows with a confidence interval and a stated minimum effect, before and after the model is in use, given two trained models, the validation folds and a minimum improvement set by the clinic
 
 ## Day 1: Frame and prepare
 
@@ -44,95 +44,73 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Today*
 
-- **Session 1 · A prediction is a decision at a moment**: Target, unit and moment of prediction; the decision behind it; which columns exist at that moment.
+- **Session 1 · Frame the decision, then the task**: Target, unit and moment of prediction; the columns that exist then; the kind of task the decision needs.
 - **Session 2 · Baselines before models**: Why a model needs a number to beat: the majority class, a rule on a card, and scores that suit a rare outcome.
-- **Session 3 · Features in a pipeline**: Checks, imputation, encoding and scaling as one object that learns only from training rows.
-- **Session 4 · Time, lags and history**: Features from time stamps and from a patient's past, built so that they never read the future.
+- **Session 3 · Features in a pipeline**: Checks for invalid and missing values, then imputation, encoding and scaling in one object that learns from training rows only and accepts unseen categories.
+- **Session 4 · Time, history and one implementation**: Calendar and history features that never read the future, computed by one implementation in training and in serving.
 
 #### [day1#four-days] Four days from a desk's question to a result anyone can re-run
 
 *The course*
 
-1. **Frame and prepare**: Decision, baseline, pipeline, history (Day 1)
-2. **Models and validation**: Linear, boosted, three schemes, leaks (Day 2)
-3. **Metrics and errors**: Curves, calibration, threshold, slices (Day 3)
-4. **Compare and report**: Intervals, nested search, model card (Day 4)
+1. **Frame and prepare**: Decision, task type, baseline, pipeline, history (Day 1)
+2. **Models and validation**: Linear, boosted, honest search, schemes, leaks (Day 2)
+3. **Metrics, errors and labels**: Curves, calibration, slices, label agreement (Day 3)
+4. **Compare, adopt and report**: Intervals, challengers, use, model card (Day 4)
 
 Day 5 is yours: a prediction project on another dataset, defended live.
 
-#### [day1#case-rayhan] Rayhan Family Clinics wants to know whom to remind
+#### [day1#case-clinic-network] A private network of family clinics wants to know whom to remind
 
 *The case study*
 
-- **The network.** A fictional private network: 12 family clinics in Riyadh, Jeddah, Dammam and Taif. 60,000 synthetic appointments over 24 months, 12,164 patients.
-- **The problem.** One appointment in six is missed without notice. An empty slot costs SAR 150. The reminder-call desk can reach about a quarter of tomorrow's patients.
-- **The model.** Hadir ranks tomorrow's appointments by the risk of a no-show. You are the machine learning engineer who builds it and has to defend its numbers.
+- **The network.** A fictional network of 12 family clinics in four cities. 60,000 synthetic appointments over 24 months.
+- **The problem.** One appointment in six is missed without notice. The reminder desk can call about a quarter of tomorrow's patients.
+- **The model.** The no-show model ranks tomorrow's appointments by the risk of a no-show. You build it and defend its numbers.
 
-> **Synthetic, and treated as sensitive.** No row describes a real person. The data are modelled on health appointments, so every lab handles them as if they were.
+> **Synthetic, and treated as sensitive.** No row describes a real person; every lab handles the data as health data.
 
-#### [day1#setup-check] One notebook proves your setup
+### Session 1: Frame the decision, then the task
 
-*Before session 1*
-
-- **In Colab:** open `00_setup_check.ipynb` from the course page and run all cells
-- **On a laptop:** in `labs/`, run `uv sync`, then `uv run jupyter lab`
-- It imports every library, reads the appointments and prints eight check marks
-- No key, no graphics processor, no model download: a laptop processor is enough
-
-- **The pre-work.** `00_prework_dataframes.ipynb`: two hours on filtering, grouping, joining and plotting, with ten self-check questions. The supervised entry quiz follows it.
-
-### Session 1: A prediction is a decision at a moment
-
-#### [day1#s1] A prediction is a decision at a moment
+#### [day1#s1] Frame the decision, then the task
 
 *Session 1*
 
 - State the target, the unit and the moment of a prediction from the decision it serves
-- Separate the columns known at the moment of prediction from those recorded later
-- Decide which known columns a clinic can justify using for the stated purpose
+- Separate the columns known at the moment of prediction from those recorded later, and justify the ones kept
+- Choose classification, regression or ranking from what the decision needs, and compute MAE and MAPE by hand
 
 #### [day1#decision-first] A prediction is worth what the decision it changes is worth
 
 *Start at the end*
 
 1. **1 · The decision** Whom does the desk call this evening?
-2. **2 · The prediction** How likely is each of tomorrow's patients not to come?
+2. **2 · The prediction** How likely is each patient not to come?
 3. **3 · The data** What is known about each appointment this evening?
 
-> **What goes wrong.** Teams start at step 3: "we have a table, let us predict a column". The model then answers a question nobody asked, at a moment nobody decides anything.
+> **What goes wrong.** Teams start at step 3 and predict a column. The model answers a question nobody asked.
 
 #### [day1#target-unit-moment] Three lines fix the task before any code
 
 *The framing*
 
-- **Target.** What is predicted, as a column: `no_show`, 1 when the patient did not come and did not cancel.
-- **Unit.** What one row is: one appointment. Not one patient: the same patient is a safe bet on Sunday and a risk on Thursday.
-- **Moment.** When the prediction is made: the evening before, when the call list is built. Everything the model reads must exist by then.
+- **Target.** `no_show`: 1 when the patient did not come and did not cancel.
+- **Unit.** One appointment, not one patient: the same patient is safe on Sunday and a risk on Thursday.
+- **Moment.** The evening before, when the call list is built. Everything the model reads must exist by then.
 
-Change any of the three and you have a different project with different data.
+Change any of the three and you have a different project.
 
-#### [day1#known-at-the-moment] Every column has a time at which it starts to exist
+#### [day1#known-at-the-moment] Every column starts to exist at some time
 
 *The moment decides the columns*
 
 | Recorded | Columns in the export | The evening before |
 | --- | --- | --- |
-| At registration | `age`, `district`, `insurer`, `distance_km`, `sms_opt_in`, … | known |
-| At booking | `clinic`, `service`, `booking_channel`, `booked_at`, `appointment_at`, … | known |
+| At registration | `age`, `district`, `insurer`, `distance_km`, … | known |
+| At booking | `clinic`, `service`, `booking_channel`, `booked_at`, … | known |
 | After the appointment | `no_show`, `billed_sar`, `waiting_minutes` | does not exist yet |
 
-> **Ask for the data dictionary first.** If nobody can say when a column is written, treat it as written afterwards until proven otherwise.
-
-#### [day1#too-good-column] The bill is the answer, written a day late
-
-*One column to distrust*
-
-**97%** of no-shows were billed nothing; of attended visits, 2%
-
-- `billed_sar` separates the two classes almost perfectly
-- A model given it would score near 100% on old data
-- The evening before, tomorrow's bill does not exist
-- This is **target leakage**: Lab 2.4 hunts three kinds of it
+> **The bill is the answer, written a day late.** 97% of no-shows were billed nothing. A model given `billed_sar` scores near 100% on old data: **target leakage**.
 
 #### [day1#population] A fifth of the export cannot be scored the evening before
 
@@ -144,10 +122,9 @@ Change any of the three and you have a different project with different data.
 | Booked ahead: 48,359 | 18.0% |
 | Same day: 11,641 | 9.8% |
 
-- 19.4% of appointments are booked on the day itself
-- No call the evening before is possible for them
+- Same-day bookings allow no call the evening before
 - They leave this model's **population**
-- The no-show rate of the rows you score is 18.0%, not 16.4%
+- The rate of the rows you score is 18.0%
 
 #### [day1#cost-of-errors] The two errors do not cost the same
 
@@ -156,22 +133,45 @@ Change any of the three and you have a different project with different data.
 | Error | What happens | Cost |
 | --- | --- | --- |
 | Missed no-show | Nobody called; the slot stays empty | SAR 150 |
-| Needless call | The desk called a patient who was coming anyway | SAR 12 |
+| Needless call | A patient who was coming is called | SAR 12 |
 
-- **A call is not a cure.** A call to a would-be no-show saves the slot three times in ten (the desk's own figure).
-- **Break-even.** A call pays when *p* × 0.30 × 150 > 12, so when the no-show probability is above 0.267.
+> **Break-even.** A call saves the slot three times in ten, so it pays when *p* × 0.30 × 150 > 12: above a no-show probability of 0.267.
 
 #### [day1#minimisation] Known is not the same as justified
 
 *Responsible use*
 
-- The purpose is narrow: decide whom to remind
-- **Data minimisation:** use only the personal data that purpose needs
+- **Data minimisation:** use only the personal data the purpose needs
 - `nationality_group` and `sex` are known and left out
 - `patient_id` joins a history; it is never a feature
 - `district` stays, and is checked on Day 3 as a possible proxy
 
-- **Who decides.** The engineer proposes, with a reason per column. The data protection officer signs. The framing sheet of Lab 1.1 is what she reads.
+- **Who decides.** The engineer proposes a reason per column. The data protection officer signs.
+
+#### [day1#task-choice] The decision says what to predict: a class, a number or an order
+
+*Which kind of task*
+
+| The decision needs | Task | A question at the clinics |
+| --- | --- | --- |
+| A yes or no per row | Classification | Send an automatic text to this patient? |
+| A number per row | Regression | How many minutes will this patient wait? |
+| An order, under a capacity | Ranking | Whom does the desk call first, with 200 calls? |
+| Groups, with no outcome column | Clustering (no label) | Which patients behave alike? |
+
+The no-show model predicts a class and is used as a ranking: the desk calls a quarter.
+
+#### [day1#mae-mape] For a number, MAE answers in minutes and MAPE in percent
+
+*Errors in the unit of the decision*
+
+| Appointment | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- |
+| Actual wait, minutes | 12 | 25 | 3 | 40 | 18 |
+| Miss against the clinic's median, 19 | 7 | 6 | 16 | 21 | 1 |
+| Miss as a share of actual | 58% | 24% | 533% | 53% | 6% |
+
+MAE = 51 / 5 = 10.2 minutes. MAPE = 135%, or 35% without appointment 3.
 
 #### [day1#check-framing] Which framing serves the desk?
 
@@ -188,15 +188,16 @@ Change any of the three and you have a different project with different data.
 
 Lab 1.1 · 25 min
 
-Write the target, unit and prediction time for the no-show task, mark which columns are known at that time and decide which of them the clinic can justify.
+Write the target, unit and prediction time, mark the columns known then, decide which the clinic can justify, then name four task types and compute MAE and MAPE by hand.
 
 [D1_1_frame.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_1_frame.ipynb)
 
-- [ ] Read the export and its data dictionary (4 min)
-- [ ] Write the target, the unit and the moment (5 min)
-- [ ] Keep the rows the model can score at that moment (5 min)
-- [ ] Mark the columns known at that moment (6 min)
-- [ ] Data minimisation: which known columns to use (5 min)
+- [ ] Read the export and its data dictionary (3 min)
+- [ ] Write the target, the unit and the moment (4 min)
+- [ ] Keep the rows the model can score at that moment (4 min)
+- [ ] Mark the columns known at that moment (5 min)
+- [ ] Data minimisation: which known columns to use (4 min)
+- [ ] Task type, and MAE and MAPE by hand (5 min)
 - [ ] ✱ Stretch: The break-even probability of a reminder call
 
 ### Session 2: Baselines before models
@@ -209,27 +210,16 @@ Write the target, unit and prediction time for the no-show task, mark which colu
 - Write a rule baseline from two columns and score it as a ranking
 - Price a call list with the desk's cost table
 
-#### [day1#why-baseline] A score means nothing until you know what no model scores
-
-*Before any model*
-
-- A **baseline** is the best you can do without learning anything hard
-- It tells you whether the problem is easy, hard or already solved
-- It is the first line of every results table you will write
-- It takes minutes; skipping it costs weeks
-
-- **You have done this once.** FN-105 built a majority baseline on repair tickets. Today adds a rule baseline and scores that suit a rare outcome and a desk with limited capacity.
-
 #### [day1#majority-trap] "Everyone comes" is right four times in five and finds nobody
 
-*The majority class*
+*Before any model: a baseline*
 
 - **80.5%** accuracy of predicting "comes" for every appointment of months 17 to 20
 - **0%** of no-shows found: the desk gets an empty list
 
-> **What goes wrong.** Accuracy rewards the common class. When the decision is about the rare class, accuracy is the wrong yardstick from the first line.
+> **What goes wrong.** Accuracy rewards the common class. When the decision is about the rare class, it is the wrong yardstick.
 
-#### [day1#holdout-in-time] Hold out the latest months, because the model will be used on later ones
+#### [day1#holdout-in-time] Hold out the latest months: the model will be used on later ones
 
 *Where the holdout comes from*
 
@@ -238,8 +228,7 @@ Write the target, unit and prediction time for the no-show task, mark which colu
 | Months 1 to 16: 29,431 rows | 16.5% |
 | Months 17 to 20: 8,988 rows | 19.5% |
 
-- The no-show rate rose between the two blocks
-- A random split would mix the months and hide the rise
+- The no-show rate rose between the blocks; a random split would hide it
 - Months 21 to 24 are the **test set**: closed until Lab 4.4
 
 #### [day1#rule-card] A card with fifteen rates is already a ranking
@@ -276,21 +265,13 @@ Score each of tomorrow's appointments with its cell. No model, no library, and a
 | A random quarter | 0.203 | 26% | 20% | SAR -707 |
 | The card's top quarter | 0.232 | 30% | 24% | SAR -321 |
 
-> **The bar for Hadir.** A call pays above a 26.7% hit rate. The card reaches 24%. A model has to rank well enough to turn the loss into a saving.
-
-#### [day1#baseline-habits] Three rules for every baseline you write
-
-*Habits*
-
-- **Same rows.** The baseline and every model are scored on the same holdout or the same folds. Otherwise the table compares rows, not methods.
-- **Same scores.** One ranking score and one decision score, fixed today, used all week.
-- **Stays in the table.** The baseline is never dropped from a results table, however good the models get.
+> **The bar for the no-show model.** A call pays above a 26.7% hit rate; the card reaches 24%.
 
 #### [day1#check-accuracy] What does 82% accuracy tell the director?
 
 *Checkpoint*
 
-**Question:** A vendor reports that its no-show model is 82% accurate on Rayhan's months 17 to 20, where 19.5% of appointments were missed. What is the fair reading?
+**Question:** A vendor's no-show model is 82% accurate on months 17 to 20, where 19.5% of appointments were missed. What is the fair reading?
 
 - A. Almost nothing: predicting "comes" for everyone scores 80.5%
 - B. It finds 82% of the no-shows
@@ -318,8 +299,8 @@ Build a majority-class and a simple rule baseline and score both on a time-order
 
 *Session 3*
 
-- Run data checks before training and read where values are missing
-- Assemble imputation, encoding and scaling into one pipeline
+- Run data checks for invalid values and missing values, and test whether missingness carries information
+- Assemble imputation with indicator flags, encoding that accepts unseen categories, and scaling into one pipeline
 - Run the pipeline inside cross-validation and pass a leakage test
 
 #### [day1#checks-first] Five minutes of checks save a week of wrong models
@@ -342,11 +323,11 @@ Build a majority-class and a simple rule baseline and score both on a time-order
 | Item | Value |
 | --- | --- |
 | Eleven clinics | 5% to 8% |
-| TAF-2 | 63% |
+| C4-2 | 63% |
 
 - Share of rows without `distance_km`, by clinic
 - One clinic's registration form does not ask for the address
-- "Missing" there means "patient of TAF-2", not "unknown"
+- "Missing" there means "patient of C4-2", not "unknown"
 - Keep a flag that says a value was missing
 
 #### [day1#missing-flag-decision] Compare the outcome where a value is missing with where it is present
@@ -358,18 +339,17 @@ Build a majority-class and a simple rule baseline and score both on a time-order
 | `last_hba1c` 28.6%: no test in a year | 0.167 | 0.346 | +0.16 to +0.20 |
 | `weight_kg` 15.6%: scale skipped | 0.219 | 0.217 | -0.02 to +0.02 |
 
-- A flag earns its column when the gap carries the outcome and the reason for the gap persists at the moment of prediction
-- With both flags, average precision on later months rises from 0.246 to 0.329; the weight flag's coefficient is -0.004
+A flag earns its column when the gap carries the outcome and its cause persists at the moment of prediction. With both flags, average precision rises from 0.246 to 0.329.
 
 #### [day1#impute-encode-scale] Each preparation learns something from the data
 
 *Three preparations*
 
-- **Impute.** Fill a missing number with the median, and add a 0/1 flag. **Learns:** the median.
-- **Encode.** One 0/1 column per category; values seen fewer than 150 times share one column. **Learns:** the list of categories and which are rare.
-- **Scale.** Subtract the mean, divide by the spread, so a penalty treats every column alike. **Learns:** the mean and the spread.
+- **Impute.** Fill a missing number with the median, add a 0/1 flag. **Learns:** the median.
+- **Encode.** One-hot: one 0/1 column per category; rare values share one. **Learns:** the categories.
+- **Scale.** Subtract the mean, divide by the spread. **Learns:** the mean and the spread.
 
-> **Trees do not need scaling.** A split at "lead time above 7" is the same split in any unit. Linear models with a penalty do need it (Day 2).
+> **Trees do not need scaling.** Linear models with a penalty do (Day 2).
 
 #### [day1#high-cardinality] 216 districts need more care than four booking channels
 
@@ -377,11 +357,12 @@ Build a majority-class and a simple rule baseline and score both on a time-order
 
 | Option | What it does | Risk |
 | --- | --- | --- |
-| One column per value | 216 columns, most of them almost empty | Noise; a new district breaks the encoder |
+| Integer codes | Each district becomes a number from 1 to 216 | Invents an order and distances |
+| One-hot, every value | 216 columns, most almost empty | Noise |
 | Group rare values | Values seen under 150 times share one column | Loses detail in small districts |
-| Target encoding | Each district becomes its training no-show rate | Reads the target: leaks unless fitted inside each fold |
+| Target encoding | Each district becomes its training no-show rate | Leaks unless fitted inside each fold |
 
-The course uses grouping. After it, 90 columns reach the model in fold 1.
+The course groups. After it, 90 columns reach the model in fold 1.
 
 #### [day1#serving-shape] Columns made from tomorrow's batch do not match the model's columns
 
@@ -396,18 +377,18 @@ model.predict_proba(X_batch)
 # ValueError: The feature names should match those that were passed during fit.
 ```
 
-- **Fitted encoder.** `OneHotEncoder(handle_unknown="ignore")` fitted on training rows: the same batch gives 7 rows by **29** columns.
-- **A value never seen.** A new booking channel `kiosk`: still 29 columns; its channel block is all zeros.
+- **Fitted encoder.** `OneHotEncoder(handle_unknown="ignore")`: the same batch gives **29** columns.
+- **An unseen category.** A new channel `kiosk`: still 29 columns; its block is all zeros.
 
 #### [day1#fit-on-train-only] Whatever is learnt from data is learnt from training rows only
 
 *The one rule*
 
-1. **1 · Split** Training rows and held-out rows of one fold
-2. **2 · Fit** Median, categories, mean and spread, model: on training rows
-3. **3 · Apply** The same fitted steps transform and score the held-out rows
+1. **1 · Split** Training and held-out rows of one fold
+2. **2 · Fit** Median, categories, scale, model: on training rows
+3. **3 · Apply** The fitted steps score the held-out rows
 
-> **The shortcut.** Prepare the whole table once, then split. Every held-out row has then already shaped the median, the scale and the category list it is judged with.
+> **The shortcut.** Prepare the whole table, then split: every held-out row has shaped its own preparation.
 
 #### [day1#pipeline-code] A pipeline makes the rule impossible to break by accident
 
@@ -433,10 +414,10 @@ pipe.fit(train, train.no_show)        # every statistic comes from train
 
 *A test, not a promise*
 
-- **The shortcut.** Half of one fold's held-out rows get absurd values. An untouched held-out prediction moves by up to **0.455**. Something was computed from held-out rows.
-- **The pipeline.** Same spoiled rows. Largest change in an untouched prediction: **0.000000**. The test passes.
+- **The shortcut.** An untouched held-out prediction moves by up to **0.455**.
+- **The pipeline.** Largest change: **0.000000**. The test passes.
 
-> **Keep the test.** `U.leakage_test` runs in seconds. It is the evidence for the pipeline in the capstone.
+> **Keep the test.** `U.leakage_test` runs in seconds; it is the capstone's evidence for the pipeline.
 
 #### [day1#fold-scores] Five folds give a mean and a spread, and a floor per fold
 
@@ -450,7 +431,7 @@ pipe.fit(train, train.no_show)        # every statistic comes from train
 | 4 | 17-18 | 29,431 | 0.194 | 0.279 |
 | 5 | 19-20 | 33,791 | 0.197 | 0.300 |
 
-Logistic regression on the booking columns: mean 0.262, spread 0.029.
+Logistic regression, booking columns: mean 0.262, spread 0.029.
 
 #### [day1#check-scaler] Where does the median come from?
 
@@ -478,15 +459,15 @@ Assemble imputation, encoding and scaling into one pipeline, run it inside time-
 - [ ] Pass the leakage test; record the fold scores (4 min)
 - [ ] ✱ Stretch: Target encoding for the district, inside the pipeline
 
-### Session 4: Time, lags and history
+### Session 4: Time, history and one implementation
 
-#### [day1#s4] Time, lags and history
+#### [day1#s4] Time, history and one implementation
 
 *Session 4*
 
 - Derive calendar features from two time stamps
-- Compute history features from earlier rows only, with smoothing for short histories
-- Prove with a time-travel test that a feature does not read the future
+- Compute history features from earlier rows only and prove with a time-travel test that they do not read the future
+- Detect train-serve skew with a parity test between two implementations of a feature
 
 #### [day1#calendar-features] A time stamp is several features, all known at booking
 
@@ -494,21 +475,21 @@ Assemble imputation, encoding and scaling into one pipeline, run it inside time-
 
 | Feature | From | Why it may matter |
 | --- | --- | --- |
-| `lead_days` | appointment date minus booking date | A booking made long ago is easier to forget |
-| `weekday` | day of the appointment | Weekends differ from working days |
-| `hour` | slot of the appointment | Early and late slots are harder to reach |
+| `lead_days` | appointment date minus booking date | Old bookings are forgotten |
+| `weekday` | day of the appointment | Weekends differ |
+| `hour` | slot of the appointment | Early and late slots differ |
 
-> **A model cannot read a date.** It reads numbers and categories; you decide which ones the date becomes.
+> **A model cannot read a date.** You decide which numbers and categories it becomes.
 
 #### [day1#history-idea] What a patient did before is the strongest signal you have
 
 *The patient's past*
 
-- **`prior_visits`.** How many appointments the patient had before this one.
-- **`prior_no_show_rate`.** The share of those the patient missed, smoothed when the history is short.
-- **`days_since_last`.** Days since the previous appointment; missing for a first visit.
+- **`prior_visits`.** Appointments before this one.
+- **`prior_no_show_rate`.** The share of those missed, smoothed.
+- **`days_since_last`.** Missing for a first visit.
 
-These are **history** features: aggregates of earlier rows of the same patient.
+**History** features aggregate earlier rows of the same patient.
 
 #### [day1#future-in-feature] One line of pandas puts the future into every row
 
@@ -520,9 +501,8 @@ These are **history** features: aggregates of earlier rows of the same patient.
 df["patient_rate"] = df.groupby("patient_id").no_show.transform("mean")
 ```
 
-- The rate of a row contains that row's own outcome
-- It also contains every later appointment of the patient
-- On old data it looks like a brilliant feature; tomorrow it cannot be computed
+- The rate contains the row's own outcome and every later one
+- Brilliant on old data; tomorrow it cannot be computed
 
 #### [day1#past-only] Sort by time, accumulate, and stop one row early
 
@@ -544,24 +524,24 @@ rate = (missed + 3 * overall) / (seen + 3)
 
 *Short histories*
 
-| History | Raw rate | Smoothed, when the overall rate is 16% |
+| History | Raw rate | Smoothed, overall rate 16% |
 | --- | --- | --- |
 | No earlier appointment | undefined | 16% |
 | 1 earlier, missed | 100% | 37% |
 | 10 earlier, 5 missed | 50% | 42% |
 | 30 earlier, 15 missed | 50% | 47% |
 
-(missed + 3 × overall) / (seen + 3): three imaginary average appointments are added to every history.
+(missed + 3 × overall) / (seen + 3)
 
 #### [day1#time-travel-test] Change the future; the past must not notice
 
 *A second test*
 
-1. **1 · Compute** The features on the table as it is
-2. **2 · Rewrite the future** Flip every outcome from month 13 on; cut the last months off
-3. **3 · Compare** Features of months 1 to 12 must be identical
+1. **1 · Compute** The features as they are
+2. **2 · Rewrite the future** Flip outcomes from month 13 on
+3. **3 · Compare** Months 1 to 12 must not change
 
-> **The tempting line fails it.** `prior_visits` and the rate both change when later rows change. The honest version passes on all three features.
+> **The tempting line fails it.** The honest version passes on all three features.
 
 #### [day1#history-gain] Three history columns lift every fold
 
@@ -572,63 +552,73 @@ rate = (missed + 3 * overall) / (seen + 3)
 | Booking columns only | 0.262 |
 | With history | 0.386 |
 
-- Mean average precision over five folds, same model
-- The gain grows from 0.079 in fold 1 to 0.154 in fold 5
-- Later folds have longer histories to read
-- 24% of rows are first appointments: no history at all
+- Mean average precision, five folds, same model
+- 24% of rows are first appointments: no history
 
-#### [day1#check-history] Which feature can Hadir use the evening before?
+#### [day1#train-serve-skew] Two correct implementations of one feature are one bug
+
+*Training and serving*
+
+| The booking app sends | Rows that differ | Average precision | Above break-even |
+| --- | --- | --- | --- |
+| Training code for both inputs |  | 0.439 | 17% |
+| `lead_days` as whole 24-hour periods | 48% | 0.438 | 17% |
+| `prior_no_show_rate` as a percentage | 100% | 0.247 | 100% |
+
+> **Train-serve skew.** One implementation, called by training and serving; a parity test on real requests before release and every month.
+
+#### [day1#check-history] Which feature can the model use the evening before?
 
 *Checkpoint*
 
-**Question:** Four candidate features for an appointment on 14 May. Which one is available when the call list is made on 13 May?
+**Question:** Four candidate features for an appointment on 14 May. Which one exists when the call list is made on 13 May?
 
 - A. The patient's no-show rate over all appointments in the export
 - B. The patient's no-show rate over appointments before 13 May
 - C. The share of the clinic's patients who missed their slot on 14 May
 - D. Whether the patient missed the follow-up visit booked for June
 
-#### [day1#lab-1-4] Three history features
+#### [day1#lab-1-4] Three history features and a parity test
 
 Lab 1.4 · 25 min
 
-Add three history features computed only from past appointments, pass the provided time-travel test and measure what the features are worth.
+Add three history features computed only from past appointments, pass the provided time-travel test, measure what the features are worth, then find the train-serve skew between two implementations of one feature.
 
 [D1_4_history.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_4_history.ipynb)
 
-- [ ] Calendar features from the two time stamps (4 min)
-- [ ] The tempting feature and the time-travel test (4 min)
-- [ ] Prior visits and days since the last visit (6 min)
-- [ ] Prior no-show rate: past only, smoothed (7 min)
-- [ ] Pass the test and measure the gain (4 min)
+- [ ] Calendar features from the two time stamps (3 min)
+- [ ] The tempting feature and the time-travel test (3 min)
+- [ ] Prior visits and days since the last visit (5 min)
+- [ ] Prior no-show rate: past only, smoothed (6 min)
+- [ ] Pass the test and measure the gain (3 min)
+- [ ] One feature, two implementations: a parity test (5 min)
 - [ ] ✱ Stretch: A lag feature: missed the previous appointment
 
 #### [day1#wrap-up] Three things to keep
 
 *Day 1*
 
-- **The moment rules.** Target, unit and moment come from the decision. A column that does not exist at the moment is not a feature, however well it scores.
-- **A number to beat.** The card's calls lose SAR 321 per 1,000 appointments. That is the bar, in the desk's own currency.
-- **Tests, not promises.** One pipeline fitted on training rows; history from the past only. A leakage test and a time-travel test prove both.
+- **The decision rules.** Target, unit, moment and kind of task come from the decision.
+- **A number to beat.** The card's calls lose SAR 321 per 1,000 appointments.
+- **Tests, not promises.** A leakage test, a time-travel test and a parity test.
 
 #### [day1#next] Day 2 · Models and validation
 
 *Next*
 
-A regularised linear model, a forest and a boosted model on today's features; then the question that decides every score: how you split.
+A regularised linear model and a boosted model on today's features, a search that does not fool you, and the question that decides every score: how you split.
 
-- Keep `artifacts/`: your framing sheet and baseline table open Day 2
 - Read the five task descriptions in `data/validation_tasks.json`
 
 ## Day 2: Models and validation
 
-Two model families, three ways to validate, and three leaks to find
+Two model families, a search that does not fool you, three ways to validate, and three leaks to find
 
 #### [day2#title] Models and validation
 
 *SDAIA Academy · Machine Learning Foundations and Model Evaluation*
 
-Day 2: Two model families, three ways to validate, and three leaks to find
+Day 2: Two model families, a search that does not fool you, three ways to validate, and three leaks to find
 
 AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-201
 
@@ -637,15 +627,15 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 *Today*
 
 - **Session 1 · Linear models and regularisation**: Logistic regression as a weighted sum, and the penalty that keeps the weights honest.
-- **Session 2 · Trees and boosting**: From one tree to a forest to boosting: what each adds, and how to read training against validation scores.
-- **Session 3 · The validation scheme decides the score**: Random, grouped and time-ordered validation answer different questions; the task decides which one is asked.
+- **Session 2 · Boosted trees and an honest search**: Many shallow trees against one deep one, what trees do outside the training range, and a search scored on folds it never saw.
+- **Session 3 · The validation scheme decides the score**: Random, grouped and time-ordered validation answer different questions; the task decides which one is asked, and a small holdout needs more than one look.
 - **Session 4 · Hunting leakage**: Three ways the answer reaches the model, and three moves that find them.
 
 #### [day2#review-day1] What did the leakage test of Lab 1.3 prove?
 
 *Review of Day 1*
 
-**Question:** You spoiled half of a fold's held-out rows with absurd values. With the pipeline, no untouched held-out prediction moved. What does that show?
+**Question:** You spoiled half of a fold's held-out rows. With the pipeline, no untouched held-out prediction moved. What does that show?
 
 - A. The model is accurate on the held-out rows
 - B. No statistic used for a held-out row was computed from held-out rows
@@ -656,12 +646,10 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Today*
 
-1. **Frame and prepare**: Decision, baseline, pipeline, history (Day 1)
-2. **Models and validation**: Linear, boosted, three schemes, leaks (Day 2)
-3. **Metrics and errors**: Curves, calibration, threshold, slices (Day 3)
-4. **Compare and report**: Intervals, nested search, model card (Day 4)
-
-Every model today goes into yesterday's pipeline and is scored on the same folds as the rule card.
+1. **Frame and prepare**: Decision, task type, baseline, pipeline, history (Day 1)
+2. **Models and validation**: Linear, boosted, honest search, schemes, leaks (Day 2)
+3. **Metrics, errors and labels**: Curves, calibration, slices, label agreement (Day 3)
+4. **Compare, adopt and report**: Intervals, challengers, use, model card (Day 4)
 
 ### Session 1: Linear models and regularisation
 
@@ -677,13 +665,12 @@ Every model today goes into yesterday's pipeline and is scored on the same folds
 
 *The linear model*
 
-1. **1 · Weigh** Each prepared column is multiplied by its coefficient
-2. **2 · Add** The products and one constant are summed into a score
-3. **3 · Squeeze** The score becomes a probability between 0 and 1
+1. **1 · Weigh** Each prepared column times its coefficient
+2. **2 · Add** The products and a constant make a score
+3. **3 · Squeeze** The score becomes a probability
 
-- A positive coefficient raises the risk of a no-show; a negative one lowers it
-- Each column acts by itself: the model cannot say "late slots matter only in one clinic"
-- That limit is also its strength: few ways to go wrong, and a table anyone can read
+- Each column acts by itself: no "late slots matter only in one clinic"
+- That limit is also its strength: a table anyone can read
 
 #### [day2#coefficients] After scaling, the sizes of the coefficients can be compared
 
@@ -695,22 +682,18 @@ Every model today goes into yesterday's pipeline and is scored on the same folds
 | `service`: dental | +0.328 |
 | `booking_channel`: front desk | -0.321 |
 | `lead_days` | +0.253 |
-| `service`: chronic follow-up | -0.227 |
 
-- A numeric column is in units of its own spread, so +0.480 and +0.253 compare
-- A category's coefficient is read against the other categories of its column
+- Numeric columns are in units of their spread, so they compare
 - A coefficient is an association in these rows, not a cause
 
 #### [day2#why-penalty] With 253 columns, some weights fit the noise of the training months
 
 *Too many columns*
 
-- A district with 160 rows gets its own coefficient
-- Its training rate may be 30% by chance; the model believes it
-- **Regularisation** adds a price for every large coefficient
-- A weight then has to earn its size with evidence
+- A district with 160 rows may show 30% by chance; the model believes it
+- **Regularisation** charges a price for every large coefficient
 
-- **One setting: `C`.** In scikit-learn, `C` is the inverse of the price. A small `C` is a strong penalty: weights shrink toward zero. A large `C` lets them grow.
+- **One setting: `C`.** The inverse of the price. Small `C`: strong penalty, weights shrink. Large `C`: they grow.
 
 > **What goes wrong.** Reading `C` the wrong way round. Smaller `C`, simpler model.
 
@@ -726,7 +709,7 @@ Every model today goes into yesterday's pipeline and is scored on the same folds
 | 0.1 |  | 0.4184 | 0.386 |
 | 10 | almost none | 0.4200 | 0.382 |
 
-> **Choose on validation folds, never on the training score.** The training score improves with every loosening of the penalty and would always pick the largest `C`.
+> **Choose on validation folds.** The training score improves with every loosening and would always pick the largest `C`. When settings tie, a rule fixed in advance picks the simplest.
 
 #### [day2#l1-l2] L2 shrinks every weight; L1 sets most of them to zero
 
@@ -738,25 +721,15 @@ Every model today goes into yesterday's pipeline and is scored on the same folds
 | L1, C = 0.01 | 13 of 253 |
 | L1, C = 0.1 | 55 of 253 |
 
-- **L2** (the default) charges the square of each weight: all shrink, none vanish
-- **L1** charges the absolute size: weak columns drop to exactly zero
-- L1 gives a shorter model to read and to maintain
+- **L2** (the default): all shrink, none vanish
+- **L1**: weak columns drop to exactly zero
 - Which columns survive can change from fold to fold
-
-#### [day2#tolerance] When several settings tie, take the simplest and say so
-
-*Choosing on a flat curve*
-
-- **A rule fixed in advance.** Among the strengths within 0.001 of the best log loss, take the strongest penalty. Here: `C = 0.01`.
-- **What the course keeps.** `U.logistic()` stays at `C = 0.1`, fixed in Lab 1.3 before the curve existed. Log loss 0.4184 against 0.4169: is that worth a change?
-
-> **A question for Day 4.** A difference of 0.0015 between two settings needs an interval before it is called a difference.
 
 #### [day2#check-penalty] Which strength do you report?
 
 *Checkpoint*
 
-**Question:** A colleague fits five strengths. The training score is best at `C = 10`; the mean validation log loss is best at `C = 0.01`. Which one goes into the pipeline, and why?
+**Question:** Five strengths: the training score is best at `C = 10`, the mean validation log loss at `C = 0.01`. Which goes into the pipeline?
 
 - A. `C = 10`: it fits the data best
 - B. `C = 1`: a compromise between the two
@@ -778,48 +751,35 @@ Fit logistic regression at five regularisation strengths, plot validation score 
 - [ ] Choose the strength and say why (4 min)
 - [ ] ✱ Stretch: Switch scaling off and watch the penalty change meaning
 
-### Session 2: Trees and boosting
+### Session 2: Boosted trees and an honest search
 
-#### [day2#s2] Trees and boosting
+#### [day2#s2] Boosted trees and an honest search
 
 *Session 2*
 
-- Describe how bagging and boosting each change bias and variance
-- Train a random forest and a gradient-boosted model and compare training with validation scores
-- Read feature importance and name two of its limits
+- Compare one deep tree with a boosted model on training and validation scores
+- Explain why a tree model cannot extrapolate beyond the range of its training data
+- Tune with nested validation and explain why the best score of a search, or of repeated looks at a test set, is optimistic
 
 #### [day2#one-tree] A tree asks yes-or-no questions until the rows in a leaf look alike
 
 *A different family*
 
-- Each split is one question about one column: "lead time above 7 days?"
-- A leaf predicts the no-show rate of its training rows
-- Splits combine: "late slot **and** this clinic" needs no extra feature
-- No scaling needed; missing values get their own branch
+- Each split is one question about one column
+- Splits combine: "late slot **and** this clinic"
+- No scaling; missing values get their own branch
 
 - **1.000** average precision of one unlimited tree on its training rows
 - **0.222** on months 17 to 20, where the floor is 0.195
 
-#### [day2#bias-variance] A model can be wrong the same way every time, or differently every time
+#### [day2#bias-variance] Wrong the same way every time, or differently every time
 
 *Two kinds of error*
 
-- **Bias.** The model is too simple for the pattern. Trained on other months, it would make the same mistakes. Example: a linear model facing an interaction.
-- **Variance.** The model follows the accidents of its training rows. Trained on other months, it would give other answers. Example: the unlimited tree.
+- **Bias.** Too simple for the pattern: a linear model facing an interaction.
+- **Variance.** Follows the accidents of its training rows: the unlimited tree.
 
-> **The reading that tells them apart.** Training and validation both low: bias. Training high and validation low: variance.
-
-#### [day2#bagging] A random forest averages trees that disagree
-
-*Many trees, in parallel*
-
-1. **1 · Resample** Each tree gets its own random draw of the training rows
-2. **2 · Restrict** Each split may choose among a random few columns only
-3. **3 · Average** The forest's prediction is the mean over all trees
-
-- This is **bagging**: each tree overfits in its own way, and the average cancels much of it
-- It lowers variance and leaves bias where it was
-- Forest: 0.674 on training rows, 0.441 on months 17 to 20
+> **Read the two scores.** Training and validation both low: bias. Training high, validation low: variance.
 
 #### [day2#boosting] Boosting adds small trees, each correcting the errors so far
 
@@ -834,10 +794,21 @@ Fit logistic regression at five regularisation strengths, plot validation score 
 | 300 | 0.459 | 0.437 |
 | 600 | 0.532 | 0.426 |
 
-- Each tree is small (15 leaves) and takes a small step (learning rate 0.05)
-- It lowers bias first; with too many trees, variance returns
+- Small trees (15 leaves), small steps (0.05)
 - Training keeps rising; validation peaks and falls
 - The number of trees is the setting to watch
+
+#### [day2#beyond-the-range] A tree cannot predict beyond what its leaves have seen
+
+*Outside the training range*
+
+| Appointments booked that day | 4 | 8 | 10 | 14 | 16 |
+| --- | --- | --- | --- | --- | --- |
+| Actual mean wait, minutes | 19.5 | 22.6 | 24.1 | 27.2 | 26.7 |
+| Linear, trained on loads up to 10 | 19.4 | 23.0 | 24.8 | 28.4 | 30.2 |
+| Boosted, trained on loads up to 10 | 19.5 | 22.6 | 24.1 | 24.1 | 24.1 |
+
+Beyond the last split, every tree answers with its last leaf: flat. A line keeps going, right or wrong.
 
 #### [day2#same-folds-table] Three methods on the same five folds: the model family adds little here
 
@@ -849,48 +820,76 @@ Fit logistic regression at five regularisation strengths, plot validation score 
 | Logistic regression, C = 0.1 | 0.386 | 0.057 |
 | Boosted trees, 150 | 0.393 | 0.057 |
 
-- **Both models beat the card.** By 0.17: far more than the spread. Most of it comes from the history features of Lab 1.4.
-- **Boosted against linear.** +0.007, with a spread of 0.057. Better in every fold, by very little. Day 4 asks whether that is a difference.
+Both beat the card by 0.17. Boosted against linear: +0.007, better in every fold, by very little.
 
-#### [day2#importance] Two importances, two questions
+#### [day2#winners-curse] The best of forty equal models looks better than it is
 
-*What the model uses*
+*The trap in every search*
 
-| Column | Share of gain | Fall in average precision when shuffled |
-| --- | --- | --- |
-| `prior_no_show_rate` | 0.377 | 0.198 |
-| `lead_days` | 0.139 | 0.029 |
-| `age` | 0.083 | 0.011 |
-| `distance_km` | 0.056 | below 0.006 |
-| `sms_opt_in` | below 0.030 | 0.025 |
+|  | Winner | Average of forty | Lead |
+| --- | --- | --- | --- |
+| Months 17-18, used to choose | 0.4367 | 0.4240 | +0.0127 |
+| Months 19-20, fresh | 0.4359 | 0.4399 | -0.0039 |
 
-- **Gain.** How much the splits on a column improved the fit **on training rows**. Favours numeric columns with many possible splits.
-- **Permutation.** How far the validation score falls when the column is shuffled. Slower; splits credit oddly between correlated columns.
+- Forty noisy copies of one model: equally good by construction
+- On fresh rows the winner's lead is gone: it was **selection**, not skill
 
-#### [day2#check-train-val] What do these two scores tell you?
+#### [day2#score-used-twice] A score used to choose can no longer be used to report
+
+*Rows that chose are spent*
+
+- **Tuning on the test set.** "We tuned and report the best score": the one figure known to be flattering.
+- **Re-reading the test set.** Each look that changes a feature or a threshold turns the test set into validation.
+
+> **The rule.** The estimate comes from rows that took no part in any choice. The test months stay closed until Lab 4.4, and are opened once.
+
+#### [day2#nested] Nested validation: the search runs inside each training block
+
+*The honest design*
+
+1. **1 · Outer fold** Set aside a later block; the search never sees it
+2. **2 · Inner folds** Search inside the training months; pick the winner
+3. **3 · Score once** Refit the winner; score the outer block
+
+The outer scores estimate the **procedure** "search, then fit", not one setting.
+
+#### [day2#nested-result] The search chose the same setting three times, and gained nothing
+
+*The result*
+
+| Outer fold | Chosen: leaves, minimum rows | Tuned, outer score | Untuned, outer score |
+| --- | --- | --- | --- |
+| Months 15-16 | 7 leaves, 100 rows | 0.399 | 0.403 |
+| Months 17-18 | 7 leaves, 100 rows | 0.437 | 0.433 |
+| Months 19-20 | 7 leaves, 100 rows | 0.460 | 0.460 |
+| Mean |  | 0.432 | 0.432 |
+
+> **The course keeps the untuned settings.** Tuned minus untuned on the same outer rows: -0.004, +0.003 and 0.000; the folds differ from each other by 0.06.
+
+#### [day2#check-nested] Which number goes into the report?
 
 *Checkpoint*
 
-**Question:** A boosted model with 600 trees scores 0.532 on its training months and 0.426 on the next four months. With 100 trees it scored 0.399 and 0.446. What do you do?
+**Question:** A colleague tries 60 settings on five validation folds. The best scores 0.412; the untuned model scored 0.398 on the same folds. What may the report say?
 
-- A. Keep 100 trees: beyond that, the extra trees fit the training months only
-- B. Keep 600 trees: 0.532 is the best score in the table
-- C. Train 1,200 trees: the training score is still rising
-- D. Drop boosting: a gap between the two scores means the model is broken
+- A. Tuning raises the score from 0.398 to 0.412
+- B. Tuning has no effect; 0.412 is pure luck
+- C. Nothing yet about the gain: score the chosen setting on folds the search never saw
+- D. Score all 60 settings on the test months and report the best
 
-#### [day2#lab-2-2] A forest and a boosted model
+#### [day2#lab-2-2] Boosted trees and a nested search
 
 Lab 2.2 · 25 min
 
-Train a random forest and a gradient-boosted model, compare training and validation scores, and put the baseline, the linear and the boosted model in one table over the same folds.
+Compare one deep tree with a boosted model, put the baseline, the linear and the boosted model in one table over the same folds, see the winner's curse in isolation and run a small nested search.
 
-[D2_2_trees_boosting.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_2_trees_boosting.ipynb)
+[D2_2_boosting_search.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_2_boosting_search.ipynb)
 
-- [ ] One deep tree: training against validation (4 min)
-- [ ] A random forest: the same two scores (6 min)
-- [ ] A boosted model, tree by tree (7 min)
-- [ ] Three models on the same folds: mean and spread (4 min)
-- [ ] Importance two ways: gain and permutation (4 min)
+- [ ] One deep tree and a boosted model: training against validation (5 min)
+- [ ] The boosted model, tree by tree (4 min)
+- [ ] Three models on the same folds: mean and spread (5 min)
+- [ ] The winner's curse: the best of forty equal models (4 min)
+- [ ] A nested search: inner folds choose, outer folds score (7 min)
 - [ ] ✱ Stretch: Early stopping on a validation block
 
 ### Session 3: The validation scheme decides the score
@@ -901,18 +900,16 @@ Train a random forest and a gradient-boosted model, compare training and validat
 
 - Distinguish random, grouped and time-ordered validation
 - Score one model under the three schemes and explain each gap
-- State which scheme a described prediction task requires, with a reason
+- State which scheme a described task requires, and when a small holdout needs repeated folds
 
 #### [day2#validation-imitates] A validation score is a rehearsal: it must imitate the way the model is used
 
 *The question behind every score*
 
 - Held-out rows stand for the rows the model will meet in use
-- How they differ from the training rows is the whole question
-- Later in time? New patients? A new clinic? The split must differ the same way
-- The model is identical under every scheme; only the estimate changes
+- Later in time? New patients? The split must differ the same way
 
-- **Two facts about Rayhan's data.** The 60,000 appointments belong to 12,164 patients: rows repeat people. And they span 24 months in which the clinics changed.
+- **Two facts about the data.** 60,000 appointments of 12,164 patients: rows repeat people. 24 months in which the clinics changed.
 
 #### [day2#three-schemes] Random, grouped and time-ordered splits ask three different questions
 
@@ -920,11 +917,11 @@ Train a random forest and a gradient-boosted model, compare training and validat
 
 | Scheme | How rows are held out | The question it answers |
 | --- | --- | --- |
-| **Random** | Any row, by chance | How good is the model on more rows like these, from the same people and the same months? |
-| **Grouped** | All rows of a patient on one side | How good is it for people it has never seen? |
-| **Time-ordered** | Train on earlier months, validate on later ones | How good is it on the months after training? |
+| **Random** | Any row, by chance | More rows from the same people and months? |
+| **Grouped** | All rows of a patient on one side | People it has never seen? |
+| **Time-ordered** | Train earlier, validate later | The months after training? |
 
-> **The scheme is read off the task.** Ask how the rows at use differ from the rows in hand: by entity, by time, or not at all.
+> **Read the scheme off the task:** how do the rows at use differ from the rows in hand?
 
 #### [day2#random-overlap] Under random folds the model has already met 84% of its exam's patients
 
@@ -937,9 +934,7 @@ Train a random forest and a gradient-boosted model, compare training and validat
 | Grouped folds | 0% |
 
 - Share of validation rows whose patient is also in training
-- A flexible model can recognise a patient by age, district and insurer
-- In use, 79% is real: most of tomorrow's patients have been seen before
-- The overlap check is two lines of code: run it on every split
+- In use, 79% is real: most patients have been seen before
 
 #### [day2#three-scores] The same model scores 0.666, 0.634 or 0.650, depending on the split
 
@@ -952,10 +947,8 @@ Train a random forest and a gradient-boosted model, compare training and validat
 | Time-ordered folds | 0.650 |
 | The latest of them, months 15-16 | 0.635 |
 
-- ROC AUC, boosted model, booking columns, months 1 to 16
+- ROC AUC, boosted model, booking columns
 - Random against grouped: 0.032 is the value of having met the patient
-- Time-ordered folds vary from 0.663 to 0.635: something changed late
-- None of the three is "the" score: each answers its own question
 
 #### [day2#drift] A relationship the model learnt stopped being true in month 15
 
@@ -967,9 +960,7 @@ Train a random forest and a gradient-boosted model, compare training and validat
 | 8 to 14 | 16.9 | 18.3 | 17.0 | 11.7 | 25.2 |
 | 15 or more | 32.6 | 32.3 | 32.4 | 23.2 | 29.5 |
 
-- For 14 months, a short-notice app booking was a safe one; then it was not
-- A random split mixes months 15 and 16 into training and never shows the break
-- Only folds in time order let you see a score change with the calendar
+A random split mixes months 15 and 16 into training and never shows the break.
 
 #### [day2#what-happened] Months 17 to 20 say which estimate was about which patients
 
@@ -981,24 +972,35 @@ Train a random forest and a gradient-boosted model, compare training and validat
 | Time-ordered folds | 0.650 | All rows | 0.660 |
 | Patient-grouped folds | 0.634 | New patients (11% of rows) | 0.606 |
 
-- **For the call list.** Time-ordered: within 0.010 of what happened, and it showed the break. Every score from now on uses `U.time_folds`.
-- **For a new clinic.** Neither random nor time-ordered warns you. Grouped says 0.634; new patients got 0.606.
+For the call list, time order: close, and it showed the break. For a new clinic, only grouping warns you.
+
+#### [day2#small-holdout] A small holdout gives a noisy score; repeated folds steady it
+
+*Few rows*
+
+| One model, months 17 to 20 | Average precision: 90% of draws between |
+| --- | --- |
+| A random holdout of 300 rows | 0.348 and 0.561 |
+| A random holdout of 3,000 rows | 0.414 and 0.472 |
+| The mean of five folds of 300 | 0.417 and 0.496 |
+
+With few rows and no time order, repeat k-fold with new shuffles and report the mean and spread. In time order, use more and shorter validation blocks.
 
 #### [day2#choose-scheme] Two questions choose the scheme
 
 *From a task to a scheme*
 
-1. **1 · Later?** Will the model score rows from after its training period? Then validate in time order
-2. **2 · New entities?** Will it score people, doctors or sites it has never seen? Then group by them
-3. **3 · Neither?** One period, independent rows, the same process at use: random is right
+1. **1 · Later?** Rows from after training: time order
+2. **2 · New entities?** People or sites never seen: group by them
+3. **3 · Neither?** One period, independent rows: random
 
-> **What goes wrong.** Random five-fold by habit, because it is the default of every library. The default is right only in the third case.
+> **What goes wrong.** Random five-fold by habit, because every library defaults to it.
 
 #### [day2#check-scheme] Which scheme does this task need?
 
 *Checkpoint*
 
-**Question:** A model predicts whether a wound photo shows an infection. There are 9,000 photos of 600 patients, all taken last month. It will be used on patients who join the service later this year. How do you validate?
+**Question:** A model predicts whether a wound photo shows an infection: 9,000 photos of 600 patients, all from last month. It will be used on patients who join later this year. How do you validate?
 
 - A. Random five-fold over the 9,000 photos
 - B. Time-ordered: train on the first three weeks, validate on the last
@@ -1034,12 +1036,10 @@ Score one model under random, patient-grouped and time-ordered splits, compare e
 
 *The definition*
 
-- The validation score is then about a task that does not exist
 - Nothing crashes: the only symptom is a score that is too good
 - It is found in production, by the people who trusted the number
-- Every team produces it; careful teams look for it
 
-- **The received notebook.** The operations analyst's first model of no-shows reports a ROC AUC of **0.998**. Your honest models are near 0.72. The medical director asks which number to believe.
+- **The received notebook.** The analyst's first model reports ROC AUC **0.998**. Your honest models are near 0.72. Which number does the director believe?
 
 #### [day2#leak-kinds] Four doors, and you have already closed one
 
@@ -1047,10 +1047,10 @@ Score one model under random, patient-grouped and time-ordered splits, compare e
 
 | Kind | What happens | In the received notebook |
 | --- | --- | --- |
-| **A column from after the outcome** | A feature is written once the target is known | `billed_sar` |
-| **A future aggregate** | A feature summarises rows that include the outcome or come after it | `patient_no_show_rate` over all rows |
-| **Contamination across the split** | The same entity, or the same row, is on both sides | Random folds, and `patient_code` as a feature |
-| Preparation fitted on all rows | A statistic is computed before the split | Closed by the pipeline of Lab 1.3 |
+| **A column from after the outcome** | Written once the target is known | `billed_sar` |
+| **A future aggregate** | Summarises rows that include the outcome | `patient_no_show_rate` over all rows |
+| **Contamination across the split** | The same entity on both sides | Random folds, `patient_code` as a feature |
+| Preparation fitted on all rows | A statistic computed before the split | Closed by the pipeline of Lab 1.3 |
 
 The first two are **target leakage**; the third is **train-test contamination**.
 
@@ -1058,11 +1058,11 @@ The first two are **target leakage**; the third is **train-test contamination**.
 
 *How to look*
 
-- **1 · Time stamps.** For every feature, find when it is recorded. Anything recorded after the moment of prediction goes. The data dictionary is the tool.
-- **2 · Importance.** One feature with most of the gain is a suspect. Read the code that built it, line by line.
-- **3 · Overlap.** Count the validation rows whose entity is also in training. Compare with the share expected in use.
+- **1 · Time stamps.** When is each feature recorded? After the moment: it goes.
+- **2 · Importance.** One feature with most of the gain is a suspect. Read its code.
+- **3 · Overlap.** Validation rows whose entity is in training, against use.
 
-> **One at a time, with the score before and after.** Removing three things at once tells you nothing about any of them.
+> **One at a time, with the score before and after.**
 
 #### [day2#leak-one-two] The loudest leak is not the largest
 
@@ -1074,55 +1074,38 @@ The first two are **target leakage**; the third is **train-test contamination**.
 | Without `billed_sar` | 0.902 |
 | Without the patient rate | 0.680 |
 
-- The bill is found in a minute from the dictionary; 0.902 still looks excellent
-- Then one feature holds 88.5% of the gain: `patient_no_show_rate`
-- For a patient seen once, it equals the row's own outcome in 100% of rows
-- Removing it costs 0.222: the second leak was more than twice the first
+- The bill is found in a minute; 0.902 still looks excellent
+- Then `patient_no_show_rate` holds 88.5% of the gain
+- Removing it costs 0.222
 
 #### [day2#leak-three] The third leak is in the split, not in a column
 
 *Leak 3*
 
-**89%** of validation rows have their patient in the training rows too
+**89%** of validation rows have their patient in training too
 
-- The notebook also feeds a numeric `patient_code` to the model
-- A tree can then learn "patient 4,117 misses appointments"
-- Patients on one side and the code dropped: 0.680 becomes 0.637
+- A numeric `patient_code` lets a tree learn "patient 4,117 misses"
+- Patients on one side, code dropped: 0.680 becomes 0.637
 - An identifier is never a feature
 
-> **Grouping here is a diagnostic.** It measures how much of the score was recognition of patients. The scheme for the call list stays time-ordered.
-
-#### [day2#honest-rebuild] The honest pipeline beats the cleaned notebook
-
-*After the audit*
-
-| Item | Value |
-| --- | --- |
-| Received notebook | 0.998 |
-| Notebook, three leaks removed | 0.637 |
-| Your pipeline, time-ordered folds | 0.723 |
-
-- The patient's history is real signal; the leak was in how it was computed
-- History from the past only gives 0.723, and it exists the evening before
-- The answer for the director: believe 0.72, and here is the evidence
-
-#### [day2#audit-note] A leakage audit note has one line per leak
+#### [day2#audit-note] A leakage audit note has one line per leak, and the honest rebuild
 
 *What you hand over*
 
 | Leak | Found with | Before | After |
 | --- | --- | --- | --- |
-| A column recorded after the visit: `billed_sar` | Time stamps in the data dictionary | 0.998 | 0.902 |
-| A future aggregate: `patient_no_show_rate` | Importance, then reading how it was built | 0.902 | 0.680 |
-| Repeated patients across the split | An overlap check on `patient_id` | 0.680 | 0.637 |
+| A column recorded after the visit: `billed_sar` | The data dictionary | 0.998 | 0.902 |
+| A future aggregate: `patient_no_show_rate` | Importance, then the code | 0.902 | 0.680 |
+| Repeated patients across the split | An overlap check | 0.680 | 0.637 |
+| Your pipeline, history from the past only | Time-ordered folds |  | 0.723 |
 
-> **The capstone asks for exactly this table.** Each supplied dataset has two planted leaks; an approved public one has whatever its authors left in.
+> **The answer for the director:** believe 0.72, and here is the evidence.
 
 #### [day2#check-leak] Which feature leaks?
 
 *Checkpoint*
 
-**Question:** A model predicts, when a loan is granted, whether it will be repaid late. Which of these features leaks the target?
+**Question:** When a loan is granted, a model predicts whether it will be repaid late. Which feature leaks the target?
 
 - A. The applicant's declared monthly salary
 - B. The number of reminder letters sent to the borrower
@@ -1148,45 +1131,42 @@ Find the three planted leaks in a received pipeline with timestamps, duplicate c
 
 *Day 2*
 
-- **Validation chooses.** The penalty and the number of trees are chosen where the validation score is best. The training score only shows how flexible a model is.
-- **The task chooses the split.** Later in time: time-ordered. New entities: grouped. Neither: random. One model scored 0.666, 0.634 and 0.650.
-- **Too good is a finding.** 0.998 became 0.637 in three removals, each with a before and an after. The honest rebuild reached 0.723.
+- **Validation chooses.** Settings are chosen on folds the fit did not see, and priced on folds the search did not see.
+- **The task chooses the split.** Later: time order. New entities: grouped. Neither: random.
+- **Too good is a finding.** 0.998 became 0.637 in three removals; the honest rebuild reached 0.723.
 
-#### [day2#next] Day 3 · Metrics and errors
+#### [day2#next] Day 3 · Metrics, errors and labels
 
 *Next*
 
-You have a ranking you can trust. Tomorrow: where to cut it, whether its probabilities mean what they say, and for whom it fails.
+Where to cut the ranking, whether its probabilities mean what they say, for whom it fails, and whether the labels deserve trust.
 
-- Keep `artifacts/`: the results table and the audit note come back on Day 4
-- Look again at the desk's cost table in `data/cost_table.json`
+## Day 3: Metrics, errors and labels
 
-## Day 3: Metrics and errors
+Scores that match the decision, probabilities that mean what they say, where the model fails, and whether the labels can be trusted
 
-Scores that match the decision, probabilities that mean what they say, and where the model fails
-
-#### [day3#title] Metrics and errors
+#### [day3#title] Metrics, errors and labels
 
 *SDAIA Academy · Machine Learning Foundations and Model Evaluation*
 
-Day 3: Scores that match the decision, probabilities that mean what they say, and where the model fails
+Day 3: Scores that match the decision, probabilities that mean what they say, where the model fails, and whether the labels can be trusted
 
 AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-201
 
-#### [day3#agenda] Metrics and errors
+#### [day3#agenda] Metrics, errors and labels
 
 *Today*
 
-- **Session 1 · Metrics that match the decision**: From four counts to precision, recall and two curves; which of them the desk's decision needs.
-- **Session 2 · Calibration and thresholds**: Whether a predicted 30% means 30%, how class weights break that, and how costs set the threshold.
-- **Session 3 · Error analysis by slice**: An average hides groups: errors by clinic, age band and booking channel, with counts and intervals.
-- **Session 4 · Fixing one failure**: A hypothesis, one change, and its measured effect on the slice it was aimed at and on every other slice.
+- **Session 1 · Metrics that match the decision**: From four counts to precision, recall and two curves; a recall floor, and a release gate per class.
+- **Session 2 · Calibration by bands and thresholds**: Whether a predicted 30% means 30%, band by band; how class weights break that; how costs set the threshold.
+- **Session 3 · Errors by slice, and one fix**: An average hides groups: errors by clinic, age band and channel with intervals, then one change measured on every slice.
+- **Session 4 · Labels you can trust**: The target is a record made by people: agreement beyond chance, the ceiling that label noise sets, and a rule that removes the ambiguity.
 
 #### [day3#review-day2] Which split for which task?
 
 *Review of Day 2*
 
-**Question:** Rayhan opens a clinic in a new city next year. Hadir must rank no-show risk for patients it has never seen. Which validation tells you what to expect there?
+**Question:** The case organisation, a private network of family clinics, opens a clinic in a new city next year. The model must rank no-show risk for patients it has never seen. Which validation tells you what to expect there?
 
 - A. Random five-fold over all appointments
 - B. Time-ordered folds, as for the daily call list
@@ -1197,10 +1177,10 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Today*
 
-1. **Frame and prepare**: Decision, baseline, pipeline, history (Day 1)
-2. **Models and validation**: Linear, boosted, three schemes, leaks (Day 2)
-3. **Metrics and errors**: Curves, calibration, threshold, slices (Day 3)
-4. **Compare and report**: Intervals, nested search, model card (Day 4)
+1. **Frame and prepare**: Decision, task type, baseline, pipeline, history (Day 1)
+2. **Models and validation**: Linear, boosted, honest search, schemes, leaks (Day 2)
+3. **Metrics, errors and labels**: Curves, calibration, slices, label agreement (Day 3)
+4. **Compare, adopt and report**: Intervals, challengers, use, model card (Day 4)
 
 All of today runs on supplied predictions for months 17 to 20: nobody waits for a model to train.
 
@@ -1210,9 +1190,9 @@ All of today runs on supplied predictions for months 17 to 20: nobody waits for 
 
 *Session 1*
 
-- Compute precision, recall and F1 from a confusion matrix by hand
+- Compute precision, recall and class F1 from a confusion matrix by hand
 - Read ROC and precision-recall curves and say when each misleads
-- Choose the metric that matches a stated decision
+- Set a threshold from a recall floor, and a release gate on per-class metrics
 
 #### [day3#four-counts] A threshold turns probabilities into four counts
 
@@ -1224,9 +1204,7 @@ All of today runs on supplied predictions for months 17 to 20: nobody waits for 
 | Came | **122** false positives | **7,111** true negatives |
 
 - 8,988 appointments of months 17 to 20, boosted model
-- Flagged: probability of a no-show at or above the threshold
-- A false negative is an empty slot; a false positive is a needless call
-- Every metric of this session is a ratio of these four numbers
+- A false negative is an empty slot; a false positive, a needless call
 
 #### [day3#precision-recall] Precision asks about your list; recall asks about the no-shows
 
@@ -1236,10 +1214,10 @@ All of today runs on supplied predictions for months 17 to 20: nobody waits for 
   243 / (243 + 122) = **0.666**
 - **Recall.** Of the no-shows, how many were flagged?
   243 / (243 + 1,512) = **0.138**
-- **F1.** Their harmonic mean: low when either is low.
+- **F1.** Their harmonic mean.
   2 × 0.666 × 0.138 / 0.804 = **0.229**
 
-> **What goes wrong.** Swapping the denominators. Precision divides by what you flagged; recall divides by what was there to find.
+> **What goes wrong.** Swapping the denominators: precision divides by what you flagged, recall by what was there to find.
 
 #### [day3#threshold-trade] A lower threshold buys recall and pays in precision
 
@@ -1251,7 +1229,7 @@ All of today runs on supplied predictions for months 17 to 20: nobody waits for 
 | 0.30 | 15.9% | 0.458 | 0.373 | 0.411 |
 | 0.50 | 4.1% | 0.666 | 0.138 | 0.229 |
 
-> **0.5 is not a natural threshold.** With a no-show rate of 19.5%, few probabilities ever reach it. The default of every library flags 4% of patients here.
+> **0.5 is not a natural threshold.** With a no-show rate of 19.5%, the library default flags 4% of patients.
 
 #### [day3#two-curves] Two curves summarise a ranking; they mislead in different ways
 
@@ -1259,24 +1237,35 @@ All of today runs on supplied predictions for months 17 to 20: nobody waits for 
 
 | Curve | Plots | Area here | Misleads when |
 | --- | --- | --- | --- |
-| **ROC** | Recall against the share of attending patients flagged | 0.737 (floor 0.5) | The positive class is rare: a small false-alarm rate is still many calls |
-| **Precision-recall** | Precision against recall | 0.442 (floor 0.195) | Compared across datasets: its floor moves with the base rate |
+| **ROC** | Recall against the share of attending patients flagged | 0.737 (floor 0.5) | Positives are rare: a small false-alarm rate is still many calls |
+| **Precision-recall** | Precision against recall | 0.442 (floor 0.195) | Compared across datasets: its floor is the base rate |
 
-- **ROC AUC.** Stable when the base rate changes. Good for comparing slices and months.
-- **Average precision.** The area under the precision-recall curve. It looks at the top of the list, which is where the desk works.
+ROC AUC is stable when the base rate changes: use it to compare slices and months. Average precision looks at the top of the list, where the desk works.
 
 #### [day3#decision-picks-metric] The decision picks the metric, not the other way round
 
 *Which metric*
 
-| The decision | What matters | The metric |
-| --- | --- | --- |
-| A desk with fixed capacity calls the riskiest patients | The purity of the top of the list | Precision at the capacity; average precision |
-| Screening: a miss is very costly, a check is cheap | Finding almost every case | Recall at an acceptable precision |
-| An action is taken when the risk passes a level | The probabilities themselves | Calibration, then expected cost |
-| Compare a model across groups or months | Ranking, whatever the base rate | ROC AUC per group |
+| The decision | The metric |
+| --- | --- |
+| A desk with fixed capacity calls the riskiest patients | Precision at the capacity; average precision |
+| Screening: a miss is very costly, a check is cheap | Recall above a floor, then precision |
+| An action is taken when the risk passes a level | Calibration, then expected cost |
+| Compare a model across groups or months | ROC AUC per group |
 
-> **One ranking metric and one decision metric.** Fixed before the models are compared, as on Day 1: average precision and the saving in SAR.
+> **One ranking metric and one decision metric,** fixed before the models are compared: average precision and the saving in SAR.
+
+#### [day3#release-gate] A recall floor and a false-alarm ceiling make a release gate
+
+*A gate, not a score*
+
+| Threshold | No-shows reached (recall) | Attending patients called | Gate: recall at least 40%, attending patients called at most 15% |
+| --- | --- | --- | --- |
+| 0.15 | 71.4% | 38% | Fails: too many needless calls |
+| 0.267 | 42.5% | 13.6% | Passes |
+| 0.30 | 37.3% | 10.7% | Fails: below the floor |
+
+With several classes the gate is per class: an average can pass while one class fails.
 
 #### [day3#capacity-point] At the desk's capacity, the calls now pay
 
@@ -1287,15 +1276,14 @@ All of today runs on supplied predictions for months 17 to 20: nobody waits for 
 | The rule card (Day 1) | 24% | 30% | SAR -321 |
 | The boosted model | 38.8% | 49.6% | SAR 1,361 |
 
-- The top quarter is every probability from 0.225 up
+- The top quarter: every probability from 0.225 up
 - A call pays above a hit rate of 26.7%; the list reaches 38.8%
-- The logistic model's curve is almost the same: 0.439 against 0.442
 
 #### [day3#check-metric] Compute it from the four counts
 
 *Checkpoint*
 
-**Question:** At a threshold of 0.30 the model flags 1,429 appointments; 655 of them are no-shows. There are 1,755 no-shows in all. What are precision and recall?
+**Question:** At 0.30 the model flags 1,429 appointments; 655 are no-shows. There are 1,755 no-shows in all. What are precision and recall?
 
 - A. Precision 0.373, recall 0.458
 - B. Precision 0.458, recall 0.373
@@ -1317,13 +1305,13 @@ Compute precision, recall and F1 at three thresholds and the area under the prec
 - [ ] What the desk's capacity picks on the curve (3 min)
 - [ ] ✱ Stretch: Precision in the daily top twenty
 
-### Session 2: Calibration and thresholds
+### Session 2: Calibration by bands and thresholds
 
-#### [day3#s2] Calibration and thresholds
+#### [day3#s2] Calibration by bands and thresholds
 
 *Session 2*
 
-- Draw and read a calibration plot
+- Read calibration band by band of predicted probability
 - Calibrate a model's probabilities on held-out rows
 - Choose an operating threshold from the cost of each error
 
@@ -1331,25 +1319,22 @@ Compute precision, recall and F1 at three thresholds and the area under the prec
 
 *A second property*
 
-- Ranking asks: are no-shows above the others?
-- **Calibration** asks: does the number itself mean what it says?
-- A model can rank well and still give numbers that are all too high
-- A threshold derived from costs needs the numbers to be true
+- Ranking: are no-shows above the others?
+- **Calibration**: does the number itself mean what it says?
+- A cost-based threshold needs the numbers to be true
 
-- **How to look.** Sort the validation rows by predicted probability, cut them into ten equal groups, and compare the mean prediction of each group with its observed no-show rate.
+- **Calibration by bands.** Sort by predicted probability, cut into ten equal bands, compare each band's mean prediction with its observed rate.
 
 #### [day3#calibration-table] The boosted model's probabilities are close to what happened
 
-*The plot, as a table*
+*The bands, as a table*
 
-| Tenth of patients, by risk | 1 | 3 | 5 | 7 | 8 | 9 | 10 |
+| Band of patients, by risk | 1 | 3 | 5 | 7 | 8 | 9 | 10 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Mean predicted | 0.046 | 0.087 | 0.126 | 0.179 | 0.226 | 0.311 | 0.497 |
 | Observed no-show rate | 0.036 | 0.089 | 0.164 | 0.215 | 0.234 | 0.306 | 0.544 |
 
-- On the plot, a calibrated model lies on the diagonal
-- This one is slightly low in the middle: mean prediction 0.179, observed 0.195
-- The no-show rate rose after the training months, and the model has not caught up
+Slightly low in the middle: mean prediction 0.179, observed 0.195. The rate rose after the training months.
 
 #### [day3#class-weights] Class weights leave the ranking alone and break the probabilities
 
@@ -1360,20 +1345,18 @@ Compute precision, recall and F1 at three thresholds and the area under the prec
 | ROC AUC | 0.737 | 0.735 |
 | Mean predicted probability | 0.179 | 0.457 |
 | Observed no-show rate | 0.195 | 0.195 |
-| Top tenth: predicted, observed | 0.497, 0.544 | 0.804, 0.549 |
+| Top band: predicted, observed | 0.497, 0.544 | 0.804, 0.549 |
 
-- "Balanced" weights tell the model that no-shows are half of the world
-- The order of patients barely changes
-- Every probability is inflated: an average of 46% for a rate of 19.5%
-- The same happens with oversampling
+- "Balanced" weights tell the model no-shows are half the world
+- Same order; every probability inflated. Oversampling does the same
 
 #### [day3#calibrate] Calibrate on one held-out block, check on the next
 
 *The repair*
 
 1. **1 · Train** The model, on months 1 to 16
-2. **2 · Calibrate** Fit a map from score to observed rate, on months 17 and 18
-3. **3 · Check** Score the mapped probabilities on months 19 and 20
+2. **2 · Calibrate** A map from score to observed rate, on months 17 and 18
+3. **3 · Check** The mapped probabilities, on months 19 and 20
 
 | Brier score on months 19 and 20 (lower is better) |  |
 | --- | --- |
@@ -1396,60 +1379,28 @@ Compute precision, recall and F1 at three thresholds and the area under the prec
 | 0.50 | SAR 1,075 |
 
 - Saving per 1,000 appointments, months 19 and 20, calibrated scores
-- Break-even from the cost table: 12 / (0.30 × 150) = 0.267
-- The measured optimum: 0.25, with 20% of patients called
-- Too low a threshold loses money: the calls cost more than they rescue
+- Break-even: 12 / (0.30 × 150) = 0.267; measured optimum 0.25
 
 #### [day3#threshold-needs-calibration] A cost-based threshold on uncalibrated scores calls almost everyone
 
 *The same threshold, the wrong numbers*
 
-- **20%** of patients called at 0.25 on calibrated scores: saving SAR 1,486 per 1,000
-- **84%** called at 0.25 on the weighted model as trained: a loss of SAR 1,578 per 1,000
+- **20%** called at 0.25 on calibrated scores: saving SAR 1,486 per 1,000
+- **84%** called at 0.25 on the weighted model as trained: a loss of SAR 1,578
 
-> **What goes wrong.** The threshold is computed from the cost table and applied to scores that are not probabilities. The ranking was fine; the decision is ruinous.
-
-#### [day3#logit-threshold] A probability threshold applied to raw scores calls the wrong patients
-
-*Before the squeeze*
-
-```python
-# file: spot the fault
-z = pipe.decision_function(X)
-p = pipe.predict_proba(X)[:, 1]
-call_z = z > 0.267
-call_p = p > 0.267
-```
-
-| Rule | Values run | Called | Saving |
-| --- | --- | --- | --- |
-| `z > 0.267` | -4.46 to 2.06 | 2.6% | SAR 499 |
-| `p > 0.267` | 0.011 to 0.887 | 17.3% | SAR 1,373 |
-
-> **The giveaway.** `decision_function` returns the weighted sum before the squeeze, a **logit**: 96% of these values are negative. A cut at 0.267 on logits is a cut at probability 0.566. Squeeze first, then compare with the break-even.
-
-#### [day3#sigmoid-softmax] Sigmoid for two outcomes, softmax for several
-
-*The squeeze*
-
-- **Sigmoid.** p = 1 / (1 + e-z). Logit -1.87 gives 0.134; logit -0.15 gives 0.463. The break-even 0.267 is logit -1.01.
-- **Softmax.** Three outcomes: attends, cancels ahead, does not come. Scores 0.30, -1.20, 0.10 give 0.490, 0.109, **0.401**.
-
-> **The miss.** The raw no-show score 0.10 is under 0.267, so a cut on scores skips a patient whose risk is 40%. Each probability depends on all three scores; compare it only after softmax.
+> **What goes wrong.** A threshold from the cost table, applied to scores that are not probabilities.
 
 #### [day3#operating-note] An operating note states the cut, its cost and when to revisit it
 
 *What the desk receives*
 
-- **Operating note for Hadir.** Operate at probability 0.25 on calibrated scores, calibrated on the two most recent months with outcomes. On months 19 and 20 this calls 20% of patients, within the desk's capacity, and saves SAR 1,486 per 1,000 appointments against calling nobody. Recalibrate monthly: the no-show rate moves.
-
-The threshold belongs to the cost table, not to the model: when the patient access manager changes a cost, it moves.
+- **Operating note for the no-show model.** Operate at probability 0.25 on calibrated scores, calibrated on the two most recent months with outcomes. On months 19 and 20 this calls 20% of patients and saves SAR 1,486 per 1,000 appointments against calling nobody. Recalibrate monthly.
 
 #### [day3#check-calibration] What may you still do with this model?
 
 *Checkpoint*
 
-**Question:** A model trained with balanced class weights has a ROC AUC of 0.74 and a mean prediction of 0.46, where 19.5% of patients do not come. The desk wants to call everyone above the break-even of 0.267. What do you say?
+**Question:** A model trained with balanced class weights: ROC AUC 0.74, mean prediction 0.46, where 19.5% of patients do not come. The desk wants to call everyone above the break-even of 0.267. What do you say?
 
 - A. Go ahead: a ROC AUC of 0.74 shows the model is good
 - B. The model is useless and must be retrained from nothing
@@ -1471,26 +1422,24 @@ Draw a calibration plot, calibrate the boosted model that was trained with class
 - [ ] The operating note for the desk (3 min)
 - [ ] ✱ Stretch: Sigmoid against isotonic calibration
 
-### Session 3: Error analysis by slice
+### Session 3: Errors by slice, and one fix
 
-#### [day3#s3] Error analysis by slice
+#### [day3#s3] Errors by slice, and one fix
 
 *Session 3*
 
-- Break a model's errors down by slice with counts
-- Tell a real gap from noise with an interval per slice
-- Check a feature for being a proxy of a protected attribute
+- Break errors down by slice with counts and an interval per slice, and check whom the data represents
+- Test one change aimed at the worst slice against the unchanged model
+- Report the effect of a change on every slice, not only the target
 
 #### [day3#average-hides] An average of 0.737 says nothing about any one clinic
 
 *One number for everyone*
 
-- An overall score is a weighted mean over groups of patients
 - A model can be excellent for most and useless for a few
-- The few do not show in the average; they show at the front desk
 - **Error analysis by slice** breaks the score down by groups that matter
 
-- **At the operating point.** Threshold 0.267, months 17 to 20: 42.5% of no-shows get a call; 13.6% of attending patients get a needless one. Those are two averages too.
+- **At the operating point.** Threshold 0.267: 42.5% of no-shows get a call; 13.6% of attending patients a needless one. Two averages too.
 
 #### [day3#slice-table] A slice table carries the count next to every rate
 
@@ -1503,7 +1452,7 @@ Draw a calibration plot, calibrate the boosted model that was trained with class
 | Front desk | 1,107 | 84 | 7.6% | 33.3% | 4.5% | 0.752 |
 | Referral | 666 | 123 | 18.5% | 36.6% | 15.3% | 0.680 |
 
-> **Three columns answer three questions.** Recall: who is missed. False alarms: who is bothered for nothing. ROC AUC: where the ranking itself is weak.
+> **Three columns, three questions.** Who is missed; who is bothered for nothing; where the ranking itself is weak.
 
 #### [day3#clinic-slices] Eleven clinics between 0.71 and 0.83, and one at 0.515
 
@@ -1511,15 +1460,13 @@ Draw a calibration plot, calibrate the boosted model that was trained with class
 
 | Item | Value |
 | --- | --- |
-| DMM-3 (best) | 0.825 |
-| RYD-1 (largest) | 0.760 |
-| RYD-4 | 0.714 |
-| TAF-2 | 0.515 |
+| C1-3 (best) | 0.825 |
+| C3-1 (largest) | 0.760 |
+| C3-4 | 0.714 |
+| C4-2 | 0.515 |
 
-- TAF-2: 522 appointments, 103 no-shows, no-show rate 19.7%
-- Its rate is ordinary, and the model's mean prediction there (18.8%) is right
-- The **ranking** is what fails: 0.515 is close to a coin
-- Recall at TAF-2: 15.5%, against 42.5% overall
+- C4-2: 522 appointments, rate 19.7%, mean prediction 18.8%: calibrated
+- The **ranking** fails: recall 15.5% against 42.5% overall
 
 #### [day3#slice-intervals] A small slice needs an interval before it is called a failure
 
@@ -1527,13 +1474,11 @@ Draw a calibration plot, calibrate the boosted model that was trained with class
 
 | Weakest slice of each family | Rows | ROC AUC | 95% interval |
 | --- | --- | --- | --- |
-| Clinic TAF-2 | 522 | 0.515 | 0.449 to 0.576 |
+| Clinic C4-2 | 522 | 0.515 | 0.449 to 0.576 |
 | Channel: referral | 666 | 0.680 | 0.631 to 0.727 |
 | Age band 0 to 17 | 1,624 | 0.708 | 0.675 to 0.739 |
 
-- Overall: 0.737. The interval of the age band contains it; the referral interval just misses it
-- The whole interval of TAF-2 lies far below every other clinic: a real gap
-- The interval is a bootstrap: resample the slice's rows 500 times, rescore each time
+Overall: 0.737. Only C4-2's whole interval lies far below the rest.
 
 #### [day3#who-is-affected] The same threshold treats age groups differently
 
@@ -1545,22 +1490,55 @@ Draw a calibration plot, calibrate the boosted model that was trained with class
 | 45 to 64 | 16.7% | 37.7% | 11.2% |
 | 65 and over | 11.2% | 21.8% | 5.6% |
 
-- The ranking is equally good in each band (0.72 to 0.74)
+- Ranking equally good in each band (0.72 to 0.74)
 - One threshold on different base rates gives different error rates
-- A needless reminder is a mild harm; a missed one costs an older patient a visit
-- Whether this is acceptable is a decision for the clinic, made with this table
 
-#### [day3#proxy] Dropping a column does not drop what it carries
+#### [day3#representative] A score is an average over the rows you hold, in their proportions
 
-*Left out, and still present?*
+*Rows like the rows at use*
 
-- `nationality_group` was left out on Day 1
-- `district` stayed: could it stand in for the dropped column?
-- A **proxy** is a feature from which a protected attribute can be guessed
+| Share of rows | Months 1-16 | 17-20 | 21-24 |
+| --- | --- | --- | --- |
+| Booked in the app | 42.2% | 52.5% | 54.9% |
+| A patient's first appointment | 28.9% | 7.3% | 4.9% |
+| Aged 65 and over | 16.1% | 16.4% | 16.9% |
 
-- **In this data.** Spread of one group's share across districts: 0.119. With the group shuffled: 0.085. The district carries a little of it, not much.
+The training months hold six times more first appointments than use. Report slices, or weight to the mix at use.
 
-> **Auditing needs the attribute you do not model with.** Agree with the data protection officer who may use it.
+#### [day3#two-suspects] A failing slice is a question: two suspects at C4-2
+
+*From a slice to a hypothesis*
+
+- **Suspect A: missing distance.** 64% of its rows have no `distance_km`, against 6% elsewhere.
+- **Suspect B: the hour of the slot.** C4-2: 47.6% no-shows before 10, 7.1% at midday, 37.4% from 19 on. Elsewhere: 18% at every hour. The model was never given the hour.
+
+> **What goes wrong.** A bigger model on the whole table. The failure is local: change one thing, then score every slice again.
+
+#### [day3#change-b] The obvious suspect is not the cause; the missing column is
+
+*One change at a time*
+
+| Item | Value |
+| --- | --- |
+| C4-2, unchanged | 0.515 |
+| A: distance filled | 0.562 |
+| B: slot hour added | 0.718 |
+
+- A stays inside C4-2's interval (0.449 to 0.576): dropped
+- B: +0.203, far outside it; overall 0.737 to 0.744
+
+#### [day3#every-slice] A fix is reported on every slice, not only its target
+
+*Before keeping a change*
+
+| Slice | Before | Change B | After |
+| --- | --- | --- | --- |
+| Clinic C4-2 | 0.515 | +0.203 | 0.718 |
+| Age band 0 to 17 | 0.708 | +0.012 | 0.720 |
+| Clinic C2-1 | 0.721 | -0.004 | 0.716 |
+| Clinic C3-4 | 0.714 | -0.004 | 0.710 |
+
+22 slices; the largest fall is 0.004. Saving at capacity: SAR 1,361 becomes SAR 1,536 per 1,000.
 
 #### [day3#check-slices] Which slice do you report as a failure?
 
@@ -1573,172 +1551,160 @@ Draw a calibration plot, calibrate the boosted model that was trained with class
 - C. All three are failures: none reaches the overall score
 - D. None: slices are too small to say anything
 
-#### [day3#lab-3-3] Errors by clinic, age band and channel
+#### [day3#lab-3-3] Errors by slice, and one fix
 
 Lab 3.3 · 25 min
 
-Break errors down by clinic, age band and booking channel, put an interval on the weakest slices and name the worst one.
+Break errors down by clinic, age band and booking channel, put an interval on the weakest slices, name the worst one, then test two candidate changes one at a time and report their effect on all slices.
 
 [D3_3_slices.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_3_slices.ipynb)
 
-- [ ] Overall errors at the operating threshold (4 min)
-- [ ] A slice table: counts, rates and ranking (7 min)
-- [ ] Three families of slices (5 min)
-- [ ] Intervals for the weakest slices (5 min)
-- [ ] Name the worst slice; say who is affected (4 min)
+- [ ] A slice table for three families (6 min)
+- [ ] Intervals for the weakest slices; name the worst (6 min)
+- [ ] Two suspects, tested one at a time (7 min)
+- [ ] The effect on every slice (4 min)
+- [ ] The fix report: keep or drop each change (2 min)
 - [ ] ✱ Stretch: Is the district a proxy for nationality group?
 
-### Session 4: Fixing one failure
+### Session 4: Labels you can trust
 
-#### [day3#s4] Fixing one failure
+#### [day3#s4] Labels you can trust
 
 *Session 4*
 
-- Turn a failing slice into a testable hypothesis
-- Test one feature or data change against the unchanged model
-- Report the effect of a change on every slice, not only the target
+- Compute agreement and Cohen's kappa between two labellers by hand
+- Estimate the noise ceiling that label errors put on any reported score
+- Write a labelling rule and a relabelling plan for the ambiguous cases
 
-#### [day3#from-slice-to-hypothesis] A failing slice is a question; a hypothesis makes it testable
+#### [day3#label-is-a-rule] A label is a rule someone applied, and rules are applied unevenly
 
-*After the table*
+*The other half of every score*
 
-1. **1 · Look** What is different about the rows of the slice?
-2. **2 · Suppose** "The model fails here because it lacks X"
-3. **3 · Change one thing** Give it X, refit, score every slice again
+| What happened (600 audited rows) | Rows | Recorded as no-show |
+| --- | --- | --- |
+| Attended | 470 | 0 |
+| No contact | 85 | 85 |
+| Cancelled late | 32 | 16 |
+| Arrived too late, rebooked | 13 | 12 |
 
-> **What goes wrong.** Trying a bigger model on the whole table. The failure is local; more capacity everywhere moves the average and leaves the slice where it was.
+- The two highlighted events are coded both ways
+- Every score so far was measured against these labels
 
-#### [day3#two-suspects] Two things are different at TAF-2
+#### [day3#kappa] Two coders agree on 91.8% of rows; kappa says that is only 0.74
 
-*Looking at TAF-2*
+*Agreement beyond chance*
 
-- **Suspect A: missing distance.** 64% of its rows have no `distance_km`, against 6% elsewhere. The model may be missing a signal it uses in every other clinic.
-- **Suspect B: the hour of the slot.** No-show rate by slot hour, TAF-2: 47.6% before 10, 7.1% in the middle of the day, 37.4% from 19 on. Elsewhere: 18% at every hour.
+| Coder A \ Coder B | Attended | No-show |
+| --- | --- | --- |
+| Attended | 458 | 22 |
+| No-show | 27 | 93 |
 
-The model has never been given the hour: it was left out of the feature list on Day 1.
+- Observed: (458 + 93) / 600 = 0.918
+- Chance: 0.80 × 0.808 + 0.20 × 0.192 = 0.685
+- Kappa: (0.918 − 0.685) / (1 − 0.685) = **0.741**
 
-#### [day3#change-a] The obvious suspect is tested first, and it is not the cause
+#### [day3#where-coders-part] Disagreement sits in two kinds of event; a written rule removes it
 
-*Change A*
-
-| Item | Value |
-| --- | --- |
-| TAF-2, unchanged | 0.515 |
-| TAF-2, distance filled | 0.562 |
-| Overall, distance filled | 0.739 |
-
-- Missing distance is filled with the median of the patient's district
-- After the fill, 1% of the clinic's rows still lack it
-- TAF-2 moves from 0.515 to 0.562: inside its own interval of 0.449 to 0.576
-- Verdict: no measurable effect; the change is dropped
-
-#### [day3#change-b] One column the model was never given repairs the slice
-
-*Change B*
+*Where they part*
 
 | Item | Value |
 | --- | --- |
-| TAF-2, unchanged | 0.515 |
-| TAF-2, with the slot hour | 0.718 |
-| Overall, with the slot hour | 0.744 |
+| Cancelled late | 75% |
+| Arrived late, rebooked | 69% |
+| Attended | 3% |
+| No contact | 1% |
 
-- `hour` joins the numeric features; nothing else changes
-- TAF-2: +0.203, far outside its interval
-- The trees can now split on "TAF-2 and an early or late slot"
-- A linear model with the same column gains nothing: it cannot combine the two
+- **The written rule.** A no-show is a slot lost without two hours' notice. Same 600 rows, recoded: agreement 99.0%, kappa **0.971**.
 
-#### [day3#every-slice] A fix is reported on every slice, not only the one it was aimed at
+#### [day3#noise-ceiling] Late cancellations recorded as attended: a perfect model's precision is 0.869
 
-*Before keeping a change*
+*The noise ceiling*
 
-| Slice | Before | Change B | After |
+| Scored against | Rows | ROC AUC, recorded | ROC AUC, adjudicated |
 | --- | --- | --- | --- |
-| Clinic TAF-2 | 0.515 | +0.203 | 0.718 |
-| Age band 0 to 17 | 0.708 | +0.012 | 0.720 |
-| Channel: referral | 0.680 | 0.000 | 0.681 |
-| Clinic JED-1 | 0.721 | -0.004 | 0.716 |
-| Clinic RYD-4 | 0.714 | -0.004 | 0.710 |
+| The two desks | 100 | 0.745 | 0.702 |
+| The other ten clinics | 500 | 0.746 | 0.745 |
 
-- 22 slices checked; the largest fall is 0.004
-- Saving when the desk calls the top quarter: SAR 1,361 becomes SAR 1,536 per 1,000
+- 17 of 600 recorded labels differ from the adjudicated event
+- A model that knew every true event: precision 0.869, recall 1.0 on the recorded labels
 
-#### [day3#fix-report] The fix report says what was tried, what was kept and what is not yet known
+#### [day3#label-note] A label note: the rule, the relabelling and the check
 
 *What you hand over*
 
-- **Fix report for TAF-2.** **Target:** TAF-2, ROC AUC 0.515. **Change A,** distance filled from the district: 0.562 at TAF-2, inside the noise; dropped. **Change B,** slot hour added: 0.718 at TAF-2; overall 0.737 to 0.744; largest fall in any other slice 0.004; kept. **Limit:** measured once, on months 17 to 20.
+- **Rule.** A slot lost without two hours' notice. Earlier cancellations leave the population.
+- **Relabel.** Every row of the two desks, from the register's cancellation time. No other clinic changes.
+- **Check.** A fresh sample of 50 rows per clinic, two coders: kappa at least 0.9. Retrain; report every slice again.
 
-> **The limit is honest.** The hypothesis was formed and tested on the same four months. Tomorrow's paired comparison checks the change over the five folds.
-
-#### [day3#check-fix] Do you keep this change?
+#### [day3#check-kappa] Compute kappa
 
 *Checkpoint*
 
-**Question:** A change aimed at one clinic lifts its ROC AUC from 0.52 to 0.70. Overall the score rises by 0.004. For patients aged 65 and over it falls from 0.725 to 0.650. What do you report?
+**Question:** Two reviewers label 200 support tickets as urgent or not. Both urgent: 30. Both not: 140. Only A urgent: 10. Only B urgent: 20. What is Cohen's kappa?
 
-- A. Keep it: the target slice and the overall score both improved
-- B. Keep it: what matters is that the overall score did not fall
-- C. Not yet: report the fall for older patients and look for its cause before deciding
-- D. Drop it and do not mention it: it harmed a slice
+- A. 0.85
+- B. 0.57
+- C. 0.65
+- D. 0.20
 
-#### [day3#lab-3-4] One change, every slice
+#### [day3#lab-3-4] Labels you can trust
 
 Lab 3.4 · 25 min
 
-Test one feature or data change aimed at the worst slice named in a supplied error table and report its effect on all slices.
+Measure how far two coders agree on 600 relabelled appointments, find the events they disagree on, estimate the noise ceiling on every reported score and write the label note.
 
-[D3_4_fix_one_failure.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_4_fix_one_failure.ipynb)
+[D3_4_label_quality.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_4_label_quality.ipynb)
 
-- [ ] Read the supplied error table; write a hypothesis (4 min)
-- [ ] Change A: fill missing distance from the district (6 min)
-- [ ] Change B: give the model the slot hour (6 min)
-- [ ] The effect on every slice (5 min)
-- [ ] The fix report: keep or drop each change (4 min)
-- [ ] ✱ Stretch: Recent months weighted more
+- [ ] The events behind the labels (4 min)
+- [ ] Agreement and Cohen's kappa by hand (6 min)
+- [ ] Where the coders part; the written guideline (4 min)
+- [ ] The noise ceiling: what a perfect model would score (6 min)
+- [ ] The label note: guideline, relabelling, re-check (5 min)
+- [ ] ✱ Stretch: How many audit rows would a kappa of 0.8 need?
 
 #### [day3#wrap-up] Three things to keep
 
 *Day 3*
 
-- **The decision picks the metric.** Four counts, two ratios, one threshold. At the desk's capacity 38.8% of calls hit: the SAR 321 loss of Day 1 became a saving of SAR 1,361.
-- **Probabilities must be true.** A threshold from the cost table works on calibrated scores only: 20% of patients called, against 84% on inflated ones.
-- **Averages hide groups.** 0.737 overall, 0.515 at one clinic. The obvious cause was wrong; one missing column was right, and it was checked on every slice.
+- **The decision picks the metric.** Four counts, a gate, one threshold. At capacity, 38.8% of calls hit; on calibrated scores the cost-based cut saves SAR 1,486 per 1,000.
+- **Averages hide groups.** 0.737 overall, 0.515 at one clinic. The obvious cause was wrong; one missing column was right, checked on every slice.
+- **Labels are measured too.** Kappa 0.74 became 0.97 with a written rule; two desks cap what an honest model can show.
 
-#### [day3#next] Day 4 · Compare and report
+#### [day3#next] Day 4 · Compare, adopt and report
 
 *Next*
 
-Is the boosted model with the hour really better than the logistic baseline, or did four months flatter it? Tomorrow puts an interval on the difference.
+Is the boosted model with the hour really better, would a tool or a vendor do better, and how is a challenger tried in use without fooling ourselves?
 
-- Keep `artifacts/`: the fix report is tomorrow's hypothesis
+- Keep `artifacts/`: the fix report and the label note go into the model card
 - Read the three capstone briefs in `labs/capstone/README.md`; you choose one tomorrow
 
-## Day 4: Compare and report
+## Day 4: Compare, adopt and report
 
-A difference with an interval, a search that does not fool you, and results anyone can re-run
+A difference with an interval, challengers on equal terms, a comparison in use, and results anyone can re-run
 
-#### [day4#title] Compare and report
+#### [day4#title] Compare, adopt and report
 
 *SDAIA Academy · Machine Learning Foundations and Model Evaluation*
 
-Day 4: A difference with an interval, a search that does not fool you, and results anyone can re-run
+Day 4: A difference with an interval, challengers on equal terms, a comparison in use, and results anyone can re-run
 
 AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-201
 
-#### [day4#agenda] Compare and report
+#### [day4#agenda] Compare, adopt and report
 
 *Today*
 
 - **Session 1 · Is the challenger better**: Two models, the same rows: the difference, its interval, and the smallest difference worth acting on.
-- **Session 2 · Searching without fooling yourself**: A search picks the luckiest setting as well as the best one; nested validation prices the luck.
-- **Session 3 · Regression in the same frame**: A number in place of a class: the same frame, pipeline and validation, with errors in minutes.
-- **Session 4 · Reproducible results and a model card**: A result is a script, a seed, a locked environment and a clean clone; the model card says what it is for.
+- **Session 2 · Automated and pretrained challengers**: A tool and a vendor's pretrained model as challengers: same rows, features and metric, and every claim checked on your data.
+- **Session 3 · Champion and challenger in use**: Once a model acts, comparisons mislead: self-selected pilots, outcomes changed by calls. A mirrored run, a hold-back and a review of disagreements.
+- **Session 4 · Reproduce, review and a model card**: Script, seed, lock file and clean clone; a notebook review in order; a model card per version.
 
 #### [day4#review-day3] Where does the threshold come from?
 
 *Review of Day 3*
 
-**Question:** A call costs SAR 12. A call to a would-be no-show rescues a SAR 150 slot three times in ten. Above which no-show probability does a call pay, and what must be true of the model's scores?
+**Question:** A call costs SAR 12 and rescues a SAR 150 slot three times in ten when it reaches a would-be no-show. Above which probability does a call pay, and what must be true of the scores?
 
 - A. Above 0.5; nothing else is needed
 - B. Above 0.08; the scores must rank well
@@ -1749,10 +1715,10 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Today*
 
-1. **Frame and prepare**: Decision, baseline, pipeline, history (Day 1)
-2. **Models and validation**: Linear, boosted, three schemes, leaks (Day 2)
-3. **Metrics and errors**: Curves, calibration, threshold, slices (Day 3)
-4. **Compare and report**: Intervals, nested search, model card (Day 4)
+1. **Frame and prepare**: Decision, task type, baseline, pipeline, history (Day 1)
+2. **Models and validation**: Linear, boosted, honest search, schemes, leaks (Day 2)
+3. **Metrics, errors and labels**: Curves, calibration, slices, label agreement (Day 3)
+4. **Compare, adopt and report**: Intervals, challengers, use, model card (Day 4)
 
 The test months, 21 to 24, are opened once today, in the last lab, after every choice is made.
 
@@ -1775,9 +1741,7 @@ The test months, 21 to 24, are opened once today, in the last lab, after every c
 | Baseline: logistic regression | 0.386 | 0.057 |
 | Challenger: boosted trees | 0.398 | 0.059 |
 
-- A difference of 0.012 between two models whose scores each vary by 0.057
-- Read this way, the two are indistinguishable
-- The reading is wrong: the spread is between **folds**, and both models met the same folds
+0.012 between two models whose scores each vary by 0.057: indistinguishable? No: both met the same folds.
 
 #### [day4#paired] On the same rows, compare the differences, not the scores
 
@@ -1791,8 +1755,8 @@ The test months, 21 to 24, are opened once today, in the last lab, after every c
 | 4 | 0.430 | 0.438 | +0.009 |
 | 5 | 0.454 | 0.467 | +0.013 |
 
-- **Paired.** The challenger is ahead in 5 of 5 folds. The spread of the **difference** is 0.007: eight times smaller than the spread of either score.
-- **Why it works.** What makes a fold hard is the same for both models. Subtracting removes it and leaves what differs between them.
+- Ahead in 5 of 5 folds
+- Spread of the **difference**: 0.007, eight times smaller
 
 #### [day4#bootstrap] A bootstrap asks: with other patients, how different could this have been?
 
@@ -1800,11 +1764,9 @@ The test months, 21 to 24, are opened once today, in the last lab, after every c
 
 1. **1 · Resample** Draw the validation rows again, with replacement, inside each fold
 2. **2 · Rescore both** Both models on the same drawn rows; keep the difference
-3. **3 · Repeat** 400 times; the middle 95% of the differences is the interval
+3. **3 · Repeat** 400 times; the middle 95% is the interval
 
-- No model is refitted: the predictions are fixed, only the rows change
-- It works for any score: average precision, a saving in SAR, a recall
-- Each draw uses the same rows for both models: a **paired** bootstrap
+No model is refitted. It works for any score: average precision, SAR, a recall.
 
 #### [day4#two-intervals] The difference is real, in ranking and in riyals
 
@@ -1815,9 +1777,7 @@ The test months, 21 to 24, are opened once today, in the last lab, after every c
 | Average precision, mean of folds | +0.0124 | +0.0059 to +0.0198 |
 | Saving per 1,000 appointments, top quarter called | SAR +116 | SAR +46 to +201 |
 
-- Neither interval contains zero: the boosted model is better
-- The interval in SAR is the one a manager can use
-- Savings: SAR 917 for the baseline, SAR 1,034 for the challenger, per 1,000
+Neither interval contains zero. The one in SAR is the one a manager can use.
 
 #### [day4#minimum-effect] A minimum effect, stated in advance, gives three verdicts
 
@@ -1825,32 +1785,28 @@ The test months, 21 to 24, are opened once today, in the last lab, after every c
 
 - **Adopt.** The whole interval is above the minimum.
 - **Undecided.** The interval contains the minimum.
-- **Keep the baseline.** The whole interval is below the minimum.
+- **Keep the baseline.** The whole interval is below it.
 
-> **Hadir.** The patient access manager's minimum is SAR 150 per 1,000 appointments. The interval is SAR +46 to +201: it contains 150. Verdict: **undecided**.
-
-- A change of model costs a review, a deployment and a risk; the minimum prices them
-- It is set by the owner of the decision, before the comparison is run
+> **The no-show model.** The owner's minimum is SAR 150 per 1,000. The interval, +46 to +201, contains it: **undecided**.
 
 #### [day4#memo] The comparison memo fits on one page
 
 *What you hand over*
 
-| Section | What it says for Hadir |
+| Section | What it says for the no-show model |
 | --- | --- |
 | **Question** | Does the challenger beat the baseline by at least SAR 150 per 1,000? |
 | **Method** | Same features, same 21,351 rows of five folds; paired bootstrap, 400 resamples, seed 201 |
-| **Result** | SAR +116, interval +46 to +201 |
-| **Verdict** | Better than the baseline; undecided against the minimum |
+| **Result and verdict** | SAR +116, interval +46 to +201: better; undecided against the minimum |
 | **Limits** | Rows of one patient resampled independently; one comparison planned and run |
 
-> **What goes wrong.** Ten comparisons are run and the one with a clear interval is reported. Say how many were run.
+> **What goes wrong.** Ten comparisons run, the clearest one reported. Say how many were run.
 
 #### [day4#check-interval] What is the verdict?
 
 *Checkpoint*
 
-**Question:** A challenger saves SAR 90 more per 1,000 than the baseline, with a 95% interval of SAR +60 to +120. The owner's minimum effect is SAR 150. What do you report?
+**Question:** A challenger saves SAR 90 more per 1,000 than the baseline, 95% interval SAR +60 to +120. The owner's minimum effect is SAR 150. What do you report?
 
 - A. The challenger is better, and not by enough: keep the baseline
 - B. Adopt the challenger: the interval does not contain zero
@@ -1872,284 +1828,188 @@ Run a paired bootstrap over validation folds, report the difference between chal
 - [ ] The one-page comparison memo (4 min)
 - [ ] ✱ Stretch: Resample patients in place of rows
 
-### Session 2: Searching without fooling yourself
+### Session 2: Automated and pretrained challengers
 
-#### [day4#s2] Searching without fooling yourself
+#### [day4#s2] Automated and pretrained challengers
 
 *Session 2*
 
-- Explain why the best score of a search is an optimistic estimate
-- Run a small search with nested validation
-- Compare a tuned model with the untuned one on folds the search never saw
+- Run an automated challenger and score it on the champion's rows, features, metric and budget
+- Explain why a tool's own validation score can differ from the score on future months
+- Check a vendor's performance claim on the clinic's own months before adoption
 
-#### [day4#settings] A search tries settings you would otherwise guess
+#### [day4#two-challengers] A tool's leaderboard and a vendor's brochure are claims, not comparisons
 
-*Hyperparameters*
+*Challengers you did not build*
 
-- A **hyperparameter** is set before training: the penalty, the number of leaves
-- A **search** fits the model at several settings and keeps the best on validation
-- You did one by hand in Lab 2.1: five strengths
-- Grid: every combination. Random: a fixed number of draws
+- **An automated tool.** Tries model families and settings, ranks them on its own holdout, blends the best. Lab 4.2 uses a readable stand-in.
+- **A pretrained model.** Trained elsewhere, on other people: a vendor's score or a pretrained tabular model, with a figure from its own data.
 
-| The grid of Lab 4.2 | Values |
+> **Equal terms.** Same training months, same features, same validation rows, same metric, a paired interval.
+
+#### [day4#own-score] The tool's own score answers a question nobody at the clinic asked
+
+*The tool's leaderboard*
+
+| Candidate | Own score |
 | --- | --- |
-| Leaves per tree | 7, 15, 31 |
-| Minimum rows per leaf | 20, 100 |
-| Settings | 6 |
+| Boosted, 15 leaves | 0.363 |
+| Blend of the best three | 0.362 |
+| Random forest | 0.345 |
+| Logistic, C = 0.1 | 0.334 |
 
-#### [day4#winners-curse] The best of forty equal models looks better than it is
+- Own score: a random fifth of months 1 to 16, mixed across time and patients
+- The champion's 0.447 is on months 17 to 20: other rows, other base rate
 
-*The trap*
+#### [day4#equal-terms] On the same rows the blend is ahead by 0.007: real, and small
 
-|  | Winner | Average of forty | Lead |
-| --- | --- | --- | --- |
-| Months 17-18, used to choose | 0.4367 | 0.4240 | +0.0127 |
-| Months 19-20, fresh | 0.4359 | 0.4399 | -0.0039 |
+*On equal terms*
 
-- Forty copies of one model's predictions, each with a little noise: equally good by construction
-- On the rows used to choose, the winner leads by 0.013
-- On fresh rows the lead is gone
-- The lead was **selection**, not skill
+| Months 17 to 20, same features | Average precision |
+| --- | --- |
+| Champion: boosted trees with the slot hour | 0.4465 |
+| Automated blend | 0.4531 |
+| Difference, 95% paired interval | +0.0066 (+0.0015 to +0.0118) |
 
-#### [day4#score-used-twice] A score used to choose can no longer be used to report
+About half the gain of Lab 4.1, which did not clear SAR 150; three models to run and explain against one.
 
-*Why*
+#### [day4#vendor-claim] The brochure says 0.85; on the clinic's months the vendor scores 0.60
 
-- **What the best score contains.** The quality of the setting, plus the luck of that setting on those rows. Choosing the maximum selects for both.
-- **The rule.** Rows that helped to make a choice are spent. The estimate comes from rows that took no part in any choice.
+*The vendor's figure*
 
-> **What goes wrong.** "We tuned on the validation folds and report the best validation score." The reported number is the one figure in the search known to be flattering.
+| Months 17 to 20 | Vendor | Champion |
+| --- | --- | --- |
+| ROC AUC | 0.603 | 0.744 |
+| Average precision | 0.253 | 0.447 |
+| Mean score (rate 0.195) | 0.185 | 0.178 |
 
-#### [day4#nested] Nested validation: the search runs inside each training block
+- Trained elsewhere; sees only the booking, no patient history
+- A claim on someone else's rows is a hypothesis about yours
 
-*The honest design*
-
-1. **1 · Outer fold** Set aside a later block of months; the search never sees it
-2. **2 · Inner folds** Search on time-ordered folds inside the training months; pick the winner
-3. **3 · Score once** Refit the winner on the training months; score the outer block
-
-- Repeat for each outer fold: the winner may differ from fold to fold
-- The outer scores estimate the **procedure** "search, then fit", not one setting
-- The cost: the number of inner fits, times the number of outer folds
-
-#### [day4#nested-result] The search chose a different setting each time and bought nothing
-
-*The result*
-
-| Outer fold | Chosen: leaves, minimum rows | Tuned, outer score | Untuned, outer score |
-| --- | --- | --- | --- |
-| Months 15-16 | 7, 100 | 0.4033 | 0.4087 |
-| Months 17-18 | 7, 20 | 0.4437 | 0.4384 |
-| Months 19-20 | 7, 20 | 0.4671 | 0.4669 |
-| Mean |  | 0.4380 | 0.4380 |
-
-> **Tuned minus untuned:** +0.0000 average precision, 95% interval -0.0035 to +0.0037. The course keeps the untuned settings.
-
-#### [day4#search-habits] Three rules for any search
-
-*Habits*
-
-- **Budget first.** Decide how many settings you will try before you start, and report the number.
-- **Untuned in the table.** The untuned model stays in the results, on the same outer folds, with a paired interval.
-- **Test stays closed.** The test set is not an outer fold. It is opened once, after the search, the features and the threshold are fixed.
-
-#### [day4#check-nested] Which number goes into the report?
+#### [day4#check-challenger] The vendor beats the champion on your rows. Now what?
 
 *Checkpoint*
 
-**Question:** A colleague tries 60 settings on five validation folds. The best setting scores 0.412; the untuned model scored 0.398 on the same folds. What may the report say?
+**Question:** A vendor's pretrained model claims ROC AUC 0.88. Scored on your last four months it reaches 0.79; your champion reaches 0.76 on the same rows, paired interval of the difference +0.01 to +0.05. What next?
 
-- A. Tuning raises the score from 0.398 to 0.412
-- B. Tuning has no effect; 0.412 is pure luck
-- C. Nothing yet about the gain: score the chosen setting on folds the search never saw
-- D. Score all 60 settings on the test months and report the best
+- A. Adopt it now: it beats the champion on your own rows
+- B. Reject it: it falls well short of its own claim
+- C. Check its calibration, slices and serving inputs on your rows, then weigh the gain against the minimum effect
+- D. Ask the vendor for its validation folds and decide on those
 
-#### [day4#lab-4-2] A nested search
+#### [day4#lab-4-2] Challengers from a tool and a vendor
 
 Lab 4.2 · 25 min
 
-Run a small hyperparameter search with nested validation and compare it with the untuned model.
+Run a stand-in automated tool with its defaults, score its blend on the champion's months with a paired interval, check a vendor's claim on the clinic's own months and write the challenger note.
 
-[D4_2_nested_search.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_2_nested_search.ipynb)
+[D4_2_challenger.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_2_challenger.ipynb)
 
-- [ ] The untuned model on the outer folds (4 min)
-- [ ] A grid of six settings on inner folds (7 min)
-- [ ] The winner's curse: the best of forty equal models (4 min)
-- [ ] The nested estimate on the outer folds (6 min)
-- [ ] Tuned against untuned, with an interval (4 min)
-- [ ] ✱ Stretch: A random search with the same budget
+- [ ] The automated challenger with its defaults (5 min)
+- [ ] The same rows, features and metric as the champion (6 min)
+- [ ] A paired interval for the difference (4 min)
+- [ ] A vendor's claim, checked on your months (6 min)
+- [ ] The challenger note (4 min)
+- [ ] ✱ Stretch: Give the tool the same budget as the champion's search
 
-### Session 3: Regression in the same frame
+### Session 3: Champion and challenger in use
 
-#### [day4#s3] Regression in the same frame
+#### [day4#s3] Champion and challenger in use
 
 *Session 3*
 
-- Frame a regression task with its target, unit and moment
-- Score a regression with mean absolute error against a median baseline
-- Reuse one preparation pipeline for a second target
+- Explain why a pilot in self-selected units cannot separate the model from the unit
+- Compare two models in a mirrored run on the same rows, with a hold-back group when decisions change outcomes
+- Review the rows on which two models disagree
 
-#### [day4#regression-frame] A second question from the clinics, in the same frame
+#### [day4#pilot-trap] A pilot in volunteer clinics compares clinics as much as models
 
-*A number in place of a class*
+*After the comparison, use*
 
-- **Target.** `waiting_minutes`: minutes between arrival and the start of the consultation.
-- **Unit.** One **attended** appointment. A patient who did not come has no wait: 31,812 rows in the development months.
-- **Moment.** The evening before, to tell patients what to expect and to plan the day's staffing.
-
-Predicting a number is **regression**. Everything from Days 1 to 3 carries over; only the model's last step and the score change.
-
-#### [day4#regression-baseline] The baseline of a regression is a constant, and the right constant is the median
-
-*Before any model*
-
-| Baseline | MAE, minutes | RMSE, minutes |
+| Months 19 and 20 | No-show rate | Saving per 1,000 |
 | --- | --- | --- |
-| The median of all training rows | 10.60 | 14.87 |
-| The median of the clinic | 10.04 | 14.01 |
+| Challenger, three volunteer clinics | 0.160 | SAR 1,378 |
+| Champion, the other nine | 0.208 | SAR 1,536 |
 
-- **MAE**: the average miss in minutes. **RMSE** squares each miss, so the longest wait, 146 minutes, weighs like many ordinary ones
-- Waits have a long tail: median 19 minutes, mean 21.7
-- The median is the constant with the smallest absolute error; the mean, the smallest squared error
-- The clinic's median is the rule baseline; medians come from the training months of each fold
+The pilot's verdict: the challenger loses SAR 159. The volunteers simply have fewer slots to rescue.
 
-#### [day4#same-pipeline] The same preparation, a different last step
+#### [day4#mirrored] Mirrored: both models score every appointment, only one acts
 
-*Reuse*
+*The design that survives*
 
-```python
-# file: Lab 4.3
-NUMERIC = ["hour", "booked_load", "lead_days", "age"]   # all known the evening before
-LOW, HIGH = ["clinic", "service", "booking_channel", "weekday"], ["doctor_id"]
+1. **1 · Score** Both models, every appointment
+2. **2 · Act** The champion's list goes to the desk
+3. **3 · Record** The challenger's list is kept, not used
 
-def cv_predict(model, scale):
-    pipe = U.make_pipeline(model, numeric=NUMERIC, low=LOW, high=HIGH, scale=scale)
-    return U.oof_number(pipe, dev, folds, "waiting_minutes")
-
-ridge   = cv_predict(Ridge(alpha=1.0), scale=True)
-boosted = cv_predict(U.boosted_regressor(), scale=False)
-```
-
-- Imputation, encoding and scaling are the same steps; only the column lists change
-- **Ridge** is linear regression with the L2 penalty of Lab 2.1
-- The folds are the same time-ordered folds
-
-#### [day4#regression-results] The model cuts the error by 12%; most of the wait stays unpredictable
-
-*The results table*
-
-| Method | MAE, minutes | Spread over folds | RMSE, minutes |
+| Same 4,628 rows | Champion | Challenger | Difference, 95% interval |
 | --- | --- | --- | --- |
-| Median of all training rows | 10.60 | 0.31 | 14.87 |
-| Median of the clinic | 10.04 | 0.29 | 14.01 |
-| Ridge regression | 9.51 | 0.22 | 12.63 |
-| Boosted trees | 8.94 | 0.21 | 12.08 |
-| Boosted trees, absolute-error objective | 8.82 | 0.22 | 12.37 |
+| Saving per 1,000 | SAR 1,444 | SAR 1,648 | +204 (+10 to +389) |
 
-> **Train for the score you report.** The model trained on absolute error wins on MAE and loses on RMSE; the one trained on squared error does the opposite.
+#### [day4#disagreements] Both models call 966 of the same patients; 382 rows decide
 
-#### [day4#regression-slices] Slices work the same way, in minutes
+*Where the verdict lives*
 
-*Where it is wrong*
+| Called by | Appointments | No-show rate |
+| --- | --- | --- |
+| Champion only | 191 | 0.22 |
+| Challenger only | 191 | 0.33 |
 
-| Item | Value |
+- Break-even: 0.267
+- The challenger's own calls pay; the champion's do not
+
+#### [day4#hold-back] The champion is judged on outcomes its own calls changed
+
+*Calls change outcomes*
+
+| Challenger minus champion, per 1,000 | Difference |
 | --- | --- |
-| RYD-3 (median wait 15) | 6.8 min |
-| RYD-1 (17) | 7.8 min |
-| RYD-2 (26) | 11.3 min |
-| JED-3 (31) | 13.4 min |
+| Before any call (the truth here) | SAR +204 |
+| On all recorded outcomes, after the champion's calls | SAR +321 |
+| On a random 10% hold-back that got no calls (437 rows) | SAR +103 |
 
-- Mean absolute error by clinic, boosted model
-- The error is largest where the waits are longest
-- By hour: 10 to 11 and 17 to 19 are the hard slots (10.2 and 10.4 minutes)
-- An error of 13 minutes on a wait of 31 is not worse service than 7 on 15: compare like with like
+A random hold-back keeps untouched outcomes. Its price: no calls for 10% of patients, and a wide interval.
 
-#### [day4#forecast-frame] A forecast is a regression whose rows are months, split by time
-
-*A number per month*
-
-- **Target and unit.** Tests run by Rayhan's laboratory, per panel and month: five panels, 48 months.
-- **Moment.** The end of month 36, for each of months 37 to 48: reagent orders are placed a year ahead.
-- **Split.** Months 1 to 36 build the forecast; months 37 to 48 score it. Never a shuffled month.
-
-| Vitamin D tests | Oct | Jan | Apr | Jul |
-| --- | --- | --- | --- | --- |
-| Months 13 to 24 | 809 | 1,180 | 792 | 579 |
-| Months 25 to 36 | 1,053 | 1,336 | 883 | 660 |
-
-#### [day4#seasonal-naive] Same month last year, adjusted for growth, is the number to beat
-
-*The baselines of a forecast*
-
-| Baseline, for month *t* | Uses | Vitamin D, MAE |
-| --- | --- | --- |
-| Last value | month 36, for every month | 259 |
-| Seasonal naive | month *t* - 12 | 110 |
-| Seasonal naive × growth | month *t* - 12 × (months 25-36 / months 13-24) | 86 |
-
-- Last value misses the season: it says 817 for a January that brings 1,487
-- Seasonal naive keeps the season and lags the trend by a year of growth
-- The growth factor, 1.13 here, comes from history only
-
-#### [day4#forecast-by-category] One total hides the panel the forecast cannot follow
-
-*Error per category*
-
-| Panel | Last value | Seasonal naive | × growth |
-| --- | --- | --- | --- |
-| Blood count | 10.8% | 8.1% | 5.0% |
-| HbA1c | 11.3% | 12.3% | 5.2% |
-| Lipid panel | 10.6% | 6.7% | 8.1% |
-| Vitamin D | 24.9% | 10.5% | 8.3% |
-| Thyroid | 28.0% | 27.3% | 24.9% |
-
-Error as a share of the panel's mean, months 37 to 48. Thyroid fails under every baseline: its level changed in month 41.
-
-#### [day4#check-regression] Is this regression model worth having?
+#### [day4#check-mirrored] What is wrong with this pilot?
 
 *Checkpoint*
 
-**Question:** A model predicts delivery time with a mean absolute error of 9 minutes on time-ordered folds. Always predicting the median of the training months gives 9.4 minutes. What do you conclude?
+**Question:** A new credit model runs in four branches whose managers asked for it; the others keep the old model. After a month the four show 12% fewer missed payments. What is the main problem?
 
-- A. The model is good: 9 minutes is a small error
-- B. It barely beats a constant: the features carry little signal, or the frame is wrong
-- C. Report the squared error instead, where the model may look better
-- D. Use a larger model: the error will fall
+- A. A month is too short: run the same pilot for a year
+- B. Nothing: 12% is well above any minimum effect
+- C. The new model should first be retrained on the four branches
+- D. The branches chose themselves, so the gap mixes branches and models
 
-#### [day4#lab-4-3] Predict waiting time
+#### [day4#lab-4-3] Champion and challenger in use
 
 Lab 4.3 · 25 min
 
-Predict waiting time with the same pipeline and report mean absolute error against a median baseline.
+Compare the two models through a volunteer pilot and through a mirrored run on the same appointments, read the rows they disagree on, see how calls bend outcomes and write the comparison note.
 
-[D4_3_waiting_time.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_3_waiting_time.ipynb)
+[D4_3_mirrored.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_3_mirrored.ipynb)
 
-- [ ] The target and its rows: attended appointments (4 min)
-- [ ] The median baseline: two error measures (5 min)
-- [ ] A linear and a boosted regressor in the pipeline (8 min)
-- [ ] Errors by clinic and by hour (4 min)
-- [ ] The results table and one line for operations (4 min)
-- [ ] ✱ Stretch: Predict the 80th percentile of the wait
+- [ ] A pilot in volunteer clinics (5 min)
+- [ ] Mirrored: both models on the same rows (6 min)
+- [ ] The rows where they disagree (5 min)
+- [ ] Calls change outcomes: a random hold-back group (5 min)
+- [ ] The comparison note (4 min)
+- [ ] ✱ Stretch: A blind review of disagreement rows
 
-### Session 4: Reproducible results and a model card
+### Session 4: Reproduce, review and a model card
 
-#### [day4#s4] Reproducible results and a model card
+#### [day4#s4] Reproduce, review and a model card
 
 *Session 4*
 
-- Record the seed and the environment a result depends on
-- Re-run an experiment from a clean clone and compare the numbers
-- Draft a model card that states use, limits and who is harmed by each error
+- Re-run an experiment from a clean clone with a recorded seed and environment, and open the untouched test set once
+- Review someone else's notebook in a fixed order: rows, split, preparation, tuning, metric
+- Write a model card per version that states use, limits, changes and who is harmed by each error
 
 #### [day4#what-a-result-is] A result that cannot be re-run is an anecdote
 
 *The last habit*
 
-- A reviewer, an auditor or you in six months must get the same numbers
-- A notebook run cell by cell, in some order, on some day, is not evidence
-- A **result** is four things kept together
-
-| Part | For Hadir |
+| A result is four things kept together | For the no-show model |
 | --- | --- |
 | A script | `reproduce.py`: from the raw export to the table |
 | A seed | 201, passed to everything random |
@@ -2160,10 +2020,8 @@ Predict waiting time with the same pipeline and report mean absolute error again
 
 *Two sources of drift*
 
-- **The seed.** Sampling of rows and columns, the order of data, the bootstrap: each takes a seed. One value, set in one place, passed everywhere. Two runs then agree to the last digit.
-- **The lock file.** `uv sync --locked` installs the versions recorded in `uv.lock`. A new release of a library can move a result without one line of your code changing.
-
-> **In Colab the versions are Colab's.** Record them in the result, and expect the last decimals to differ from a locked laptop.
+- **The seed.** One value, set in one place, passed to every sampler and the bootstrap. Two runs then agree to the last digit.
+- **The lock file.** `uv sync --locked` installs the versions in `uv.lock`. A library release can move a result with no change to your code.
 
 #### [day4#clean-clone] Clone into an empty folder and run it there
 
@@ -2182,6 +2040,18 @@ uv run --locked python reproduce.py --out artifacts/clean.json
 | Two runs, same seed, same folder | 0.000000 |
 | Working folder against a clean clone | 0.000000 |
 
+#### [day4#review-notebook] Review in the order the data flows: each stage can spoil the next
+
+*Someone else's notebook*
+
+| Stage | The question | In the notebook of Lab 4.4 |
+| --- | --- | --- |
+| **1 · Rows** | Rows and columns that exist at the moment? | Same-day bookings; `billed_sar` |
+| **2 · Split** | Like the rows at use? | Random |
+| **3 · Preparation** | Learnt from training rows only? | Scaler and SMOTE before the split |
+| **4 · Tuning** | Chosen on rows that do not report? | Grid chosen on the test rows |
+| **5 · Metric** | Answers the decision? | Accuracy 0.94 on 50/50 rows |
+
 #### [day4#test-once] Opened once, after every choice: months 21 to 24
 
 *The test months*
@@ -2192,31 +2062,26 @@ uv run --locked python reproduce.py --out artifacts/clean.json
 | Logistic regression | 0.386 (0.057) | 0.477 | 0.745 | SAR 1,975 |
 | Boosted trees | 0.398 (0.059) | 0.500 | 0.762 | SAR 2,134 |
 
-- The order of the three methods is the order the folds gave
-- The test scores are higher: the base rate is 0.213 and the histories are longer
-- By clinic on the test months: from 0.718 (DMM-1) to 0.805 (TAF-1). TAF-2 is no longer the weakest
+Same order as the folds. Higher scores: the base rate is 0.213 and the histories are longer.
 
-#### [day4#model-card] A model card says what the model is for, and what it is not for
+#### [day4#model-card] A model card per version says what it is for, and what changed
 
-*What travels with the model*
+*What travels with each version*
 
-| Section | For Hadir |
+| Section | For the no-show model |
 | --- | --- |
+| **Version** | noshow-2: boosted trees with the slot hour, seed 201, months 1 to 20 |
+| **Changes from noshow-1** | Slot hour added after Lab 3.3; open: the label note, the challenger notes |
 | **Intended use** | Rank tomorrow's booked appointments for the reminder-call desk |
-| **Not for** | Refusing, delaying or overbooking an appointment; any decision about care; same-day bookings |
-| **Data and validation** | Synthetic, 24 months; five time-ordered folds; test opened once |
-| **Where it is weaker** | New patients; referrals; after a change such as the booking app in month 15 |
-| **Who is harmed by each error** | Next slide |
-| **Reproduce** | Two commands and a seed |
+| **Not for** | Refusing, delaying or overbooking; any decision about care; same-day bookings |
+| **Where it is weaker** | New patients; referrals; after a change such as month 15 |
 
 #### [day4#who-is-harmed] Each error has someone on the other end
 
 *Two errors, two groups of people*
 
-- **Missed no-show.** The slot stays empty. The clinic loses a visit, and a patient on the waiting list loses an appointment they could have had. Patients of a clinic where the model ranks badly carry more of this.
-- **Needless call.** A patient who was coming is interrupted and may feel distrusted. The desk spends a call it could have made elsewhere. Groups that are flagged more often get more of these calls.
-
-> **Name people, not only costs.** The cost table prices the errors for the clinic. The model card says who else pays.
+- **Missed no-show.** The slot stays empty; a patient on the waiting list loses an appointment. Patients of a clinic where the model ranks badly carry more of this.
+- **Needless call.** A patient who was coming is interrupted and may feel distrusted. Groups flagged more often get more of these calls.
 
 #### [day4#handover] Preparation and model leave as one file
 
@@ -2224,40 +2089,36 @@ uv run --locked python reproduce.py --out artifacts/clean.json
 
 ```python
 # file: Lab 4.4
-import joblib
-
-joblib.dump(pipe, "artifacts/hadir.joblib")      # preparation and model together
-hadir = joblib.load("artifacts/hadir.joblib")    # 287 KB
-hadir.predict_proba(tomorrow)[:, 1]              # raw rows in, probabilities out
+joblib.dump(pipe, "artifacts/noshow.joblib")     # preparation and model together
+model = joblib.load("artifacts/noshow.joblib")   # 287 KB
+model.predict_proba(tomorrow)[:, 1]              # raw rows in, probabilities out
 ```
 
-- Whoever serves the model re-implements nothing: no second copy of the imputation to drift
-- The file is tied to the library versions in the lock file
-- A file written this way is code as well as data: load only files you produced
+No second copy of the imputation to drift. Load only files you produced: unpickling runs code.
 
 #### [day4#check-reproduce] Why does the reviewer get other numbers?
 
 *Checkpoint*
 
-**Question:** A reviewer clones your repository, runs your script with your seed and gets an average precision of 0.391 where your README says 0.398. Your own two runs agree exactly. What do you check first?
+**Question:** A reviewer clones your repository, runs your script with your seed and gets 0.391 where your README says 0.398. Your own two runs agree exactly. What do you check first?
 
 - A. Whether the reviewer installed from the lock file, and whether every input is in the repository
 - B. The seed: randomness explains a difference of this size
 - C. Nothing: change the README to 0.391
 - D. The model: boosted trees are unstable
 
-#### [day4#lab-4-4] Reproduce, model card, capstone choice
+#### [day4#lab-4-4] Reproduce, review, model card
 
 Lab 4.4 · 25 min
 
-Lock the environment, re-run from a clean clone and draft the model card, then choose the capstone dataset.
+Check the environment against the lock file, re-run from a clean clone, review a received notebook in order, open the test set once and write the model card of this version, then choose the capstone dataset.
 
 [D4_4_reproduce_model_card.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_4_reproduce_model_card.ipynb)
 
-- [ ] The environment against the lock file (4 min)
-- [ ] Run the script twice with one seed (6 min)
-- [ ] Re-run from a clean clone (6 min)
-- [ ] Open the test set once; draft the model card (6 min)
+- [ ] The environment against the lock file (3 min)
+- [ ] Run twice, then from a clean clone (5 min)
+- [ ] Review a received notebook in order (5 min)
+- [ ] Open the test set once; the model card of this version (9 min)
 - [ ] Choose the capstone dataset (3 min)
 - [ ] ✱ Stretch: Change the seed: how far do the numbers move?
 
@@ -2265,9 +2126,9 @@ Lock the environment, re-run from a clean clone and draft the model card, then c
 
 *Day 4*
 
-- **A difference has an interval.** SAR +116, from +46 to +201, against a minimum of 150: better, and undecided. Three verdicts, fixed in advance.
-- **Choosing spends rows.** The best of a search flatters itself. On folds it never saw, the tuned model gained 0.0000.
-- **A result can be re-run.** A script, a seed, a lock file, a clean clone; a model card that says what the model is not for.
+- **A difference has an interval.** SAR +116, from +46 to +201, against a minimum of 150: better, and undecided.
+- **Every challenger on equal terms.** A tool's board and a vendor's 0.85 are claims. In use: mirrored, with a random hold-back.
+- **A result can be re-run.** A script, a seed, a lock file, a clean clone; a card per version that says what the model is not for.
 
 #### [day4#capstone-brief] Your project: built and evaluated as you would ship it
 
@@ -2275,9 +2136,9 @@ Lock the environment, re-run from a clean clone and draft the model card, then c
 
 | Dataset | Question |
 | --- | --- |
-| Wadi Fitness Clubs | Which memberships will not be renewed? |
-| Jisr Vehicle Inspection Centres | Which booked vehicles will fail? |
-| Dar Al-Itqan Training Institute | Which enrolments will be dropped? |
+| A gym chain | Which memberships will not be renewed? |
+| A vehicle inspection operator | Which booked vehicles will fail? |
+| A training institute | Which enrolments will be dropped? |
 
 - A public repository with a README that reports seven things: the template is `labs/capstone/TEMPLATE_README.md`
 - Individual work; any assistant is allowed; you defend every number
@@ -2324,9 +2185,9 @@ AI Engineering Track · 4 teaching days + capstone day · 8 min talk and demo ·
 
 | Dataset | Question |
 | --- | --- |
-| Wadi Fitness Clubs | Which memberships will not be renewed? |
-| Jisr Vehicle Inspection Centres | Which booked vehicles will fail? |
-| Dar Al-Itqan Training Institute | Which enrolments will be dropped? |
+| A gym chain | Which memberships will not be renewed? |
+| A vehicle inspection operator | Which booked vehicles will fail? |
+| A training institute | Which enrolments will be dropped? |
 
 #### [capstone#readme-reports] Seven things a reviewer looks for, in this order
 
@@ -2427,6 +2288,7 @@ Clone your own repository into a new folder and run it once more. Open the READM
 - **Your project stays yours:** keep it reproducible and add the next slice, the next month of data, the next comparison
 - **AE-205 Deploying AI Services:** the saved pipeline of Lab 4.4 becomes a containerised, monitored service
 - **AE-202 Deep Learning and Generative AI Fundamentals:** the same evaluation habits, on models that learn their own features
+- **On the Data Science path, DS-305 and DS-304:** validating a model you did not build, and forecasting a series in time
 
 #### [capstone#thanks] Thank you
 

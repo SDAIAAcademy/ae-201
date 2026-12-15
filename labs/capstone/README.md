@@ -11,9 +11,9 @@ fictional and no row describes a real person.
 
 | File | Organisation | Question |
 |---|---|---|
-| `wadi_renewals.csv` | Wadi Fitness Clubs | Which memberships that end next month will not be renewed? |
-| `jisr_retests.csv` | Jisr Vehicle Inspection Centres | Which vehicles booked for inspection next week will fail? |
-| `itqan_completions.csv` | Dar Al-Itqan Training Institute | Which enrolments starting next month will be dropped? |
+| `gym_renewals.csv` | A chain of nine gyms | Which memberships that end next month will not be renewed? |
+| `inspection_retests.csv` | An operator of seven vehicle inspection centres | Which vehicles booked for inspection next week will fail? |
+| `training_completions.csv` | An institute that runs short professional courses | Which enrolments starting next month will be dropped? |
 
 Each table has repeated entities, a time column, a change part of the way through, missing values and planted
 leakage. Nobody tells you which columns leak: the audit is part of the work. The decision and its costs are in

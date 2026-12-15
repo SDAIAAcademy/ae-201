@@ -1,0 +1,6 @@
+{
+ "q1": "regression",
+ "q2": "classification",
+ "q3": "ranking",
+ "q4": "no label"
+}

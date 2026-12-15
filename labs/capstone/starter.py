@@ -1,6 +1,6 @@
 """Capstone starter: load one of the supplied datasets and print what the first hour needs.
 
-    uv run python capstone/starter.py wadi_renewals        # from labs/
+    uv run python capstone/starter.py gym_renewals         # from labs/
 
 It builds nothing for you. It shows the table, the entity and time structure, the missing values and the
 decision with its costs, so that you can write the framing before any model.
@@ -24,7 +24,7 @@ def load(key: str) -> tuple[pd.DataFrame, dict]:
 
 
 def main() -> None:
-    key = sys.argv[1] if len(sys.argv) > 1 else "wadi_renewals"
+    key = sys.argv[1] if len(sys.argv) > 1 else "gym_renewals"
     df, info = load(key)
     print(info["organisation"]); print("Question:", info["question"]); print("Decision:", info["decision"])
     print(f"\n{len(df):,} rows, {df[info['entity']].nunique():,} values of {info['entity']}, "

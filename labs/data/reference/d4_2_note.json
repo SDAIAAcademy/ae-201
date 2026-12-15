@@ -1,0 +1,5 @@
+{
+ "automated": "Not adopted now: on months 17 to 20 its blend is ahead by less than 0.01 average precision, about half a gain that did not clear the minimum effect, and three models cost more to run and explain than one. Rerun it at each retraining as a check.",
+ "vendor": "Not adopted: ROC AUC on our months is far below the brochure and below the champion; it lacks the patient history that carries most of the signal here.",
+ "equal_terms": "Same training months, same features, same validation months, same metric, paired interval; the tool's own leaderboard score is not used for the decision."
+}
