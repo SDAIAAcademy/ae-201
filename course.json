@@ -503,7 +503,7 @@
             ],
             "stretch": "Precision in the daily top twenty"
           },
-          "summary": "Precision and recall from FN-105; then class F1, curves under imbalance, a recall floor and a per-class release gate."
+          "summary": "The four counts, precision, recall and class F1, curves under imbalance, a recall floor and a per-class release gate."
         },
         {
           "title": "Calibration by bands and thresholds",
