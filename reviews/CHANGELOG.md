@@ -1,5 +1,9 @@
 # Changes
 
+## 2027.4.1 (2026-12-15)
+
+- Day 3, session 3: `average-hides` is marked as a recall of FN-105 (errors by group, reported with their counts); its notes say so in one sentence and name what this session adds (ranking quality by slice, intervals for small slices, a fix checked on every slice).
+
 ## 2027.4.0 (2026-12-15)
 
 - Day 1, session 3: new slide `ordered-categories`, integer codes for an ordered category (the rule card's lead-time band) in its order and sorted as text, and how a logistic regression and a tree read them. Its figures come from the new `ordinal` segment of `labs/_tools/slide_figures.py`. The session outcome and summary name nominal and ordered categories. To keep Day 1 within 2,600 words on screen, detail moved to the notes on `checks-first`, `missing-not-random`, `missing-flag-decision`, `leak-test` and `known-at-the-moment`, and `case-clinic-network`, `majority-trap`, `rule-card`, `ranking-scores`, `high-cardinality`, `calendar-features` and `next` are worded more briefly.
