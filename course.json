@@ -227,7 +227,7 @@
             ],
             "stretch": "Target encoding for the district, inside the pipeline"
           },
-          "summary": "Checks for invalid and missing values, then imputation, encoding of nominal and ordered categories, and scaling in one object that learns from training rows only and accepts unseen categories."
+          "summary": "Checks for invalid and missing values, then imputing, encoding nominal and ordered categories, and scaling in one object fitted on training rows only."
         },
         {
           "title": "Time, history and one implementation",
@@ -503,7 +503,7 @@
             ],
             "stretch": "Precision in the daily top twenty"
           },
-          "summary": "Precision and recall recalled from FN-105, then F1 by class, two curves under imbalance, a recall floor and a release gate per class."
+          "summary": "Precision and recall from FN-105; then class F1, curves under imbalance, a recall floor and a per-class release gate."
         },
         {
           "title": "Calibration by bands and thresholds",
