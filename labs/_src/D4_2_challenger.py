@@ -193,8 +193,8 @@ U.check(all(len(v) > 40 for v in note.values()), "the note gives a decision for 
 # %% [markdown]
 # ## ✱ Stretch · The same budget
 #
-# The champion's settings came from Lab 2.2's search: four settings, each fitted on two inner folds and three
-# outer folds. Count those fits, then give `U.auto_challenger` a `max_fits` that matches what it can do in the
+# The champion's settings were checked by Lab 2.2's search: four settings, each fitted on two inner folds and
+# three outer folds. Count those fits, then give `U.auto_challenger` a `max_fits` that matches what it can do in the
 # same time. Does a bigger budget change the verdict?
 
 # %% [markdown]

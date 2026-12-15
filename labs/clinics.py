@@ -615,7 +615,7 @@ AUTO_CANDIDATES = [
 def auto_challenger(train: pd.DataFrame, score: pd.DataFrame, max_fits: int = 6, numeric=None, seed: int = SEED):
     """A small stand-in for an automated machine learning tool (Lab 4.2), written out so that every step can be read.
 
-    Like such tools by default, it sets aside a random fifth of the training rows as its own validation rows,
+    Like many such tools, it sets aside a random part of the training rows (here a fifth) as its own validation rows,
     fits candidate models of several families in a fixed order (at most `max_fits`), ranks them by average
     precision on its own validation rows and averages the best three into a blend. It returns the blend's
     probabilities for `score` and its leaderboard; `own score` is measured on its own random validation rows."""
