@@ -147,11 +147,12 @@ rank = pd.DataFrame({"rows": [int(two.sum()), int((~two).sum())],
                     index=["the two desks", "the other ten"])
 U.keep("d3_4_rank", rank)
 print(rank.round(3))
-U.check(top[0] < 0.95, "label noise caps the precision any model can show on these labels")
+U.check(top[0] < 0.95, "label noise caps the precision a model of the true events can show on these labels")
 
 # %% [markdown]
-# 🔍 **Look at** both results. No model can show a precision above the ceiling on these labels, however good it
-# is; a release gate set above it can never be passed honestly. And at the two desks the model was trained to
+# 🔍 **Look at** both results. No model of what really happened can show a precision above the ceiling on
+# these labels, however good it is; a model that does has learnt the recording errors, so a release gate set
+# above the ceiling can never be passed honestly. And at the two desks the model was trained to
 # treat late cancellers as attenders: its ranking there is worse against the true events than the recorded
 # ones say.
 #
