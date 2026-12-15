@@ -20,9 +20,9 @@
   <div class="cols cols-2">
     <ul class="bullets">
       <li>One of three supplied synthetic datasets, or an approved public one</li>
-      <li>A public repository: scripts, lock file, fixed seed</li>
-      <li>A README that reports seven things (next slide)</li>
-      <li>Individual work; any assistant allowed; you defend every number</li>
+      <li class="frag">A public repository: scripts, lock file, fixed seed</li>
+      <li class="frag">A README that reports seven things (next slide)</li>
+      <li class="frag">Individual work; any assistant allowed; you defend every number</li>
     </ul>
     <table class="t small">
       <tr><th>Dataset</th><th>Question</th></tr>
@@ -31,7 +31,7 @@
       <tr><td>A training institute</td><td>Which enrolments will be dropped?</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>All three organisations are fictional and the data synthetic. Each table has repeated entities, a time column, a change part of the way through, missing values that are not missing at random and two planted leaks. The trainer's key is in the solutions folder of the labs.</p></aside>
+  <aside class="notes"><p>The datasets show first. Press 1: the repository. Press 2: the README. Press 3: the rules.</p><p>All three organisations are fictional and the data synthetic. Each table has repeated entities, a time column, a change part of the way through, missing values that are not missing at random and two planted leaks. The trainer's key is in the solutions folder of the labs.</p></aside>
 </section>
 
 <section class="slide" id="readme-reports" data-label="The README" data-lo="LO2 LO3 LO4 LO5 LO6 LO7">
@@ -40,13 +40,13 @@
   <ol class="bullets tight">
     <li><b>The baseline:</b> a rule, scored on the validation rows</li>
     <li><b>The chosen model,</b> with the baseline and one other model on the same folds</li>
-    <li><b>The validation scheme,</b> and why the task needs it</li>
-    <li><b>A leakage audit:</b> each leak, how found, score before and after</li>
-    <li><b>Errors by subgroup:</b> at least three slices, one tested change</li>
-    <li><b>A paired comparison</b> with a 95% interval and a minimum effect</li>
-    <li><b>The limits</b> of the validation, and who is harmed by each error</li>
+    <li class="frag" data-frag="val"><b>The validation scheme,</b> and why the task needs it</li>
+    <li class="frag" data-frag="val"><b>A leakage audit:</b> each leak, how found, score before and after</li>
+    <li class="frag" data-frag="err"><b>Errors by subgroup:</b> at least three slices, one tested change</li>
+    <li class="frag" data-frag="err"><b>A paired comparison</b> with a 95% interval and a minimum effect</li>
+    <li class="frag"><b>The limits</b> of the validation, and who is harmed by each error</li>
   </ol>
-  <aside class="notes"><p>The template is labs/capstone/TEMPLATE_README.md. A README that has all seven sections with measured numbers has done most of the rubric.</p></aside>
+  <aside class="notes"><p>The baseline and the model show first, the work of Days 1 and 2. Press 1: validation and the leakage audit. Press 2: subgroups and the comparison, the work of Days 3 and 4. Press 3: the limits.</p><p>The template is labs/capstone/TEMPLATE_README.md. A README that has all seven sections with measured numbers has done most of the rubric.</p></aside>
 </section>
 
 <section class="slide" id="rubric" data-label="The rubric">
@@ -68,11 +68,11 @@
   <h2>8 minutes to present, 4 to answer</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>1 · The decision</h4><p class="small mb0">Who decides what, when, at what cost of each error. Target, unit, moment. One slide.</p></div>
-    <div class="card c-cyan"><h4>2 · What you built</h4><p class="small mb0">Baseline, pipeline, validation scheme, the leaks you found. Show the results table.</p></div>
-    <div class="card c-coral"><h4>3 · What you measured</h4><p class="small mb0">Threshold from costs, the worst slice and your fix, the comparison with its interval, the limits.</p></div>
+    <div class="card c-cyan frag"><h4>2 · What you built</h4><p class="small mb0">Baseline, pipeline, validation scheme, the leaks you found. Show the results table.</p></div>
+    <div class="card c-coral frag"><h4>3 · What you measured</h4><p class="small mb0">Threshold from costs, the worst slice and your fix, the comparison with its interval, the limits.</p></div>
   </div>
-  <div class="callout note mt"><b>Peer feedback.</b> After each defence, everyone writes one strength, one question and one suggestion.</div>
-  <aside class="notes"><p>Hold the eight minutes strictly: a defence that runs over loses its questions, and the questions carry the live re-run. Suggest about two minutes per part, with the results table on screen for the second and third.</p></aside>
+  <div class="callout note mt frag"><b>Peer feedback.</b> After each defence, everyone writes one strength, one question and one suggestion.</div>
+  <aside class="notes"><p>The decision shows first. Press 1: what you built. Press 2: what you measured. Press 3: peer feedback.</p><p>Hold the eight minutes strictly: a defence that runs over loses its questions, and the questions carry the live re-run. Suggest about two minutes per part, with the results table on screen for the second and third.</p></aside>
 </section>
 
 <section class="slide" id="live-rerun" data-label="The live re-run" data-lo="LO7">
@@ -80,13 +80,13 @@
   <h2>Predict first, then re-run</h2>
   <div class="flow">
     <div class="step c-teal"><b>1 · The assessor changes one thing</b>A split (random in place of time-ordered) or a threshold</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · You predict the effect</b>Up or down, roughly how much, and why</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>3 · You re-run it</b>From your repository, on this screen</div>
+    <div class="arrow frag" data-frag="pr">→</div>
+    <div class="step c-cyan frag" data-frag="pr"><b>2 · You predict the effect</b>Up or down, roughly how much, and why</div>
+    <div class="arrow frag" data-frag="rr">→</div>
+    <div class="step c-coral frag" data-frag="rr"><b>3 · You re-run it</b>From your repository, on this screen</div>
   </div>
-  <p class="lead mt">Then you explain one result the assessor selects from your README.</p>
-  <aside class="notes"><p>This is the authenticity check of the course: the prediction before the re-run shows whether the participant understands their own pipeline. A wrong prediction that is then explained correctly is worth more than a lucky guess. Keep the change small enough to run in under a minute; quick mode is allowed.</p></aside>
+  <p class="lead mt frag">Then you explain one result the assessor selects from your README.</p>
+  <aside class="notes"><p>Press 1: the prediction. Press 2: the re-run. Press 3: the explanation.</p><p>This is the authenticity check of the course: the prediction before the re-run shows whether the participant understands their own pipeline. A wrong prediction that is then explained correctly is worth more than a lucky guess. Keep the change small enough to run in under a minute; quick mode is allowed.</p></aside>
 </section>
 
 <section class="slide order" id="running-order" data-label="Running order">
@@ -129,10 +129,10 @@
   <h2>What the defences showed</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Strongest patterns</h4><p class="small mb0">What several projects got right.</p></div>
-    <div class="card c-coral"><h4>Common gaps</h4><p class="small mb0">What most projects would fix next.</p></div>
-    <div class="card c-purple"><h4>One surprise</h4><p class="small mb0">Something nobody expected.</p></div>
+    <div class="card c-coral frag"><h4>Common gaps</h4><p class="small mb0">What most projects would fix next.</p></div>
+    <div class="card c-purple frag"><h4>One surprise</h4><p class="small mb0">Something nobody expected.</p></div>
   </div>
-  <aside class="notes"><p>Fill these in from your scoring notes during the last break. Name projects for strengths; keep gaps anonymous. Usual gaps: a validation scheme chosen by habit, a leak found but no score before and after, a comparison without a stated minimum effect.</p></aside>
+  <aside class="notes"><p>Strengths show first. Press 1: the gaps. Press 2: the surprise.</p><p>Fill these in from your scoring notes during the last break. Name projects for strengths; keep gaps anonymous. Usual gaps: a validation scheme chosen by habit, a leak found but no score before and after, a comparison without a stated minimum effect.</p></aside>
 </section>
 
 <section class="slide" id="follow-up" data-label="The follow-up task" data-lo="LO7">
@@ -141,13 +141,13 @@
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Choose a public tabular dataset with a decision you can state</li>
-      <li>One baseline, one challenger, the same folds</li>
-      <li>A paired bootstrap, a 95% interval, a minimum effect stated in advance</li>
-      <li>One page, from <code>labs/followup/MEMO_TEMPLATE.md</code></li>
+      <li class="frag">One baseline, one challenger, the same folds</li>
+      <li class="frag">A paired bootstrap, a 95% interval, a minimum effect stated in advance</li>
+      <li class="frag">One page, from <code>labs/followup/MEMO_TEMPLATE.md</code></li>
     </ul>
-    <div class="card c-teal"><h4>It is tracked</h4><p class="small mb0">Send the repository link to the trainer. The memo's numbers must come back from a clean clone. The task completes the course.</p></div>
+    <div class="card c-teal frag"><h4>It is tracked</h4><p class="small mb0">Send the repository link to the trainer. The memo's numbers must come back from a clean clone. The task completes the course.</p></div>
   </div>
-  <aside class="notes"><p>Agree a date with the cohort now and write it where everyone sees it. The brief is labs/followup/README.md.</p></aside>
+  <aside class="notes"><p>The dataset shows first. Press 1: the two models. Press 2: the comparison. Press 3: the page. Press 4: how it is tracked.</p><p>Agree a date with the cohort now and write it where everyone sees it. The brief is labs/followup/README.md.</p></aside>
 </section>
 
 <section class="slide" id="what-next" data-label="After the course">
@@ -155,11 +155,11 @@
   <h2>Keep going</h2>
   <ul class="bullets">
     <li><b>Your project stays yours:</b> keep it reproducible and add the next slice, the next month of data, the next comparison</li>
-    <li><b>AE-205 Deploying AI Services:</b> the saved pipeline of Lab 4.4 becomes a containerised, monitored service</li>
-    <li><b>AE-202 Deep Learning and Generative AI Fundamentals:</b> the same evaluation habits, on models that learn their own features</li>
-    <li><b>On the Data Science path, DS-305 and DS-304:</b> validating a model you did not build, and forecasting a series in time</li>
+    <li class="frag"><b>AE-205 Deploying AI Services:</b> the saved pipeline of Lab 4.4 becomes a containerised, monitored service</li>
+    <li class="frag"><b>AE-202 Deep Learning and Generative AI Fundamentals:</b> the same evaluation habits, on models that learn their own features</li>
+    <li class="frag"><b>On the Data Science path, DS-305 and DS-304:</b> validating a model you did not build, and forecasting a series in time</li>
   </ul>
-  <aside class="notes"><p>The first two are the next steps on the AI Engineering path; DS-305 (Uncertainty, Interpretability and Model Validation) and DS-304 (Forecasting and Time Series) on the Data Science path. The habits of this course are the entry ticket for all of them: a baseline first, validation that matches use, an interval on every difference.</p></aside>
+  <aside class="notes"><p>The project shows first. One next course per press.</p><p>The first two are the next steps on the AI Engineering path; DS-305 (Uncertainty, Interpretability and Model Validation) and DS-304 (Forecasting and Time Series) on the Data Science path. The habits of this course are the entry ticket for all of them: a baseline first, validation that matches use, an interval on every difference.</p></aside>
 </section>
 
 <section class="slide dark" id="thanks" data-label="Thank you">

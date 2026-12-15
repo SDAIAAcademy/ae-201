@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ae-201",
   "code": "AE-201",
-  "version": "2027.4.1",
+  "version": "2027.5.0",
   "lang": "en",
   "title": {
     "en": "Machine Learning Foundations and Model Evaluation",
@@ -90,6 +90,7 @@
     "assessment": 1,
     "capstone": 6
   },
+  "terms": ["feature", "label|target", "fold|k-fold", "validation set", "test set", "decision tree|tree", "precision", "recall", "leakage", "classification", "regression", "mean absolute error|MAE", "baseline", "ROC AUC|AUC", "average precision", "base rate", "95% interval|interval", "impute|imputing|imputed|imputation", "one-hot encoding|one-hot|one-hot encoder", "target encoding", "pipeline", "calendar features|calendar feature", "history feature|history features", "train-serve skew", "logistic regression", "overfitting|overfit|overfits", "underfitting|underfit|underfits", "regularisation|regularised", "log loss", "bias", "variance", "boosting|boosted", "extrapolation", "nested validation|nested cross-validation", "grouped split|grouped", "time-ordered split|time-ordered", "repeated k-fold", "target leakage", "train-test contamination", "threshold", "confusion matrix|confusion matrices", "f1", "precision-recall curve", "release gate", "calibrated|calibration", "class weights|class weight", "brier score", "slice|slices", "Cohen's kappa|kappa", "noise ceiling", "challenger|challengers", "bootstrap|paired bootstrap", "minimum effect", "pretrained model|pretrained models", "champion|champions", "mirrored run|mirrored", "hold-back|hold-backs", "lock file|lock files", "model card|model cards"],
   "unit": "day",
   "days": [
     {
