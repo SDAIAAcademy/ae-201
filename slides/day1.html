@@ -96,7 +96,7 @@
     <ul class="bullets">
       <li class="frag" data-frag="out">Same-day bookings allow no call the evening before</li>
       <li class="frag" data-frag="out">They leave this model's <b>population</b></li>
-      <li class="frag">The rate of the rows you score is 18.0%</li>
+      <li class="frag">The rows you score: 18.0% no-shows</li>
     </ul>
   </div>
   <aside class="notes"><p>Press 1: why same-day bookings leave, and the word for the rows a model is meant to score. Press 2: the rate that counts from now on.</p><p>No-show rates from Lab 1.1; 19.4% of appointments are booked on the day itself. Every score in the course is about the 48,359 scorable rows. A base rate quoted from the whole export is the wrong floor.</p></aside>
@@ -259,7 +259,7 @@
       <div class="opt" data-why="Compares with a coin flip: with a rare class the floor is the majority rate, not 50%">It is far better than chance, which is 50%</div>
       <div class="opt" data-why="Treats the number as a hit rate of the call list: accuracy counts every correct 'comes' too">82% of its reminder calls reach a no-show</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The majority baseline is the floor of accuracy: ask for a ranking score and the saving.</div>
+    <div class="callout tip why"><b>Why.</b> The majority baseline is the floor of accuracy: ask for a ranking score against the base rate, and the saving.</div>
   </div>
   <aside class="notes"><p>Answer: the first option. Follow-up question for the room: what would you ask the vendor for? The hit rate in the top quarter and the saving per 1,000.</p></aside>
 </section>
@@ -489,7 +489,7 @@ df["patient_rate"] = df.groupby("patient_id").no_show.transform("mean")</code></
     <li class="frag">The rate contains the row's own outcome and every later one</li>
     <li class="frag">Brilliant on old data; tomorrow it cannot be computed</li>
   </ul>
-  <aside class="notes"><p>The line shows first; ask which rows the mean is taken over. Press 1: it contains the row's own outcome. Press 2: what that does on old data and tomorrow.</p><p>This is the commonest leak in tabular work, because the line is so natural to write. Lab 2.4 plants exactly this in the analyst's notebook.</p></aside>
+  <aside class="notes"><p>The line shows first. Press 1: it contains the row's own outcome. Press 2: what that does on old data and tomorrow.</p><p>This is the commonest leak in tabular work, because the line is so natural to write. Lab 2.4 plants exactly this in the analyst's notebook.</p></aside>
 </section>
 
 <section class="slide" id="past-only" data-lo="LO2 LO4">
@@ -529,7 +529,7 @@ rate = (missed + 3 * overall) / (seen + 3)</code></pre>
     <div class="arrow frag" data-frag="cmp">→</div>
     <div class="step c-coral frag" data-frag="cmp"><b>3 · Compare</b>Months 1 to 12 must not change</div>
   </div>
-  <div class="callout warn mt frag"><b>The tempting line fails it.</b> The honest version passes on all three features.</div>
+  <div class="callout warn mt frag"><b>The tempting line fails.</b> The honest version passes on all three features.</div>
   <aside class="notes"><p>Press 1: rewrite the future. Press 2: compare the past. Before press 3, ask which of the two versions of the rate fails. Press 3: the result.</p><p>From Lab 1.4. The test also cuts the last months off. It is cheap to write for any feature built from other rows, and it is the evidence the capstone rubric asks for under "leakage audit".</p></aside>
 </section>
 
@@ -559,7 +559,7 @@ rate = (missed + 3 * overall) / (seen + 3)</code></pre>
     <tr class="hl frag"><td><code>prior_no_show_rate</code> as a percentage</td><td class="num">100%</td><td class="num">0.247</td><td class="num">100%</td></tr>
   </table>
   <div class="callout tip mt frag"><dfn>Train-serve skew</dfn>: one feature computed two ways, in training and in serving. Fix: one shared implementation, and a parity test on real requests before release and monthly.</div>
-  <aside class="notes"><p>The row computed with the training code shows first. Before each press, ask what the second implementation will do to the scores. Press 1: lead days counted another way. Press 2: the rate sent as a percentage. Press 3: the name of the bug and its fix.</p><p>From Lab 1.4, task 6, on months 17 to 20 with a logistic model fitted on months 1 to 16. The first skew is harmless this time; the second calls every patient. Validation used the training code on both sides, so it shows neither: the loss appears only in use. The fitted pipeline of session 3 is the simplest single implementation; features computed outside it (history, calendar) need a shared function and the parity test.</p></aside>
+  <aside class="notes"><p>The row computed with the training code shows first. Before each press, ask how far the scores will move. Press 1: lead days counted another way. Press 2: the rate sent as a percentage. Press 3: the name of the bug and its fix.</p><p>From Lab 1.4, task 6, on months 17 to 20 with a logistic model fitted on months 1 to 16. The first skew is harmless this time; the second calls every patient. Validation used the training code on both sides, so it shows neither: the loss appears only in use. The fitted pipeline of session 3 is the simplest single implementation; features computed outside it (history, calendar) need a shared function and the parity test.</p></aside>
 </section>
 
 <section class="slide" id="check-history" data-lo="LO4">
