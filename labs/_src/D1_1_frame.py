@@ -207,7 +207,7 @@ U.save("D1_1_framing.md", "# No-show model: framing sheet\n\n"
 # The no-show question is one kind of task. The clinics ask others. The kind of task follows from what the
 # decision needs: a yes or no per row (**classification**), a number per row (**regression**), an order of rows
 # for a desk with limited capacity (**ranking**), or groups found without any outcome column (**no label**:
-# grouping, taught in DS-203).
+# clustering, taught in DS-203).
 #
 # ✏️ **Exercise** · Return, for each question below, one of `"classification"`, `"regression"`, `"ranking"`,
 # `"no label"`.

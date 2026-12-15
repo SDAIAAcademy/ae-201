@@ -125,10 +125,10 @@
     <tr><td>A yes or no per row</td><td>Classification</td><td>Send an automatic text to this patient?</td></tr>
     <tr><td>A number per row</td><td>Regression</td><td>How many minutes will this patient wait?</td></tr>
     <tr class="hl"><td>An order, under a capacity</td><td>Ranking</td><td>Whom does the desk call first, with 200 calls?</td></tr>
-    <tr><td>Groups, with no outcome column</td><td>No label</td><td>Which patients behave alike?</td></tr>
+    <tr><td>Groups, with no outcome column</td><td>Clustering (no label)</td><td>Which patients behave alike?</td></tr>
   </table>
   <p class="lead mt">The no-show model predicts a class and is used as a ranking: the desk calls a quarter.</p>
-  <aside class="notes"><p>Lab 1.1, task 6 asks the four questions. The waiting time is a post-visit column, forbidden as a feature of the no-show model, and a proper target for a waiting-time model: what a column may be depends on the task. Grouping without labels is taught in DS-203. The kind of task also fixes the score: a ranking is scored at the top of the list, which is why Day 1 scores rankings.</p></aside>
+  <aside class="notes"><p>Lab 1.1, task 6 asks the four questions. The waiting time is a post-visit column, forbidden as a feature of the no-show model, and a proper target for a waiting-time model: what a column may be depends on the task. Clustering, grouping without a label, is taught in DS-203; a number per future period (next month's visits) is a forecast, taught in DS-304 with the same MAE and MAPE. The kind of task also fixes the score: a ranking is scored at the top of the list, which is why Day 1 scores rankings.</p></aside>
 </section>
 
 <section class="slide" id="mae-mape" data-lo="LO1 LO3">
@@ -137,7 +137,7 @@
   <table class="t small">
     <tr><th>Appointment</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th></tr>
     <tr><td>Actual wait, minutes</td><td class="num">12</td><td class="num">25</td><td class="num">3</td><td class="num">40</td><td class="num">18</td></tr>
-    <tr><td>Miss against the median, 19</td><td class="num">7</td><td class="num">6</td><td class="num">16</td><td class="num">21</td><td class="num">1</td></tr>
+    <tr><td>Miss against the clinic's median, 19</td><td class="num">7</td><td class="num">6</td><td class="num">16</td><td class="num">21</td><td class="num">1</td></tr>
     <tr class="hl"><td>Miss as a share of actual</td><td class="num">58%</td><td class="num">24%</td><td class="num">533%</td><td class="num">53%</td><td class="num">6%</td></tr>
   </table>
   <p class="lead mt">MAE = 51 / 5 = 10.2 minutes. MAPE = 135%, or 35% without appointment 3.</p>
@@ -307,7 +307,7 @@
   <h2>Each preparation learns something from the data</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Impute</h4><p class="small mb0">Fill a missing number with the median, add a 0/1 flag. <b>Learns:</b> the median.</p></div>
-    <div class="card c-cyan"><h4>Encode</h4><p class="small mb0">One 0/1 column per category; rare values share one. <b>Learns:</b> the categories.</p></div>
+    <div class="card c-cyan"><h4>Encode</h4><p class="small mb0">One-hot: one 0/1 column per category; rare values share one. <b>Learns:</b> the categories.</p></div>
     <div class="card c-coral"><h4>Scale</h4><p class="small mb0">Subtract the mean, divide by the spread. <b>Learns:</b> the mean and the spread.</p></div>
   </div>
   <div class="callout note mt"><b>Trees do not need scaling.</b> Linear models with a penalty do (Day 2).</div>
@@ -319,12 +319,13 @@
   <h2>216 districts need more care than four booking channels</h2>
   <table class="t small">
     <tr><th>Option</th><th>What it does</th><th>Risk</th></tr>
-    <tr><td>One column per value</td><td>216 columns, most almost empty</td><td>Noise</td></tr>
+    <tr><td>Integer codes</td><td>Each district becomes a number from 1 to 216</td><td>Invents an order and distances</td></tr>
+    <tr><td>One-hot, every value</td><td>216 columns, most almost empty</td><td>Noise</td></tr>
     <tr class="hl"><td>Group rare values</td><td>Values seen under 150 times share one column</td><td>Loses detail in small districts</td></tr>
     <tr><td>Target encoding</td><td>Each district becomes its training no-show rate</td><td>Leaks unless fitted inside each fold</td></tr>
   </table>
   <p class="lead mt">The course groups. After it, 90 columns reach the model in fold 1.</p>
-  <aside class="notes"><p>90 columns is from Lab 1.3. Target encoding is the stretch item of that lab: scikit-learn's TargetEncoder cross-fits internally, and it must still sit inside the pipeline.</p></aside>
+  <aside class="notes"><p>Integer (ordinal) codes suit categories with a real order, such as a pain score from 1 to 5. For a nominal column such as the district, a linear model reads district 200 as "more" than district 20, and a tree splits on an order the alphabet happened to give. One-hot encoding adds no order. 90 columns is from Lab 1.3. Target encoding is the stretch item of that lab: scikit-learn's TargetEncoder cross-fits internally, and it must still sit inside the pipeline.</p></aside>
 </section>
 
 <section class="slide" id="serving-shape" data-lo="LO2">
