@@ -195,7 +195,8 @@ def review() -> dict:
     return {
         "rows": "Same-day bookings are in, and billed_sar and waiting_minutes are recorded after the visit: keep only "
                 "rows and columns that exist the evening before.",
-        "split": "A random split mixes months and patients: split by time, with each patient's rows on one side.",
+        "split": "A random split mixes the months: split by time, because the model will score months after the ones "
+                 "it learnt from.",
         "preparation": "Scaling and SMOTE run on all rows before the split, so validation rows are partly synthetic "
                        "copies of training rows: fit preparation inside the pipeline, on training rows only.",
         "tuning": "The grid is chosen on the same rows that report the score: tune on inner folds, report on rows "
