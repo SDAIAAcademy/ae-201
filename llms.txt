@@ -1,20 +1,20 @@
 # Machine Learning Foundations and Model Evaluation
 
-> Build a tabular prediction model and evaluate it the way it will be used: the task and its framing, a baseline, a pipeline, honest validation, labels you can trust, a threshold from costs, and a comparison with an interval. SDAIA Academy course AE-201, version 2027.4.0, in English.
+> Build a tabular prediction model and evaluate it the way it will be used: the task and its framing, a baseline, a pipeline, honest validation, labels you can trust, a threshold from costs, and a comparison with an interval. SDAIA Academy course AE-201, version 2027.4.1, in English.
 
 Each slide is a heading such as "#### [day1#slide-id] Title": cite slides by that id, and each citation is a link (slides/day1.html#slide-id). These files are what a trainee sees: no speaker notes and no answer keys.
 
 ## Course
 
 - [Course page](https://sdaiaacademy.github.io/ae-201/index.md): overview, outcomes, schedule and labs; the page itself is https://sdaiaacademy.github.io/ae-201/index.html
-- [The whole course](https://sdaiaacademy.github.io/ae-201/llms-full.txt): every unit, session and slide in one file, about 23,758 tokens
+- [The whole course](https://sdaiaacademy.github.io/ae-201/llms-full.txt): every unit, session and slide in one file, about 23,757 tokens
 - [Practice questions](https://sdaiaacademy.github.io/ae-201/practice.html): questions to check yourself, with feedback after each answer
 
 ## Slides
 
 - [Day 1: Frame and prepare](https://sdaiaacademy.github.io/ae-201/slides/day1.md): From a desk's question to a table a model can learn from, without reading the future; sessions: Frame the decision, then the task, Baselines before models, Features in a pipeline, Time, history and one implementation; page: https://sdaiaacademy.github.io/ae-201/slides/day1.html; about 5,958 tokens
 - [Day 2: Models and validation](https://sdaiaacademy.github.io/ae-201/slides/day2.md): Two model families, a search that does not fool you, three ways to validate, and three leaks to find; sessions: Linear models and regularisation, Boosted trees and an honest search, The validation scheme decides the score, Hunting leakage; page: https://sdaiaacademy.github.io/ae-201/slides/day2.html; about 5,261 tokens
-- [Day 3: Metrics, errors and labels](https://sdaiaacademy.github.io/ae-201/slides/day3.md): Scores that match the decision, probabilities that mean what they say, where the model fails, and whether the labels can be trusted; sessions: Metrics that match the decision, Calibration by bands and thresholds, Errors by slice, and one fix, Labels you can trust; page: https://sdaiaacademy.github.io/ae-201/slides/day3.html; about 5,344 tokens
+- [Day 3: Metrics, errors and labels](https://sdaiaacademy.github.io/ae-201/slides/day3.md): Scores that match the decision, probabilities that mean what they say, where the model fails, and whether the labels can be trusted; sessions: Metrics that match the decision, Calibration by bands and thresholds, Errors by slice, and one fix, Labels you can trust; page: https://sdaiaacademy.github.io/ae-201/slides/day3.html; about 5,343 tokens
 - [Day 4: Compare, adopt and report](https://sdaiaacademy.github.io/ae-201/slides/day4.md): A difference with an interval, challengers on equal terms, a comparison in use, and results anyone can re-run; sessions: Is the challenger better, Automated and pretrained challengers, Champion and challenger in use, Reproduce, review and a model card; page: https://sdaiaacademy.github.io/ae-201/slides/day4.html; about 5,004 tokens
 - [Capstone: Capstone: a prediction project and its defence](https://sdaiaacademy.github.io/ae-201/slides/capstone.md): Each participant defends a tabular prediction repository: eight minutes to present, four to answer, including one re-run the assessor chooses; page: https://sdaiaacademy.github.io/ae-201/slides/capstone.html; about 1,394 tokens
 
@@ -39,9 +39,9 @@ Each slide is a heading such as "#### [day1#slide-id] Title": cite slides by tha
 
 ## Context files
 
-- [context/course.md](https://sdaiaacademy.github.io/ae-201/context/course.md): the whole course, for an assistant that takes a file, about 23,758 tokens
+- [context/course.md](https://sdaiaacademy.github.io/ae-201/context/course.md): the whole course, for an assistant that takes a file, about 23,757 tokens
 - [context/day1.md](https://sdaiaacademy.github.io/ae-201/context/day1.md): Day 1, about 5,958 tokens
 - [context/day2.md](https://sdaiaacademy.github.io/ae-201/context/day2.md): Day 2, about 5,261 tokens
-- [context/day3.md](https://sdaiaacademy.github.io/ae-201/context/day3.md): Day 3, about 5,344 tokens
+- [context/day3.md](https://sdaiaacademy.github.io/ae-201/context/day3.md): Day 3, about 5,343 tokens
 - [context/day4.md](https://sdaiaacademy.github.io/ae-201/context/day4.md): Day 4, about 5,004 tokens
 - [context/capstone.md](https://sdaiaacademy.github.io/ae-201/context/capstone.md): Capstone, about 1,394 tokens

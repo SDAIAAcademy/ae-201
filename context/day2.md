@@ -1,7 +1,7 @@
 ---
 course: "Machine Learning Foundations and Model Evaluation"
 code: "AE-201"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day2"
 day: 2
 language: "en"

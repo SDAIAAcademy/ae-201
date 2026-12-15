@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.0.6",
   "build": {
-    "at": "2026-12-15T11:44:21Z",
-    "version": "2027.4.0",
-    "commit": "62c6381"
+    "at": "2026-12-15T15:00:47Z",
+    "version": "2027.4.1",
+    "commit": "6b2bace"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ae-201",
     "code": "AE-201",
-    "version": "2027.4.0",
+    "version": "2027.4.1",
     "title": "Machine Learning Foundations and Model Evaluation",
     "tagline": "Build a tabular prediction model and evaluate it the way it will be used: the task and its framing, a baseline, a pipeline, honest validation, labels you can trust, a threshold from costs, and a comparison with an interval",
     "description": "Participants build and evaluate a tabular prediction model the way it will be used. The course serves both the AI Engineering and the Data Science badges. On synthetic appointment data from a fictional clinic network they frame the prediction and choose the kind of task, prepare features inside one pipeline used for training and serving, set a baseline, move to regularised linear models and boosted trees tuned without fooling themselves, choose a validation scheme that matches time and patient grouping, find and remove planted leakage, pick metrics and a threshold from the cost of each error, analyse errors by slice, test whether the labels can be trusted, and compare models, including automated and pretrained challengers, with an interval rather than a single score, before and after a model is in use. Every result is reproduced from a script with a fixed seed and each version gets a model card.",

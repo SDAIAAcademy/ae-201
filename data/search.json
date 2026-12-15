@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.0.6",
   "build": {
-    "at": "2026-12-15T11:44:21Z",
-    "version": "2027.4.0",
-    "commit": "62c6381"
+    "at": "2026-12-15T15:00:47Z",
+    "version": "2027.4.1",
+    "commit": "6b2bace"
   },
   "lang": "en",
   "dir": "ltr",
@@ -1095,7 +1095,7 @@
       "n": 25,
       "session": 3,
       "title": "An average of 0.737 says nothing about any one clinic",
-      "text": "One number for everyone An average of 0.737 says nothing about any one clinic A model can be excellent for most and useless for a few Error analysis by slice breaks the score down by groups that matter At the operating point Threshold 0.267: 42.5% of no-shows get a call; 13.6% of attending patients a needless one. Two averages too.",
+      "text": "Recall from FN-105 An average of 0.737 says nothing about any one clinic A model can be excellent for most and useless for a few Error analysis by slice breaks the score down by groups that matter At the operating point Threshold 0.267: 42.5% of no-shows get a call; 13.6% of attending patients a needless one. Two averages too.",
       "href": "../slides/day3.html#average-hides"
     },
     {

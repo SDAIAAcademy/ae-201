@@ -1,7 +1,7 @@
 ---
 course: "Machine Learning Foundations and Model Evaluation"
 code: "AE-201"
-version: "2027.4.0"
+version: "2027.4.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-201/index.html"
@@ -229,4 +229,4 @@ A tabular prediction project on one of three supplied synthetic datasets or an a
 
 SDAIA Academy · AI Engineering Track · Machine Learning Foundations and Model Evaluation
 
-Course version 2027.4.0 · engine 1.0.5 · built 2026-12-15 · commit 62c6381
+Course version 2027.4.1 · engine 1.0.6 · built 2026-12-15 · commit 6b2bace

@@ -1,7 +1,7 @@
 ---
 course: "Machine Learning Foundations and Model Evaluation"
 code: "AE-201"
-version: "2027.4.0"
+version: "2027.4.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -1429,7 +1429,7 @@ Draw a calibration plot, calibrate the boosted model that was trained with class
 
 #### [day3#average-hides] An average of 0.737 says nothing about any one clinic
 
-*One number for everyone*
+*Recall from FN-105*
 
 - A model can be excellent for most and useless for a few
 - **Error analysis by slice** breaks the score down by groups that matter
