@@ -90,7 +90,7 @@
     "assessment": 1,
     "capstone": 6
   },
-  "terms": ["feature", "label|target", "fold|k-fold", "validation set", "test set", "decision tree|tree", "precision", "recall", "leakage", "classification", "regression", "mean absolute error|MAE", "baseline", "ROC AUC|AUC", "average precision", "base rate", "95% interval|interval", "impute|imputing|imputed|imputation", "one-hot encoding|one-hot|one-hot encoder", "target encoding", "pipeline", "calendar features|calendar feature", "history feature|history features", "train-serve skew", "logistic regression", "overfitting|overfit|overfits", "underfitting|underfit|underfits", "regularisation|regularised", "log loss", "bias", "variance", "boosting|boosted", "extrapolation", "nested validation|nested cross-validation", "grouped split|grouped", "time-ordered split|time-ordered", "repeated k-fold", "target leakage", "train-test contamination", "threshold", "confusion matrix|confusion matrices", "f1", "precision-recall curve", "release gate", "calibrated|calibration", "class weights|class weight", "brier score", "slice|slices", "Cohen's kappa|kappa", "noise ceiling", "challenger|challengers", "bootstrap|paired bootstrap", "minimum effect", "pretrained model|pretrained models", "champion|champions", "mirrored run|mirrored", "hold-back|hold-backs", "lock file|lock files", "model card|model cards"],
+  "terms": ["feature", "label|target", "cross-validation", "fold|k-fold", "validation set", "test set", "decision tree|tree", "precision", "recall", "leakage", "classification", "regression", "mean absolute error|MAE", "baseline", "ROC AUC|AUC", "average precision", "base rate", "95% interval|interval", "impute|imputing|imputed|imputation", "one-hot encoding|one-hot|one-hot encoder", "target encoding", "pipeline", "calendar features|calendar feature", "history feature|history features", "train-serve skew", "logistic regression", "overfitting|overfit|overfits", "underfitting|underfit|underfits", "regularisation|regularised", "log loss", "bias", "variance", "boosting|boosted", "random forest|random forests", "extrapolation", "nested validation|nested cross-validation", "grouped split|grouped", "time-ordered split|time-ordered", "repeated k-fold", "target leakage", "train-test contamination", "threshold", "confusion matrix|confusion matrices", "F1", "precision-recall curve", "release gate", "calibrated|calibration", "class weights|class weight", "brier score", "slice|slices", "Cohen's kappa|kappa", "noise ceiling", "challenger|challengers", "bootstrap|paired bootstrap", "minimum effect", "pretrained model|pretrained models", "champion|champions", "mirrored run|mirrored", "hold-back|hold-backs", "lock file|lock files", "model card|model cards"],
   "unit": "day",
   "days": [
     {
@@ -504,7 +504,7 @@
             ],
             "stretch": "Precision in the daily top twenty"
           },
-          "summary": "The four counts, precision, recall and class F1, curves under imbalance, a recall floor and a per-class release gate."
+          "summary": "From the four counts to class F1, curves under imbalance, a recall floor and a per-class release gate."
         },
         {
           "title": "Calibration by bands and thresholds",

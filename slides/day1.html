@@ -35,8 +35,8 @@
   <div class="kicker">Refresher</div>
   <h2>What this course assumes you know</h2>
   <ul class="bullets">
-    <li class="frag">A <dfn>feature</dfn> is a column the model reads; the <dfn data-term="label|target">label</dfn>, or target, is what it learns to predict.</li>
-    <li class="frag">Held-out rows score a model: <dfn data-term="fold|k-fold">folds</dfn> take turns as the <dfn>validation set</dfn>, to choose; the <dfn>test set</dfn> reports once.</li>
+    <li class="frag">A <dfn>feature</dfn> is a column the model reads; the <dfn data-term="label|target">label</dfn>, or target, is what it predicts.</li>
+    <li class="frag">Held-out rows score a model: in <dfn>cross-validation</dfn>, <dfn data-term="fold|k-fold">folds</dfn> take turns as the <dfn>validation set</dfn>, to choose; the <dfn>test set</dfn> reports once.</li>
     <li class="frag">A <b>linear model</b> adds weighted columns; a <dfn data-term="decision tree|tree">decision tree</dfn> splits rows by yes-or-no questions.</li>
     <li class="frag"><dfn>Precision</dfn>: the share of flagged rows that are positive. <dfn>Recall</dfn>: the share of positives flagged.</li>
     <li class="frag"><dfn>Leakage</dfn>: the model trains on what it will not have in use, so its score promises too much.</li>
@@ -135,12 +135,12 @@
   <table class="t small">
     <tr><th>The decision needs</th><th>Task</th><th>At the clinics</th></tr>
     <tr><td>A yes or no per row</td><td><dfn>Classification</dfn></td><td>Text this patient automatically?</td></tr>
-    <tr class="frag"><td>A number per row</td><td><dfn>Regression</dfn></td><td>How many minutes will this patient wait?</td></tr>
-    <tr class="hl frag"><td>An order, under a capacity</td><td>Ranking</td><td>Whom to call first, with 200 calls?</td></tr>
-    <tr class="frag"><td>Groups, with no outcome column</td><td>Clustering (no label)</td><td>Which patients behave alike?</td></tr>
+    <tr><td>A number per row</td><td class="frag" data-frag="r"><dfn>Regression</dfn></td><td class="frag" data-frag="r">How many minutes will this patient wait?</td></tr>
+    <tr class="hl"><td>An order, under a capacity</td><td class="frag" data-frag="o">Ranking</td><td class="frag" data-frag="o">Whom to call first, with 200 calls?</td></tr>
+    <tr><td>Groups, with no outcome column</td><td class="frag" data-frag="c">Clustering (no label)</td><td class="frag" data-frag="c">Which patients behave alike?</td></tr>
   </table>
   <p class="lead mt frag">The no-show model predicts a class, used as a ranking.</p>
-  <aside class="notes"><p>The first row shows: a yes or no per row is classification. Before each press, read the need in the first column and ask the room for the kind of task. Press 1: a number, regression. Press 2: an order under a capacity, ranking. Press 3: groups with no outcome, clustering. Press 4: what the no-show model is.</p><p>Lab 1.1, task 6 asks the four questions. The waiting time is a post-visit column, forbidden as a feature of the no-show model, and a proper target for a waiting-time model: what a column may be depends on the task. Clustering, grouping without a label, is taught in DS-203; a number per future period (next month's visits) is a forecast, taught in DS-304 with the same MAE and MAPE. The kind of task also fixes the score: a ranking is scored at the top of the list, which is why Day 1 scores rankings.</p></aside>
+  <aside class="notes"><p>The first row and the other three needs show: a yes or no per row is classification. Before each press, read the next need and ask the room for the kind of task. Press 1: a number, regression. Press 2: an order under a capacity, ranking. Press 3: groups with no outcome, clustering. Press 4: what the no-show model is.</p><p>Lab 1.1, task 6 asks the four questions. The waiting time is a post-visit column, forbidden as a feature of the no-show model, and a proper target for a waiting-time model: what a column may be depends on the task. Clustering, grouping without a label, is taught in DS-203; a number per future period (next month's visits) is a forecast, taught in DS-304 with the same MAE and MAPE. The kind of task also fixes the score: a ranking is scored at the top of the list, which is why Day 1 scores rankings.</p></aside>
 </section>
 
 <section class="slide" id="mae-mape" data-lo="LO1 LO3">
@@ -188,7 +188,7 @@
     <div class="stat center"><div class="big">80.5%</div><div class="lbl">accuracy (share right) of "comes" for every appointment, months 17 to 20</div></div>
     <div class="stat center"><div class="big">0%</div><div class="lbl">of no-shows found: the desk gets an empty list</div></div>
   </div>
-  <p class="lead mt-s frag">A rule that learns nothing gives the <dfn>baseline</dfn>: the score every model must beat.</p>
+  <p class="lead mt-s frag">The score every new model must beat, first from a simple rule, is the <dfn>baseline</dfn>.</p>
   <div class="callout warn frag"><b>What goes wrong.</b> Accuracy rewards the common class; the decision is about the rare one.</div>
   <aside class="notes"><p>Both numbers show first. Press 1: the name for that floor, the baseline. Press 2: why accuracy misleads here.</p><p>A baseline says whether the problem is easy, hard or solved, and it is the first line of every results table. Story: a team reports 80% accuracy to a medical director; the majority class is 80.5%. From Lab 1.2: the holdout's no-show rate is 19.5%. This session adds a second baseline, a rule, and scores that suit a rare outcome.</p></aside>
 </section>
@@ -237,7 +237,7 @@
 
 <section class="slide" id="capacity-and-saving" data-lo="LO3 LO5">
   <div class="kicker">Scoring a decision</div>
-  <h2>The card ranks better than chance, and its calls still lose money</h2>
+  <h2>Scoring the card as a call list</h2>
   <table class="t small">
     <tr><th>Call list for months 17 to 20</th><th class="num">Average precision</th><th class="num">No-shows reached</th><th class="num">Calls that hit</th><th class="num">Saving per 1,000</th></tr>
     <tr><td>Call nobody</td><td class="num">0.195</td><td class="num">0%</td><td class="num"></td><td class="num">SAR 0</td></tr>
@@ -534,19 +534,20 @@ rate = (missed + 3 * overall) / (seen + 3)</code></pre>
 </section>
 
 <section class="slide" id="history-gain" data-lo="LO2 LO3">
-  <div class="kicker">What the features are worth</div>
-  <h2>Three history columns lift every fold</h2>
+  <div class="kicker">History, measured</div>
+  <h2>What do three history columns add?</h2>
   <div class="cols cols-2 mid">
     <div class="bars">
       <div class="row"><span>Booking columns only</span><div class="bar c-navy" style="--w:52%"></div><span class="val">0.262</span></div>
-      <div class="row frag"><span>With history</span><div class="bar c-teal" style="--w:77%"></div><span class="val">0.386</span></div>
+      <div class="row frag" data-frag="h"><span>With history</span><div class="bar c-teal" style="--w:77%"></div><span class="val">0.386</span></div>
     </div>
     <ul class="bullets">
       <li>Mean average precision, five folds, same model</li>
+      <li class="frag" data-frag="h">Higher in every fold</li>
       <li class="frag">24% of rows are first appointments: no history</li>
     </ul>
   </div>
-  <aside class="notes"><p>The score without history shows first. Press 1: with the three history columns. Press 2: the rows they cannot help.</p><p>From Lab 1.4. The gain grows from 0.079 in fold 1 to 0.154 in fold 5: later folds have longer histories to read. Better features beat a better algorithm here, which Day 2 confirms.</p></aside>
+  <aside class="notes"><p>The score without history shows first; ask what three history columns will add. Press 1: with them, higher in every fold. Press 2: the rows they cannot help.</p><p>From Lab 1.4. The gain grows from 0.079 in fold 1 to 0.154 in fold 5: later folds have longer histories to read. Better features beat a better algorithm here, which Day 2 confirms.</p></aside>
 </section>
 
 <section class="slide" id="train-serve-skew" data-lo="LO2">
@@ -558,7 +559,7 @@ rate = (missed + 3 * overall) / (seen + 3)</code></pre>
     <tr class="frag"><td><code>lead_days</code> as whole 24-hour periods</td><td class="num">48%</td><td class="num">0.438</td><td class="num">17%</td></tr>
     <tr class="hl frag"><td><code>prior_no_show_rate</code> as a percentage</td><td class="num">100%</td><td class="num">0.247</td><td class="num">100%</td></tr>
   </table>
-  <div class="callout tip mt frag"><dfn>Train-serve skew</dfn>: one feature computed two ways, in training and in serving. Fix: one shared implementation, and a parity test on real requests before release and monthly.</div>
+  <div class="callout tip mt frag"><dfn>Train-serve skew</dfn>: one feature computed two ways, in training and in serving. Fix: one shared implementation, and a parity test (same values from both) on real requests before release and monthly.</div>
   <aside class="notes"><p>The row computed with the training code shows first. Before each press, ask how far the scores will move. Press 1: lead days counted another way. Press 2: the rate sent as a percentage. Press 3: the name of the bug and its fix.</p><p>From Lab 1.4, task 6, on months 17 to 20 with a logistic model fitted on months 1 to 16. The first skew is harmless this time; the second calls every patient. Validation used the training code on both sides, so it shows neither: the loss appears only in use. The fitted pipeline of session 3 is the simplest single implementation; features computed outside it (history, calendar) need a shared function and the parity test.</p></aside>
 </section>
 

@@ -39,27 +39,21 @@
 
 <section class="slide" id="four-counts" data-lo="LO5">
   <div class="kicker">From a ranking to a list</div>
-  <h2>Cut the probabilities, and every appointment lands in one of four counts</h2>
-  <p class="lead">A <dfn>threshold</dfn> turns a probability into a flag: flag the appointment when its probability is at or above it.</p>
-  <table class="t mt-s frag">
-    <tr><th>Threshold 0.5</th><th class="num">Flagged</th><th class="num">Not flagged</th></tr>
-    <tr><td>No-show</td><td class="num"><b>243</b> true positives</td><td class="num"><b>1,512</b> false negatives</td></tr>
-    <tr><td>Came</td><td class="num"><b>122</b> false positives</td><td class="num"><b>7,111</b> true negatives</td></tr>
-  </table>
-  <p class="small mt-s frag">This table of counts is a <dfn data-term="confusion matrix|confusion matrices">confusion matrix</dfn>: one row per true class, one column per prediction.</p>
-  <aside class="notes"><p>The threshold shows first; ask what the desk's list looks like at 0.5 when one appointment in five is missed. Press 1: the four counts. Press 2: their name.</p><p>From Lab 3.1: 8,988 appointments of months 17 to 20, boosted model. A false negative is an empty slot; a false positive, a needless call. Accuracy is (243 + 7,111) / 8,988 = 81.8%, against 80.5% for flagging nobody. At 0.5 the list is pure and tiny: two calls in three hit, and six no-shows in seven are never called.</p></aside>
-</section>
-
-<section class="slide" id="two-ratios" data-lo="LO5">
-  <div class="kicker">Reading the counts</div>
-  <h2>Two ratios read the four counts, and one number joins them</h2>
-  <p class="small muted">At 0.5: 365 flagged, 243 of them no-shows; 1,755 no-shows in all.</p>
-  <ul class="bullets mt-s">
-    <li class="frag">Precision 243 / 365 = <b>0.666</b>; recall 243 / 1,755 = <b>0.138</b></li>
-    <li class="frag"><dfn>F1</dfn>, their harmonic mean: 2 × 0.666 × 0.138 / 0.804 = <b>0.229</b></li>
-    <li class="frag">With several classes, each class gets its own F1 from its own row and column</li>
-  </ul>
-  <aside class="notes"><p>Before press 1, ask the room to compute both ratios from the line at the top. Press 1: the two ratios. Press 2: F1. Press 3: F1 per class.</p><p>If someone hesitates, the usual slip is swapping the denominators: precision divides by what you flagged (365), recall by what was there to find (1,755). F1 treats the two errors as equally bad, which is rarely what a decision needs; the release gate later in the session applies a floor class by class. The rest of the session: thresholds, the two curves under imbalance, a recall floor and the desk's capacity.</p></aside>
+  <h2>The four counts and the two ratios, on the desk's no-shows</h2>
+  <div class="callout recap"><b>Recap.</b> A <dfn>threshold</dfn> turns a probability into a flag; flags against outcomes give four counts, the <dfn data-term="confusion matrix|confusion matrices">confusion matrix</dfn>.</div>
+  <div class="cols cols-2 mid mt-s">
+    <table class="t">
+      <tr><th>Threshold 0.5</th><th class="num">Flagged</th><th class="num">Not flagged</th></tr>
+      <tr><td>No-show</td><td class="num"><b>243</b> true positives</td><td class="num"><b>1,512</b> false negatives</td></tr>
+      <tr><td>Came</td><td class="num"><b>122</b> false positives</td><td class="num"><b>7,111</b> true negatives</td></tr>
+    </table>
+    <ul class="bullets">
+      <li class="frag">Precision 243 / 365 = <b>0.666</b>; recall 243 / 1,755 = <b>0.138</b></li>
+      <li class="frag"><dfn>F1</dfn>, their harmonic mean: 2 × 0.666 × 0.138 / 0.804 = <b>0.229</b></li>
+      <li class="frag">With several classes, each class gets its own F1 from its own row and column</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Two minutes: the recap and the two ratios refresh; depth is in FN-105. Before press 1, ask the room for both ratios, read off the table. Press 1: the two ratios. Press 2: F1, this session's own. Press 3: F1 per class.</p><p>From Lab 3.1: 8,988 appointments of months 17 to 20, boosted model; flagged means a probability at or above the threshold. A false negative is an empty slot; a false positive, a needless call. Accuracy is (243 + 7,111) / 8,988 = 81.8%, against 80.5% for flagging nobody. If someone hesitates, the usual slip is swapping the denominators: precision divides by what you flagged (365), recall by what was there to find (1,755). F1 treats the two errors as equally bad, which is rarely what a decision needs; the release gate later in the session applies a floor class by class. At 0.5 the list is pure and tiny: two calls in three hit, and six no-shows in seven are never called. The rest of the session: thresholds, the two curves under imbalance, a recall floor and the desk's capacity.</p></aside>
 </section>
 
 <section class="slide" id="threshold-trade" data-lo="LO5">
@@ -72,7 +66,7 @@
     <tr class="frag"><td class="num">0.50</td><td class="num">4.1%</td><td class="num">0.666</td><td class="num">0.138</td><td class="num">0.229</td></tr>
   </table>
   <div class="callout note mt frag"><b>0.5 is not a natural threshold.</b> With a no-show rate of 19.5%, the library default flags 4% of patients.</div>
-  <aside class="notes"><p>The lowest threshold shows first. Press 1: 0.30. Press 2: 0.50, the slide before. Press 3: why 0.5 is no default.</p><p>From Lab 3.1. One model, three operating points, three stories. "Precision 67%" without the threshold and the recall reports nothing. F1 is highest at 0.15, where the desk would call 45% of patients: twice what it can.</p></aside>
+  <aside class="notes"><p>The lowest threshold shows first. Press 1: 0.30. Press 2: 0.50, the table before. Press 3: why 0.5 is no default.</p><p>From Lab 3.1. One model, three operating points, three stories. "Precision 67%" without the threshold and the recall reports nothing. F1 is highest at 0.15, where the desk would call 45% of patients: twice what it can.</p></aside>
 </section>
 
 <section class="slide" id="two-curves" data-lo="LO5">
@@ -116,7 +110,7 @@
 
 <section class="slide" id="capacity-point" data-lo="LO5">
   <div class="kicker">The desk's point on the curve</div>
-  <h2>At the desk's capacity, the calls now pay</h2>
+  <h2>The model's top quarter, called</h2>
   <div class="cols cols-2 mid">
     <table class="t small">
       <tr><th>Calling the top quarter</th><th class="num">Calls that hit</th><th class="num">No-shows reached</th><th class="num">Saving per 1,000</th></tr>
@@ -125,7 +119,7 @@
     </table>
     <ul class="bullets">
       <li class="frag">The top quarter: every probability from 0.225 up</li>
-      <li class="frag">A call pays above a hit rate of 26.7%; the list reaches 38.8%</li>
+      <li class="frag">A call pays above a hit rate of 26.7%; the list reaches 38.8%: the calls now pay</li>
     </ul>
   </div>
   <aside class="notes"><p>The rule card of Day 1 shows first. Press 1: the boosted model. Press 2: where the quarter starts. Press 3: the bar it clears.</p><p>From Lab 3.1, months 17 to 20. This is the moment the bar set on Day 1 is cleared. The logistic model's curve is almost the same: 0.439 against 0.442 average precision. The saving is against calling nobody, with the desk's own cost table.</p></aside>
@@ -171,19 +165,19 @@
 
 <section class="slide" id="calibration-table" data-lo="LO5">
   <div class="kicker">The bands, as a table</div>
-  <h2>The boosted model's probabilities are close to what happened</h2>
+  <h2>Predicted and observed, band by band</h2>
   <table class="t small">
     <tr><th>Band of patients, by risk</th><th class="num">1</th><th class="num">3</th><th class="num">5</th><th class="num">7</th><th class="num">8</th><th class="num">9</th><th class="num">10</th></tr>
     <tr><td>Mean predicted</td><td class="num">0.046</td><td class="num">0.087</td><td class="num">0.126</td><td class="num">0.179</td><td class="num">0.226</td><td class="num">0.311</td><td class="num">0.497</td></tr>
     <tr class="frag"><td>Observed no-show rate</td><td class="num">0.036</td><td class="num">0.089</td><td class="num">0.164</td><td class="num">0.215</td><td class="num">0.234</td><td class="num">0.306</td><td class="num">0.544</td></tr>
   </table>
-  <p class="lead mt frag">Slightly low in the middle: mean prediction 0.179, observed 0.195. The rate rose after the training months.</p>
+  <p class="lead mt frag">Close to what happened, slightly low in the middle: mean prediction 0.179, observed 0.195. The rate rose after the training months.</p>
   <aside class="notes"><p>The predictions show first. Press 1: what happened. Press 2: where they part, and why.</p><p>From Lab 3.2, months 17 to 20, about 900 rows per band. On the plot, a calibrated model lies on the diagonal. A boosted model trained on log loss without class weights is usually calibrated on data like its training data. The gap in the middle is drift, the same change seen in Lab 2.3.</p></aside>
 </section>
 
 <section class="slide" id="class-weights" data-lo="LO5">
   <div class="kicker">A popular trick</div>
-  <h2>Weighting the rare class leaves the ranking alone and breaks the probabilities</h2>
+  <h2>What does weighting the rare class change?</h2>
   <div class="cols cols-2 mid">
     <table class="t small">
       <tr><th></th><th class="num">Boosted</th><th class="num frag" data-frag="w">With class weights</th></tr>
@@ -194,7 +188,7 @@
     </table>
     <ul class="bullets">
       <li><dfn data-term="class weights|class weight">Class weights</dfn> count each no-show more; "balanced" ones make no-shows half the world</li>
-      <li class="frag">Same order; every probability inflated. Oversampling does the same</li>
+      <li class="frag">Same ranking; every probability inflated. Oversampling (repeating no-show rows) does the same</li>
     </ul>
   </div>
   <aside class="notes"><p>The unweighted model and the trick show first. Press 1: the weighted model. Press 2: what the weights did.</p><p>From Lab 3.2. Class weights are often applied "because the data are imbalanced". With a rate of one in five there was nothing to fix, and the cost is a model whose numbers cannot enter a cost calculation until they are repaired.</p></aside>
@@ -243,12 +237,12 @@
 
 <section class="slide" id="threshold-needs-calibration" data-lo="LO5">
   <div class="kicker">The same threshold, the wrong numbers</div>
-  <h2>A cost-based threshold on uncalibrated scores calls almost everyone</h2>
+  <h2>The cost threshold on scores that are not probabilities</h2>
   <div class="cols cols-2 mid">
     <div class="stat center"><div class="big">20%</div><div class="lbl">called at 0.25 on calibrated scores: saving SAR 1,486 per 1,000</div></div>
     <div class="stat center frag"><div class="big">84%</div><div class="lbl">called at 0.25 on the weighted model as trained: a loss of SAR 1,578</div></div>
   </div>
-  <div class="callout warn mt frag"><b>What goes wrong.</b> A threshold from the cost table, applied to scores that are not probabilities.</div>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> On inflated scores the cost threshold calls almost everyone, and loses money.</div>
   <aside class="notes"><p>The calibrated cut shows first. Press 1: the same cut on the weighted model as trained. Press 2: the mistake.</p><p>From Lab 3.2. Two honest ways to operate: cut at a probability, on calibrated scores; or cut at a capacity (the top quarter), which needs only the ranking and saved SAR 1,385 on the same months. The same trap hides in a raw score before the squeeze (a logit), a vendor's "risk" column, or a model exported to another service: check the range before any threshold. Output layers and logits are AE-202's.</p></aside>
 </section>
 
@@ -286,14 +280,14 @@
 <section class="slide" id="average-hides" data-lo="LO6">
   <div class="kicker">Behind the average</div>
   <h2>An average of 0.737 says nothing about any one clinic</h2>
-  <div class="cols cols-2">
+  <div class="callout recap"><b>Recap.</b> One overall score can hide the groups a model serves worse; report errors by group, with their counts.</div>
+  <div class="cols cols-2 mt-s">
     <ul class="bullets">
-      <li>A model can be excellent for most and useless for a few</li>
       <li class="frag">A <dfn data-term="slice|slices">slice</dfn> is a group that matters: a clinic, a channel, an age band. Error analysis scores each one</li>
     </ul>
     <div class="card c-coral frag"><h4>At the operating point</h4><p class="small mb0">Threshold 0.267: 42.5% of no-shows get a call; 13.6% of attending patients a needless one. Two averages too.</p></div>
   </div>
-  <aside class="notes"><p>Press 1: the name for a group that matters, and what error analysis does with it. Press 2: the operating point is two averages too.</p><p>An overall error rate hides the groups a model serves worse, so error rates are reported by group with their counts. This session: ranking quality by slice, an interval for each small slice, and a fix checked on every slice. From Lab 3.3. Slices are chosen before looking: the units the organisation runs (clinics), the ways patients arrive (channels), and groups that deserve protection (age bands).</p></aside>
+  <aside class="notes"><p>The recap shows first, a refresher (depth in FN-105). Press 1: the name for a group that matters, and what error analysis does with it. Press 2: the operating point is two averages too.</p><p>This session adds: ranking quality by slice, an interval for each small slice, and a fix checked on every slice. From Lab 3.3. Slices are chosen before looking: the units the organisation runs (clinics), the ways patients arrive (channels), and groups that deserve protection (age bands).</p></aside>
 </section>
 
 <section class="slide" id="slice-table" data-lo="LO6">
@@ -492,7 +486,7 @@
 
 <section class="slide" id="noise-ceiling" data-lo="LO6">
   <div class="kicker">What the labels allow</div>
-  <h2>Late cancellations recorded as attended: a perfect model's precision is 0.869</h2>
+  <h2>Late cancellations recorded as attended: what can a perfect model score?</h2>
   <div class="cols cols-2 mid">
     <table class="t small">
       <tr><th>Scored against</th><th class="num">Rows</th><th class="num">ROC AUC, recorded</th><th class="num">ROC AUC, adjudicated</th></tr>

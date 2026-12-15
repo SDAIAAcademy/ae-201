@@ -179,14 +179,14 @@
 
 <section class="slide" id="equal-terms" data-lo="LO7">
   <div class="kicker">On equal terms</div>
-  <h2>On the same rows the blend is ahead by 0.007: real, and small</h2>
+  <h2>The blend and the champion on the same rows</h2>
   <table class="t">
     <tr><th>Months 17 to 20, same features</th><th class="num">Average precision</th></tr>
     <tr><td>Champion: boosted trees with the slot hour</td><td class="num">0.4465</td></tr>
     <tr><td>Automated blend</td><td class="num">0.4531</td></tr>
     <tr class="hl frag"><td>Difference, 95% paired interval</td><td class="num">+0.0066 (+0.0015 to +0.0118)</td></tr>
   </table>
-  <p class="lead mt frag">About half the gain of Lab 4.1, which did not clear SAR 150; three models to run and explain against one.</p>
+  <p class="lead mt frag">Real, and small: about half the gain of Lab 4.1, which did not clear SAR 150; three models to run and explain against one.</p>
   <aside class="notes"><p>The two scores show first. Press 1: the paired difference. Press 2: what it is worth.</p><p>From Lab 4.2: paired bootstrap of the rows of months 17 to 20, seed 201. The decision in the lab's note: not adopted now; rerun the tool at each retraining as a check that the champion is not leaving an easy gain on the table. Running the tool is cheap; adopting its blend is not.</p></aside>
 </section>
 
@@ -359,12 +359,12 @@ uv run --locked python reproduce.py --out artifacts/clean.json</code></pre>
   <table class="t small">
     <tr><th>Stage</th><th>The question</th><th>In the notebook of Lab 4.4</th></tr>
     <tr><td><b>1 · Rows</b></td><td>Rows and columns that exist at the moment?</td><td>Same-day bookings; <code>billed_sar</code></td></tr>
-    <tr class="frag"><td><b>2 · Split</b></td><td>Like the rows at use?</td><td>Random</td></tr>
-    <tr class="frag"><td><b>3 · Preparation</b></td><td>Learnt from training rows only?</td><td>Scaler and synthetic oversampling (SMOTE) before the split</td></tr>
-    <tr class="frag"><td><b>4 · Tuning</b></td><td>Chosen on rows that do not report?</td><td>Grid chosen on the test rows</td></tr>
-    <tr class="frag"><td><b>5 · Metric</b></td><td>Answers the decision?</td><td>Accuracy 0.94 on 50/50 rows</td></tr>
+    <tr><td><b>2 · Split</b></td><td>Like the rows at use?</td><td class="frag">Random</td></tr>
+    <tr><td><b>3 · Preparation</b></td><td>Learnt from training rows only?</td><td class="frag">Scaler and synthetic oversampling (SMOTE) before the split</td></tr>
+    <tr><td><b>4 · Tuning</b></td><td>Chosen on rows that do not report?</td><td class="frag">Grid chosen on the test rows</td></tr>
+    <tr><td><b>5 · Metric</b></td><td>Answers the decision?</td><td class="frag">Accuracy 0.94 on 50/50 rows</td></tr>
   </table>
-  <aside class="notes"><p>The rows stage shows first. One stage per press; before each, read its question and ask the room what to look for.</p><p>From Lab 4.4, task 3. Report the first problem at each stage and stop judging the number once the rows stage fails: no score from this notebook can be reported. SMOTE (Synthetic Minority Over-sampling Technique) before the split is a double fault: synthetic validation rows built from training rows, and a base rate that is not the clinic's. The review note goes back to the author stage by stage, about the pipeline, not the person.</p></aside>
+  <aside class="notes"><p>All five stages and their questions show, with the first finding. Before each press, read the next question and ask the room what to look for. Press 1 to 4: what the notebook did at that stage.</p><p>From Lab 4.4, task 3. Report the first problem at each stage and stop judging the number once the rows stage fails: no score from this notebook can be reported. SMOTE (Synthetic Minority Over-sampling Technique) before the split is a double fault: synthetic validation rows built from training rows, and a base rate that is not the clinic's. The review note goes back to the author stage by stage, about the pipeline, not the person.</p></aside>
 </section>
 
 <section class="slide" id="test-once" data-lo="LO3 LO4">
