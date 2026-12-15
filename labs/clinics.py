@@ -296,11 +296,14 @@ def logistic(C: float = 0.1, class_weight=None):
 
 
 def boosted(**kw):
-    """Gradient-boosted trees (LightGBM) with the course's settings; pass keywords to change one."""
+    """Gradient-boosted trees (LightGBM) with the course's settings; pass keywords to change one.
+
+    One thread (n_jobs=1): with two threads LightGBM can stall inside a notebook kernel on some machines, and
+    with deterministic=True the scores are the same either way."""
     from lightgbm import LGBMClassifier
     p = dict(n_estimators=pick(150, 60), learning_rate=0.05, num_leaves=15, min_child_samples=40,
              subsample=0.8, subsample_freq=1, colsample_bytree=0.8, reg_lambda=1.0, random_state=SEED,
-             n_jobs=2, deterministic=True, force_row_wise=True, verbose=-1)
+             n_jobs=1, deterministic=True, force_row_wise=True, verbose=-1)
     p.update(kw)
     return LGBMClassifier(**p)
 
@@ -541,7 +544,7 @@ def boosted_regressor(**kw):
     """Gradient-boosted trees for a number (LightGBM), with the course's settings."""
     from lightgbm import LGBMRegressor
     p = dict(n_estimators=pick(150, 60), learning_rate=0.05, num_leaves=15, min_child_samples=40, subsample=0.8,
-             subsample_freq=1, colsample_bytree=0.8, random_state=SEED, n_jobs=2, deterministic=True,
+             subsample_freq=1, colsample_bytree=0.8, random_state=SEED, n_jobs=1, deterministic=True,
              force_row_wise=True, verbose=-1)
     p.update(kw)
     return LGBMRegressor(**p)
