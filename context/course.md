@@ -1,7 +1,7 @@
 ---
 course: "Machine Learning Foundations and Model Evaluation"
 code: "AE-201"
-version: "2027.3.0"
+version: "2027.4.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -46,7 +46,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 - **Session 1 · Frame the decision, then the task**: Target, unit and moment of prediction; the columns that exist then; the kind of task the decision needs.
 - **Session 2 · Baselines before models**: Why a model needs a number to beat: the majority class, a rule on a card, and scores that suit a rare outcome.
-- **Session 3 · Features in a pipeline**: Checks for invalid and missing values, then imputation, encoding and scaling in one object that learns from training rows only and accepts unseen categories.
+- **Session 3 · Features in a pipeline**: Checks for invalid and missing values, then imputing, encoding nominal and ordered categories, and scaling in one object fitted on training rows only.
 - **Session 4 · Time, history and one implementation**: Calendar and history features that never read the future, computed by one implementation in training and in serving.
 
 #### [day1#four-days] Four days from a desk's question to a result anyone can re-run
@@ -66,7 +66,7 @@ Day 5 is yours: a prediction project on another dataset, defended live.
 
 - **The network.** A fictional network of 12 family clinics in four cities. 60,000 synthetic appointments over 24 months.
 - **The problem.** One appointment in six is missed without notice. The reminder desk can call about a quarter of tomorrow's patients.
-- **The model.** The no-show model ranks tomorrow's appointments by the risk of a no-show. You build it and defend its numbers.
+- **The model.** The no-show model ranks tomorrow's appointments by risk. You build it and defend its numbers.
 
 > **Synthetic, and treated as sensitive.** No row describes a real person; every lab handles the data as health data.
 
@@ -110,7 +110,7 @@ Change any of the three and you have a different project.
 | At booking | `clinic`, `service`, `booking_channel`, `booked_at`, … | known |
 | After the appointment | `no_show`, `billed_sar`, `waiting_minutes` | does not exist yet |
 
-> **The bill is the answer, written a day late.** 97% of no-shows were billed nothing. A model given `billed_sar` scores near 100% on old data: **target leakage**.
+> **The bill is the answer, written a day late.** A model given `billed_sar` scores near 100% on old data: **target leakage**.
 
 #### [day1#population] A fifth of the export cannot be scored the evening before
 
@@ -217,7 +217,7 @@ Write the target, unit and prediction time, mark the columns known then, decide 
 - **80.5%** accuracy of predicting "comes" for every appointment of months 17 to 20
 - **0%** of no-shows found: the desk gets an empty list
 
-> **What goes wrong.** Accuracy rewards the common class. When the decision is about the rare class, it is the wrong yardstick.
+> **What goes wrong.** Accuracy rewards the common class: the wrong yardstick when the decision is about the rare one.
 
 #### [day1#holdout-in-time] Hold out the latest months: the model will be used on later ones
 
@@ -242,7 +242,7 @@ Write the target, unit and prediction time, mark the columns known then, decide 
 | Front desk | 6.7 | 14.3 | 14.8 | none |
 | Referral | 14.2 | 13.4 | 17.0 | 18.1 |
 
-Score each of tomorrow's appointments with its cell. No model, no library, and a supervisor can read it.
+Each appointment gets its cell's rate: no model, and a supervisor can read it.
 
 #### [day1#ranking-scores] Two ranking scores, two different floors
 
@@ -253,7 +253,7 @@ Score each of tomorrow's appointments with its cell. No model, no library, and a
 | ROC AUC | How often is a no-show ranked above a patient who came? | 0.50 |
 | Average precision | How pure is the top of the list, at every depth? | the base rate: 0.195 here |
 
-> **Read a score next to its floor.** An average precision of 0.23 is weak when the base rate is 0.195 and strong when it is 0.02.
+> **Read a score next to its floor.** An average precision of 0.23 is weak at a base rate of 0.195, strong at 0.02.
 
 #### [day1#capacity-and-saving] The card ranks better than chance, and its calls still lose money
 
@@ -300,7 +300,7 @@ Build a majority-class and a simple rule baseline and score both on a time-order
 *Session 3*
 
 - Run data checks for invalid values and missing values, and test whether missingness carries information
-- Assemble imputation with indicator flags, encoding that accepts unseen categories, and scaling into one pipeline
+- Assemble imputation with indicator flags, encoding for nominal and ordered categories that accepts unseen ones, and scaling into one pipeline
 - Run the pipeline inside cross-validation and pass a leakage test
 
 #### [day1#checks-first] Five minutes of checks save a week of wrong models
@@ -314,8 +314,6 @@ Build a majority-class and a simple rule baseline and score both on a time-order
 | Missing shares | distance 9.9%, age 5.7%, insurer 4.2%, district 2.2% | Impute inside the pipeline |
 | Number of categories | district 216, doctor 132, insurer 37 | Group rare values |
 
-> **A check that finds nothing still earns its place.** It runs again on next month's export.
-
 #### [day1#missing-not-random] Values are rarely missing at random
 
 *Missing values*
@@ -328,7 +326,6 @@ Build a majority-class and a simple rule baseline and score both on a time-order
 - Share of rows without `distance_km`, by clinic
 - One clinic's registration form does not ask for the address
 - "Missing" there means "patient of C4-2", not "unknown"
-- Keep a flag that says a value was missing
 
 #### [day1#missing-flag-decision] Compare the outcome where a value is missing with where it is present
 
@@ -339,7 +336,7 @@ Build a majority-class and a simple rule baseline and score both on a time-order
 | `last_hba1c` 28.6%: no test in a year | 0.167 | 0.346 | +0.16 to +0.20 |
 | `weight_kg` 15.6%: scale skipped | 0.219 | 0.217 | -0.02 to +0.02 |
 
-A flag earns its column when the gap carries the outcome and its cause persists at the moment of prediction. With both flags, average precision rises from 0.246 to 0.329.
+A flag earns its column when the gap carries the outcome and its cause persists at the moment of prediction.
 
 #### [day1#impute-encode-scale] Each preparation learns something from the data
 
@@ -357,12 +354,25 @@ A flag earns its column when the gap carries the outcome and its cause persists 
 
 | Option | What it does | Risk |
 | --- | --- | --- |
-| Integer codes | Each district becomes a number from 1 to 216 | Invents an order and distances |
+| Integer codes | Each district gets a number, 1 to 216 | Invents an order and distances |
 | One-hot, every value | 216 columns, most almost empty | Noise |
 | Group rare values | Values seen under 150 times share one column | Loses detail in small districts |
 | Target encoding | Each district becomes its training no-show rate | Leaks unless fitted inside each fold |
 
-The course groups. After it, 90 columns reach the model in fold 1.
+The course groups: 90 columns reach the model in fold 1.
+
+#### [day1#ordered-categories] Integer codes suit a category with a real order, given in that order
+
+*Ordered categories*
+
+| Lead-time band, days | 1-2 | 3-7 | 8-14 | 15+ |
+| --- | --- | --- | --- | --- |
+| No-show rate, months 1-16 | 0.114 | 0.160 | 0.177 | 0.261 |
+| Codes in order | 0 | 1 | 2 | 3 |
+| Codes sorted as text (default) | 0 | 2 | 3 | 1 |
+
+- **Linear model.** One weight: each band adds the same step. On the text codes, 15+ gets 0.158, not 0.261.
+- **Tree.** A split such as "code ≤ 2" uses only the order. A wrong order needs extra splits.
 
 #### [day1#serving-shape] Columns made from tomorrow's batch do not match the model's columns
 
@@ -417,7 +427,7 @@ pipe.fit(train, train.no_show)        # every statistic comes from train
 - **The shortcut.** An untouched held-out prediction moves by up to **0.455**.
 - **The pipeline.** Largest change: **0.000000**. The test passes.
 
-> **Keep the test.** `U.leakage_test` runs in seconds; it is the capstone's evidence for the pipeline.
+> **Keep the test.** `U.leakage_test` runs in seconds.
 
 #### [day1#fold-scores] Five folds give a mean and a spread, and a floor per fold
 
@@ -479,7 +489,7 @@ Assemble imputation, encoding and scaling into one pipeline, run it inside time-
 | `weekday` | day of the appointment | Weekends differ |
 | `hour` | slot of the appointment | Early and late slots differ |
 
-> **A model cannot read a date.** You decide which numbers and categories it becomes.
+> **A model cannot read a date.** You decide what it becomes.
 
 #### [day1#history-idea] What a patient did before is the strongest signal you have
 
@@ -606,7 +616,7 @@ Add three history features computed only from past appointments, pass the provid
 
 *Next*
 
-A regularised linear model and a boosted model on today's features, a search that does not fool you, and the question that decides every score: how you split.
+A linear and a boosted model on today's features, an honest search, and the question behind every score: how you split.
 
 - Read the five task descriptions in `data/validation_tasks.json`
 
@@ -629,7 +639,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 1 · Linear models and regularisation**: Logistic regression as a weighted sum, and the penalty that keeps the weights honest.
 - **Session 2 · Boosted trees and an honest search**: Many shallow trees against one deep one, what trees do outside the training range, and a search scored on folds it never saw.
 - **Session 3 · The validation scheme decides the score**: Random, grouped and time-ordered validation answer different questions; the task decides which one is asked, and a small holdout needs more than one look.
-- **Session 4 · Hunting leakage**: Three ways the answer reaches the model, and three moves that find them.
+- **Session 4 · Hunting leakage**: Leakage recalled from FN-105, then the audit of a received notebook: three leaks, and three moves that find them.
 
 #### [day2#review-day1] What did the leakage test of Lab 1.3 prove?
 
@@ -1028,16 +1038,13 @@ Score one model under random, patient-grouped and time-ordered splits, compare e
 
 *Session 4*
 
-- Name the kinds of leakage and where each enters
+- Name where each kind of leakage enters a received notebook
 - Find leaks with time stamps, an overlap check and feature importance
 - Report the score before and after removing each leak
 
-#### [day2#what-leakage-is] Leakage: the model reads something at training that it cannot have in use
+#### [day2#what-leakage-is] FN-105 showed each kind of leak once; today you audit a notebook you did not write
 
-*The definition*
-
-- Nothing crashes: the only symptom is a score that is too good
-- It is found in production, by the people who trusted the number
+*Recall from FN-105*
 
 - **The received notebook.** The analyst's first model reports ROC AUC **0.998**. Your honest models are near 0.72. Which number does the director believe?
 
@@ -1045,12 +1052,12 @@ Score one model under random, patient-grouped and time-ordered splits, compare e
 
 *Where it enters*
 
-| Kind | What happens | In the received notebook |
-| --- | --- | --- |
-| **A column from after the outcome** | Written once the target is known | `billed_sar` |
-| **A future aggregate** | Summarises rows that include the outcome | `patient_no_show_rate` over all rows |
-| **Contamination across the split** | The same entity on both sides | Random folds, `patient_code` as a feature |
-| Preparation fitted on all rows | A statistic computed before the split | Closed by the pipeline of Lab 1.3 |
+| Kind | In the received notebook |
+| --- | --- |
+| **A column from after the outcome** | `billed_sar` |
+| **A future aggregate** | `patient_no_show_rate` over all rows |
+| **Contamination across the split** | Random folds, `patient_code` as a feature |
+| Preparation fitted on all rows | Closed by the pipeline of Lab 1.3 |
 
 The first two are **target leakage**; the third is **train-test contamination**.
 
@@ -1157,7 +1164,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Today*
 
-- **Session 1 · Metrics that match the decision**: From four counts to precision, recall and two curves; a recall floor, and a release gate per class.
+- **Session 1 · Metrics that match the decision**: Precision and recall from FN-105; then class F1, curves under imbalance, a recall floor and a per-class release gate.
 - **Session 2 · Calibration by bands and thresholds**: Whether a predicted 30% means 30%, band by band; how class weights break that; how costs set the threshold.
 - **Session 3 · Errors by slice, and one fix**: An average hides groups: errors by clinic, age band and channel with intervals, then one change measured on every slice.
 - **Session 4 · Labels you can trust**: The target is a record made by people: agreement beyond chance, the ceiling that label noise sets, and a rule that removes the ambiguity.
@@ -1194,30 +1201,18 @@ All of today runs on supplied predictions for months 17 to 20: nobody waits for 
 - Read ROC and precision-recall curves and say when each misleads
 - Set a threshold from a recall floor, and a release gate on per-class metrics
 
-#### [day3#four-counts] A threshold turns probabilities into four counts
+#### [day3#four-counts] From FN-105: the four counts, precision and recall, now on the desk's no-shows
 
-*Everything starts here*
+*Recall from FN-105*
 
 | Threshold 0.5 | Flagged | Not flagged |
 | --- | --- | --- |
 | No-show | **243** true positives | **1,512** false negatives |
 | Came | **122** false positives | **7,111** true negatives |
 
-- 8,988 appointments of months 17 to 20, boosted model
-- A false negative is an empty slot; a false positive, a needless call
-
-#### [day3#precision-recall] Precision asks about your list; recall asks about the no-shows
-
-*Two ratios*
-
-- **Precision.** Of the flagged, how many were no-shows?
-  243 / (243 + 122) = **0.666**
-- **Recall.** Of the no-shows, how many were flagged?
-  243 / (243 + 1,512) = **0.138**
-- **F1.** Their harmonic mean.
-  2 × 0.666 × 0.138 / 0.804 = **0.229**
-
-> **What goes wrong.** Swapping the denominators: precision divides by what you flagged, recall by what was there to find.
+- Precision 243 / 365 = **0.666**; recall 243 / 1,755 = **0.138**
+- New here, **F1**, their harmonic mean: 2 × 0.666 × 0.138 / 0.804 = **0.229**
+- With several classes, each class gets its own F1 from its own row and column
 
 #### [day3#threshold-trade] A lower threshold buys recall and pays in precision
 

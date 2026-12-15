@@ -1,7 +1,7 @@
 ---
 course: "Machine Learning Foundations and Model Evaluation"
 code: "AE-201"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -27,7 +27,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Today*
 
-- **Session 1 · Metrics that match the decision**: From four counts to precision, recall and two curves; a recall floor, and a release gate per class.
+- **Session 1 · Metrics that match the decision**: Precision and recall from FN-105; then class F1, curves under imbalance, a recall floor and a per-class release gate.
 - **Session 2 · Calibration by bands and thresholds**: Whether a predicted 30% means 30%, band by band; how class weights break that; how costs set the threshold.
 - **Session 3 · Errors by slice, and one fix**: An average hides groups: errors by clinic, age band and channel with intervals, then one change measured on every slice.
 - **Session 4 · Labels you can trust**: The target is a record made by people: agreement beyond chance, the ceiling that label noise sets, and a rule that removes the ambiguity.
@@ -64,30 +64,18 @@ All of today runs on supplied predictions for months 17 to 20: nobody waits for 
 - Read ROC and precision-recall curves and say when each misleads
 - Set a threshold from a recall floor, and a release gate on per-class metrics
 
-#### [day3#four-counts] A threshold turns probabilities into four counts
+#### [day3#four-counts] From FN-105: the four counts, precision and recall, now on the desk's no-shows
 
-*Everything starts here*
+*Recall from FN-105*
 
 | Threshold 0.5 | Flagged | Not flagged |
 | --- | --- | --- |
 | No-show | **243** true positives | **1,512** false negatives |
 | Came | **122** false positives | **7,111** true negatives |
 
-- 8,988 appointments of months 17 to 20, boosted model
-- A false negative is an empty slot; a false positive, a needless call
-
-#### [day3#precision-recall] Precision asks about your list; recall asks about the no-shows
-
-*Two ratios*
-
-- **Precision.** Of the flagged, how many were no-shows?
-  243 / (243 + 122) = **0.666**
-- **Recall.** Of the no-shows, how many were flagged?
-  243 / (243 + 1,512) = **0.138**
-- **F1.** Their harmonic mean.
-  2 × 0.666 × 0.138 / 0.804 = **0.229**
-
-> **What goes wrong.** Swapping the denominators: precision divides by what you flagged, recall by what was there to find.
+- Precision 243 / 365 = **0.666**; recall 243 / 1,755 = **0.138**
+- New here, **F1**, their harmonic mean: 2 × 0.666 × 0.138 / 0.804 = **0.229**
+- With several classes, each class gets its own F1 from its own row and column
 
 #### [day3#threshold-trade] A lower threshold buys recall and pays in precision
 

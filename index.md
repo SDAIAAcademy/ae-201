@@ -1,7 +1,7 @@
 ---
 course: "Machine Learning Foundations and Model Evaluation"
 code: "AE-201"
-version: "2027.3.0"
+version: "2027.4.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-201/index.html"
@@ -43,7 +43,7 @@ Slides: https://sdaiaacademy.github.io/ae-201/slides/day1.md
   - [Lab 1.2: Two baselines on a holdout (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_2_baselines.ipynb)
 - **Session 3: Features in a pipeline**
   - Run data checks for invalid values and missing values, and test whether missingness carries information
-  - Assemble imputation with indicator flags, encoding that accepts unseen categories, and scaling into one pipeline
+  - Assemble imputation with indicator flags, encoding for nominal and ordered categories that accepts unseen ones, and scaling into one pipeline
   - Run the pipeline inside cross-validation and pass a leakage test
   - [Lab 1.3: One pipeline inside cross-validation (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_3_pipeline.ipynb)
 - **Session 4: Time, history and one implementation**
@@ -72,7 +72,7 @@ Slides: https://sdaiaacademy.github.io/ae-201/slides/day2.md
   - State which scheme a described task requires, and when a small holdout needs repeated folds
   - [Lab 2.3: One model, three schemes (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_3_validation_schemes.ipynb)
 - **Session 4: Hunting leakage**
-  - Name the kinds of leakage and where each enters
+  - Name where each kind of leakage enters a received notebook
   - Find leaks with time stamps, an overlap check and feature importance
   - Report the score before and after removing each leak
   - [Lab 2.4: Three planted leaks (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_4_leakage.ipynb)
@@ -229,4 +229,4 @@ A tabular prediction project on one of three supplied synthetic datasets or an a
 
 SDAIA Academy · AI Engineering Track · Machine Learning Foundations and Model Evaluation
 
-Course version 2027.3.0 · engine 1.0.4 · built 2026-12-15 · commit ee035fa
+Course version 2027.4.0 · engine 1.0.4 · built 2026-12-15 · commit 62c6381

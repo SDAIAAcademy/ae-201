@@ -1,7 +1,7 @@
 ---
 course: "Machine Learning Foundations and Model Evaluation"
 code: "AE-201"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -30,7 +30,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 1 · Linear models and regularisation**: Logistic regression as a weighted sum, and the penalty that keeps the weights honest.
 - **Session 2 · Boosted trees and an honest search**: Many shallow trees against one deep one, what trees do outside the training range, and a search scored on folds it never saw.
 - **Session 3 · The validation scheme decides the score**: Random, grouped and time-ordered validation answer different questions; the task decides which one is asked, and a small holdout needs more than one look.
-- **Session 4 · Hunting leakage**: Three ways the answer reaches the model, and three moves that find them.
+- **Session 4 · Hunting leakage**: Leakage recalled from FN-105, then the audit of a received notebook: three leaks, and three moves that find them.
 
 #### [day2#review-day1] What did the leakage test of Lab 1.3 prove?
 
@@ -429,16 +429,13 @@ Score one model under random, patient-grouped and time-ordered splits, compare e
 
 *Session 4*
 
-- Name the kinds of leakage and where each enters
+- Name where each kind of leakage enters a received notebook
 - Find leaks with time stamps, an overlap check and feature importance
 - Report the score before and after removing each leak
 
-#### [day2#what-leakage-is] Leakage: the model reads something at training that it cannot have in use
+#### [day2#what-leakage-is] FN-105 showed each kind of leak once; today you audit a notebook you did not write
 
-*The definition*
-
-- Nothing crashes: the only symptom is a score that is too good
-- It is found in production, by the people who trusted the number
+*Recall from FN-105*
 
 - **The received notebook.** The analyst's first model reports ROC AUC **0.998**. Your honest models are near 0.72. Which number does the director believe?
 
@@ -446,12 +443,12 @@ Score one model under random, patient-grouped and time-ordered splits, compare e
 
 *Where it enters*
 
-| Kind | What happens | In the received notebook |
-| --- | --- | --- |
-| **A column from after the outcome** | Written once the target is known | `billed_sar` |
-| **A future aggregate** | Summarises rows that include the outcome | `patient_no_show_rate` over all rows |
-| **Contamination across the split** | The same entity on both sides | Random folds, `patient_code` as a feature |
-| Preparation fitted on all rows | A statistic computed before the split | Closed by the pipeline of Lab 1.3 |
+| Kind | In the received notebook |
+| --- | --- |
+| **A column from after the outcome** | `billed_sar` |
+| **A future aggregate** | `patient_no_show_rate` over all rows |
+| **Contamination across the split** | Random folds, `patient_code` as a feature |
+| Preparation fitted on all rows | Closed by the pipeline of Lab 1.3 |
 
 The first two are **target leakage**; the third is **train-test contamination**.
 
