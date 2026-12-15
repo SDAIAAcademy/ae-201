@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ae-201/slides/day1.md
   - State the target, the unit and the moment of a prediction from the decision it serves
   - Separate the columns known at the moment of prediction from those recorded later, and justify the ones kept
   - Choose classification, regression or ranking from what the decision needs, and compute MAE and MAPE by hand
-  - [Lab 1.1: Frame the no-show task (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_1_frame.ipynb)
+  - [Lab 1.1: Frame the no-show task](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_1_frame.ipynb)
 - **Session 2: Baselines before models**
   - Build a majority-class baseline and say what its accuracy hides
   - Write a rule baseline from two columns and score it as a ranking
   - Price a call list with the desk's cost table
-  - [Lab 1.2: Two baselines on a holdout (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_2_baselines.ipynb)
+  - [Lab 1.2: Two baselines on a holdout](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_2_baselines.ipynb)
 - **Session 3: Features in a pipeline**
   - Run data checks for invalid values and missing values, and test whether missingness carries information
   - Assemble imputation with indicator flags, encoding for nominal and ordered categories that accepts unseen ones, and scaling into one pipeline
   - Run the pipeline inside cross-validation and pass a leakage test
-  - [Lab 1.3: One pipeline inside cross-validation (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_3_pipeline.ipynb)
+  - [Lab 1.3: One pipeline inside cross-validation](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_3_pipeline.ipynb)
 - **Session 4: Time, history and one implementation**
   - Derive calendar features from two time stamps
   - Compute history features from earlier rows only and prove with a time-travel test that they do not read the future
   - Detect train-serve skew with a parity test between two implementations of a feature
-  - [Lab 1.4: Three history features and a parity test (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_4_history.ipynb)
+  - [Lab 1.4: Three history features and a parity test](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_4_history.ipynb)
 
 ### Day 2: Models and validation
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ae-201/slides/day2.md
   - Explain what a logistic regression's coefficients say after scaling
   - Fit a model at several regularisation strengths and read the validation curve
   - Choose a strength from validation folds, not from the training score
-  - [Lab 2.1: Five regularisation strengths (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_1_regularisation.ipynb)
+  - [Lab 2.1: Five regularisation strengths](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_1_regularisation.ipynb)
 - **Session 2: Boosted trees and an honest search**
   - Compare one deep tree with a boosted model on training and validation scores
   - Explain why a tree model cannot extrapolate beyond the range of its training data
   - Tune with nested validation and explain why the best score of a search, or of repeated looks at a test set, is optimistic
-  - [Lab 2.2: Boosted trees and a nested search (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_2_boosting_search.ipynb)
+  - [Lab 2.2: Boosted trees and a nested search](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_2_boosting_search.ipynb)
 - **Session 3: The validation scheme decides the score**
   - Distinguish random, grouped and time-ordered validation
   - Score one model under the three schemes and explain each gap
   - State which scheme a described task requires, and when a small holdout needs repeated folds
-  - [Lab 2.3: One model, three schemes (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_3_validation_schemes.ipynb)
+  - [Lab 2.3: One model, three schemes](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_3_validation_schemes.ipynb)
 - **Session 4: Hunting leakage**
   - Name where each kind of leakage enters a received notebook
   - Find leaks with time stamps, an overlap check and feature importance
   - Report the score before and after removing each leak
-  - [Lab 2.4: Three planted leaks (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_4_leakage.ipynb)
+  - [Lab 2.4: Three planted leaks](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_4_leakage.ipynb)
 
 ### Day 3: Metrics, errors and labels
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ae-201/slides/day3.md
   - Compute precision, recall and class F1 from a confusion matrix by hand
   - Read ROC and precision-recall curves and say when each misleads
   - Set a threshold from a recall floor, and a release gate on per-class metrics
-  - [Lab 3.1: Three thresholds and a curve (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_1_metrics.ipynb)
+  - [Lab 3.1: Three thresholds and a curve](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_1_metrics.ipynb)
 - **Session 2: Calibration by bands and thresholds**
   - Read calibration band by band of predicted probability
   - Calibrate a model's probabilities on held-out rows
   - Choose an operating threshold from the cost of each error
-  - [Lab 3.2: Calibrate and choose a threshold (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_2_calibration_threshold.ipynb)
+  - [Lab 3.2: Calibrate and choose a threshold](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_2_calibration_threshold.ipynb)
 - **Session 3: Errors by slice, and one fix**
   - Break errors down by slice with counts and an interval per slice, and check whom the data represents
   - Test one change aimed at the worst slice against the unchanged model
   - Report the effect of a change on every slice, not only the target
-  - [Lab 3.3: Errors by slice, and one fix (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_3_slices.ipynb)
+  - [Lab 3.3: Errors by slice, and one fix](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_3_slices.ipynb)
 - **Session 4: Labels you can trust**
   - Compute agreement and Cohen's kappa between two labellers by hand
   - Estimate the noise ceiling that label errors put on any reported score
   - Write a labelling rule and a relabelling plan for the ambiguous cases
-  - [Lab 3.4: Labels you can trust (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_4_label_quality.ipynb)
+  - [Lab 3.4: Labels you can trust](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_4_label_quality.ipynb)
 
 ### Day 4: Compare, adopt and report
 
@@ -110,22 +110,22 @@ Slides: https://sdaiaacademy.github.io/ae-201/slides/day4.md
   - Compute paired differences between two models on the same validation rows
   - Put a bootstrap interval on a difference
   - Judge a difference against a stated minimum effect
-  - [Lab 4.1: A paired bootstrap (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_1_paired_bootstrap.ipynb)
+  - [Lab 4.1: A paired bootstrap](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_1_paired_bootstrap.ipynb)
 - **Session 2: Automated and pretrained challengers**
   - Run an automated challenger and score it on the champion's rows, features, metric and budget
   - Explain why a tool's own validation score can differ from the score on future months
   - Check a vendor's performance claim on the clinic's own months before adoption
-  - [Lab 4.2: Challengers from a tool and a vendor (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_2_challenger.ipynb)
+  - [Lab 4.2: Challengers from a tool and a vendor](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_2_challenger.ipynb)
 - **Session 3: Champion and challenger in use**
   - Explain why a pilot in self-selected units cannot separate the model from the unit
   - Compare two models in a mirrored run on the same rows, with a hold-back group when decisions change outcomes
   - Review the rows on which two models disagree
-  - [Lab 4.3: Champion and challenger in use (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_3_mirrored.ipynb)
+  - [Lab 4.3: Champion and challenger in use](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_3_mirrored.ipynb)
 - **Session 4: Reproduce, review and a model card**
   - Re-run an experiment from a clean clone with a recorded seed and environment, and open the untouched test set once
   - Review someone else's notebook in a fixed order: rows, split, preparation, tuning, metric
   - Write a model card per version that states use, limits, changes and who is harmed by each error
-  - [Lab 4.4: Reproduce, review, model card (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_4_reproduce_model_card.ipynb)
+  - [Lab 4.4: Reproduce, review, model card](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_4_reproduce_model_card.ipynb)
 
 ### Capstone: Capstone: a prediction project and its defence
 
@@ -229,4 +229,4 @@ A tabular prediction project on one of three supplied synthetic datasets or an a
 
 SDAIA Academy · AI Engineering Track · Machine Learning Foundations and Model Evaluation
 
-Course version 2027.4.0 · engine 1.0.4 · built 2026-12-15 · commit 62c6381
+Course version 2027.4.0 · engine 1.0.5 · built 2026-12-15 · commit 62c6381

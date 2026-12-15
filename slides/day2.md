@@ -143,7 +143,7 @@ Lab 2.1 · 25 min
 
 Fit logistic regression at five regularisation strengths, plot validation score against strength and choose one.
 
-[D2_1_regularisation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_1_regularisation.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_1_regularisation.ipynb)
 
 - [ ] One strength: training against validation (5 min)
 - [ ] Five strengths over the time-ordered folds (7 min)
@@ -284,7 +284,7 @@ Lab 2.2 · 25 min
 
 Compare one deep tree with a boosted model, put the baseline, the linear and the boosted model in one table over the same folds, see the winner's curse in isolation and run a small nested search.
 
-[D2_2_boosting_search.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_2_boosting_search.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_2_boosting_search.ipynb)
 
 - [ ] One deep tree and a boosted model: training against validation (5 min)
 - [ ] The boosted model, tree by tree (4 min)
@@ -414,7 +414,7 @@ Lab 2.3 · 25 min
 
 Score one model under random, patient-grouped and time-ordered splits, compare each estimate with what happened in the following months, and choose the scheme for five described tasks.
 
-[D2_3_validation_schemes.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_3_validation_schemes.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_3_validation_schemes.ipynb)
 
 - [ ] Random five-fold on months 1 to 16 (5 min)
 - [ ] Patient-grouped five-fold, and the overlap check (5 min)
@@ -516,7 +516,7 @@ Lab 2.4 · 25 min
 
 Find the three planted leaks in a received pipeline with timestamps, duplicate checks and feature importance, remove each and write the audit note.
 
-[D2_4_leakage.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_4_leakage.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_4_leakage.ipynb)
 
 - [ ] Run the received pipeline; write down its score (3 min)
 - [ ] Time stamps: the column recorded after the visit (5 min)

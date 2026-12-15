@@ -151,7 +151,7 @@ Lab 4.1 · 25 min
 
 Run a paired bootstrap over validation folds, report the difference between challenger and baseline with a 95% interval and judge it against the clinic's minimum effect.
 
-[D4_1_paired_bootstrap.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_1_paired_bootstrap.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_1_paired_bootstrap.ipynb)
 
 - [ ] Fold scores of both models and their differences (5 min)
 - [ ] Paired bootstrap of the ranking difference (7 min)
@@ -235,7 +235,7 @@ Lab 4.2 · 25 min
 
 Run a stand-in automated tool with its defaults, score its blend on the champion's months with a paired interval, check a vendor's claim on the clinic's own months and write the challenger note.
 
-[D4_2_challenger.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_2_challenger.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_2_challenger.ipynb)
 
 - [ ] The automated challenger with its defaults (5 min)
 - [ ] The same rows, features and metric as the champion (6 min)
@@ -318,7 +318,7 @@ Lab 4.3 · 25 min
 
 Compare the two models through a volunteer pilot and through a mirrored run on the same appointments, read the rows they disagree on, see how calls bend outcomes and write the comparison note.
 
-[D4_3_mirrored.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_3_mirrored.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_3_mirrored.ipynb)
 
 - [ ] A pilot in volunteer clinics (5 min)
 - [ ] Mirrored: both models on the same rows (6 min)
@@ -445,7 +445,7 @@ Lab 4.4 · 25 min
 
 Check the environment against the lock file, re-run from a clean clone, review a received notebook in order, open the test set once and write the model card of this version, then choose the capstone dataset.
 
-[D4_4_reproduce_model_card.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_4_reproduce_model_card.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_4_reproduce_model_card.ipynb)
 
 - [ ] The environment against the lock file (3 min)
 - [ ] Run twice, then from a clean clone (5 min)

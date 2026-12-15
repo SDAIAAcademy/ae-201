@@ -190,7 +190,7 @@ Lab 1.1 · 25 min
 
 Write the target, unit and prediction time, mark the columns known then, decide which the clinic can justify, then name four task types and compute MAE and MAPE by hand.
 
-[D1_1_frame.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_1_frame.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_1_frame.ipynb)
 
 - [ ] Read the export and its data dictionary (3 min)
 - [ ] Write the target, the unit and the moment (4 min)
@@ -284,7 +284,7 @@ Lab 1.2 · 25 min
 
 Build a majority-class and a simple rule baseline and score both on a time-ordered holdout: ranking, and the saving when the desk calls a quarter.
 
-[D1_2_baselines.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_2_baselines.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_2_baselines.ipynb)
 
 - [ ] Split off a time-ordered holdout; read the base rate (4 min)
 - [ ] The majority baseline and what it hides (5 min)
@@ -460,7 +460,7 @@ Lab 1.3 · 25 min
 
 Assemble imputation, encoding and scaling into one pipeline, run it inside time-ordered folds and pass the provided leakage test that the usual shortcut fails.
 
-[D1_3_pipeline.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_3_pipeline.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_3_pipeline.ipynb)
 
 - [ ] Data checks: missing shares and impossible values (4 min)
 - [ ] The shortcut, and the leakage test that catches it (4 min)
@@ -594,7 +594,7 @@ Lab 1.4 · 25 min
 
 Add three history features computed only from past appointments, pass the provided time-travel test, measure what the features are worth, then find the train-serve skew between two implementations of one feature.
 
-[D1_4_history.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_4_history.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D1_4_history.ipynb)
 
 - [ ] Calendar features from the two time stamps (3 min)
 - [ ] The tempting feature and the time-travel test (3 min)
@@ -752,7 +752,7 @@ Lab 2.1 · 25 min
 
 Fit logistic regression at five regularisation strengths, plot validation score against strength and choose one.
 
-[D2_1_regularisation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_1_regularisation.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_1_regularisation.ipynb)
 
 - [ ] One strength: training against validation (5 min)
 - [ ] Five strengths over the time-ordered folds (7 min)
@@ -893,7 +893,7 @@ Lab 2.2 · 25 min
 
 Compare one deep tree with a boosted model, put the baseline, the linear and the boosted model in one table over the same folds, see the winner's curse in isolation and run a small nested search.
 
-[D2_2_boosting_search.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_2_boosting_search.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_2_boosting_search.ipynb)
 
 - [ ] One deep tree and a boosted model: training against validation (5 min)
 - [ ] The boosted model, tree by tree (4 min)
@@ -1023,7 +1023,7 @@ Lab 2.3 · 25 min
 
 Score one model under random, patient-grouped and time-ordered splits, compare each estimate with what happened in the following months, and choose the scheme for five described tasks.
 
-[D2_3_validation_schemes.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_3_validation_schemes.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_3_validation_schemes.ipynb)
 
 - [ ] Random five-fold on months 1 to 16 (5 min)
 - [ ] Patient-grouped five-fold, and the overlap check (5 min)
@@ -1125,7 +1125,7 @@ Lab 2.4 · 25 min
 
 Find the three planted leaks in a received pipeline with timestamps, duplicate checks and feature importance, remove each and write the audit note.
 
-[D2_4_leakage.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_4_leakage.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D2_4_leakage.ipynb)
 
 - [ ] Run the received pipeline; write down its score (3 min)
 - [ ] Time stamps: the column recorded after the visit (5 min)
@@ -1291,7 +1291,7 @@ Lab 3.1 · 25 min
 
 Compute precision, recall and F1 at three thresholds and the area under the precision-recall curve, for two models on the same validation rows.
 
-[D3_1_metrics.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_1_metrics.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_1_metrics.ipynb)
 
 - [ ] The confusion matrix at 0.5, from four counts (5 min)
 - [ ] Precision, recall and F1 at three thresholds (7 min)
@@ -1408,7 +1408,7 @@ Lab 3.2 · 25 min
 
 Draw a calibration plot, calibrate the boosted model that was trained with class weights and choose the threshold with the lowest expected cost.
 
-[D3_2_calibration_threshold.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_2_calibration_threshold.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_2_calibration_threshold.ipynb)
 
 - [ ] Calibration table and plot for two models (6 min)
 - [ ] Calibrate on one block, check on the next (7 min)
@@ -1552,7 +1552,7 @@ Lab 3.3 · 25 min
 
 Break errors down by clinic, age band and booking channel, put an interval on the weakest slices, name the worst one, then test two candidate changes one at a time and report their effect on all slices.
 
-[D3_3_slices.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_3_slices.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_3_slices.ipynb)
 
 - [ ] A slice table for three families (6 min)
 - [ ] Intervals for the weakest slices; name the worst (6 min)
@@ -1648,7 +1648,7 @@ Lab 3.4 · 25 min
 
 Measure how far two coders agree on 600 relabelled appointments, find the events they disagree on, estimate the noise ceiling on every reported score and write the label note.
 
-[D3_4_label_quality.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_4_label_quality.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_4_label_quality.ipynb)
 
 - [ ] The events behind the labels (4 min)
 - [ ] Agreement and Cohen's kappa by hand (6 min)
@@ -1814,7 +1814,7 @@ Lab 4.1 · 25 min
 
 Run a paired bootstrap over validation folds, report the difference between challenger and baseline with a 95% interval and judge it against the clinic's minimum effect.
 
-[D4_1_paired_bootstrap.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_1_paired_bootstrap.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_1_paired_bootstrap.ipynb)
 
 - [ ] Fold scores of both models and their differences (5 min)
 - [ ] Paired bootstrap of the ranking difference (7 min)
@@ -1898,7 +1898,7 @@ Lab 4.2 · 25 min
 
 Run a stand-in automated tool with its defaults, score its blend on the champion's months with a paired interval, check a vendor's claim on the clinic's own months and write the challenger note.
 
-[D4_2_challenger.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_2_challenger.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_2_challenger.ipynb)
 
 - [ ] The automated challenger with its defaults (5 min)
 - [ ] The same rows, features and metric as the champion (6 min)
@@ -1981,7 +1981,7 @@ Lab 4.3 · 25 min
 
 Compare the two models through a volunteer pilot and through a mirrored run on the same appointments, read the rows they disagree on, see how calls bend outcomes and write the comparison note.
 
-[D4_3_mirrored.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_3_mirrored.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_3_mirrored.ipynb)
 
 - [ ] A pilot in volunteer clinics (5 min)
 - [ ] Mirrored: both models on the same rows (6 min)
@@ -2108,7 +2108,7 @@ Lab 4.4 · 25 min
 
 Check the environment against the lock file, re-run from a clean clone, review a received notebook in order, open the test set once and write the model card of this version, then choose the capstone dataset.
 
-[D4_4_reproduce_model_card.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_4_reproduce_model_card.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D4_4_reproduce_model_card.ipynb)
 
 - [ ] The environment against the lock file (3 min)
 - [ ] Run twice, then from a clean clone (5 min)

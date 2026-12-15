@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.5",
   "build": {
     "at": "2026-12-15T11:44:21Z",
     "version": "2027.4.0",
@@ -141,7 +141,7 @@
       "n": 15,
       "session": 1,
       "title": "Frame the no-show task",
-      "text": "Lab 1.1 · 25 min Frame the no-show task Write the target, unit and prediction time, mark the columns known then, decide which the clinic can justify, then name four task types and compute MAE and MAPE by hand. D1_1_frame.ipynb Read the export and its data dictionary 3 min Write the target, the unit and the moment 4 min Keep the rows the model can score at that moment 4 min Mark the columns known at that moment 5 min Data minimisation: which known columns to use 4 min Task type, and MAE and MAPE by hand 5 min ✱ Stretch: The break-even probability of a reminder call",
+      "text": "Lab 1.1 · 25 min Frame the no-show task Write the target, unit and prediction time, mark the columns known then, decide which the clinic can justify, then name four task types and compute MAE and MAPE by hand. Open in Colab Read the export and its data dictionary 3 min Write the target, the unit and the moment 4 min Keep the rows the model can score at that moment 4 min Mark the columns known at that moment 5 min Data minimisation: which known columns to use 4 min Task type, and MAE and MAPE by hand 5 min ✱ Stretch: The break-even probability of a reminder call",
       "href": "../slides/day1.html#lab-1-1"
     },
     {
@@ -213,7 +213,7 @@
       "n": 23,
       "session": 2,
       "title": "Two baselines on a holdout",
-      "text": "Lab 1.2 · 25 min Two baselines on a holdout Build a majority-class and a simple rule baseline and score both on a time-ordered holdout: ranking, and the saving when the desk calls a quarter. D1_2_baselines.ipynb Split off a time-ordered holdout; read the base rate 4 min The majority baseline and what it hides 5 min A rule baseline: rate by channel and lead time 7 min Score both: ranking and saving 5 min The number to beat, in one line 4 min ✱ Stretch: A \"missed before\" rule from the patient's history",
+      "text": "Lab 1.2 · 25 min Two baselines on a holdout Build a majority-class and a simple rule baseline and score both on a time-ordered holdout: ranking, and the saving when the desk calls a quarter. Open in Colab Split off a time-ordered holdout; read the base rate 4 min The majority baseline and what it hides 5 min A rule baseline: rate by channel and lead time 7 min Score both: ranking and saving 5 min The number to beat, in one line 4 min ✱ Stretch: A \"missed before\" rule from the patient's history",
       "href": "../slides/day1.html#lab-1-2"
     },
     {
@@ -339,7 +339,7 @@
       "n": 37,
       "session": 3,
       "title": "One pipeline inside cross-validation",
-      "text": "Lab 1.3 · 25 min One pipeline inside cross-validation Assemble imputation, encoding and scaling into one pipeline, run it inside time-ordered folds and pass the provided leakage test that the usual shortcut fails. D1_3_pipeline.ipynb Data checks: missing shares and impossible values 4 min The shortcut, and the leakage test that catches it 4 min Assemble the pipeline: impute, encode, scale 8 min Run it inside the folds 5 min Pass the leakage test; record the fold scores 4 min ✱ Stretch: Target encoding for the district, inside the pipeline",
+      "text": "Lab 1.3 · 25 min One pipeline inside cross-validation Assemble imputation, encoding and scaling into one pipeline, run it inside time-ordered folds and pass the provided leakage test that the usual shortcut fails. Open in Colab Data checks: missing shares and impossible values 4 min The shortcut, and the leakage test that catches it 4 min Assemble the pipeline: impute, encode, scale 8 min Run it inside the folds 5 min Pass the leakage test; record the fold scores 4 min ✱ Stretch: Target encoding for the district, inside the pipeline",
       "href": "../slides/day1.html#lab-1-3"
     },
     {
@@ -438,7 +438,7 @@
       "n": 48,
       "session": 4,
       "title": "Three history features and a parity test",
-      "text": "Lab 1.4 · 25 min Three history features and a parity test Add three history features computed only from past appointments, pass the provided time-travel test, measure what the features are worth, then find the train-serve skew between two implementations of one feature. D1_4_history.ipynb Calendar features from the two time stamps 3 min The tempting feature and the time-travel test 3 min Prior visits and days since the last visit 5 min Prior no-show rate: past only, smoothed 6 min Pass the test and measure the gain 3 min One feature, two implementations: a parity test 5 min ✱ Stretch: A lag feature: missed the previous appointment",
+      "text": "Lab 1.4 · 25 min Three history features and a parity test Add three history features computed only from past appointments, pass the provided time-travel test, measure what the features are worth, then find the train-serve skew between two implementations of one feature. Open in Colab Calendar features from the two time stamps 3 min The tempting feature and the time-travel test 3 min Prior visits and days since the last visit 5 min Prior no-show rate: past only, smoothed 6 min Pass the test and measure the gain 3 min One feature, two implementations: a parity test 5 min ✱ Stretch: A lag feature: missed the previous appointment",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
@@ -564,7 +564,7 @@
       "n": 12,
       "session": 1,
       "title": "Five regularisation strengths",
-      "text": "Lab 2.1 · 25 min Five regularisation strengths Fit logistic regression at five regularisation strengths, plot validation score against strength and choose one. D2_1_regularisation.ipynb One strength: training against validation 5 min Five strengths over the time-ordered folds 7 min Plot validation score against strength 4 min Count the coefficients an L1 penalty sets to zero 5 min Choose the strength and say why 4 min ✱ Stretch: Switch scaling off and watch the penalty change meaning",
+      "text": "Lab 2.1 · 25 min Five regularisation strengths Fit logistic regression at five regularisation strengths, plot validation score against strength and choose one. Open in Colab One strength: training against validation 5 min Five strengths over the time-ordered folds 7 min Plot validation score against strength 4 min Count the coefficients an L1 penalty sets to zero 5 min Choose the strength and say why 4 min ✱ Stretch: Switch scaling off and watch the penalty change meaning",
       "href": "../slides/day2.html#lab-2-1"
     },
     {
@@ -672,7 +672,7 @@
       "n": 24,
       "session": 2,
       "title": "Boosted trees and a nested search",
-      "text": "Lab 2.2 · 25 min Boosted trees and a nested search Compare one deep tree with a boosted model, put the baseline, the linear and the boosted model in one table over the same folds, see the winner's curse in isolation and run a small nested search. D2_2_boosting_search.ipynb One deep tree and a boosted model: training against validation 5 min The boosted model, tree by tree 4 min Three models on the same folds: mean and spread 5 min The winner's curse: the best of forty equal models 4 min A nested search: inner folds choose, outer folds score 7 min ✱ Stretch: Early stopping on a validation block",
+      "text": "Lab 2.2 · 25 min Boosted trees and a nested search Compare one deep tree with a boosted model, put the baseline, the linear and the boosted model in one table over the same folds, see the winner's curse in isolation and run a small nested search. Open in Colab One deep tree and a boosted model: training against validation 5 min The boosted model, tree by tree 4 min Three models on the same folds: mean and spread 5 min The winner's curse: the best of forty equal models 4 min A nested search: inner folds choose, outer folds score 7 min ✱ Stretch: Early stopping on a validation block",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
@@ -771,7 +771,7 @@
       "n": 35,
       "session": 3,
       "title": "One model, three schemes",
-      "text": "Lab 2.3 · 25 min One model, three schemes Score one model under random, patient-grouped and time-ordered splits, compare each estimate with what happened in the following months, and choose the scheme for five described tasks. D2_3_validation_schemes.ipynb Random five-fold on months 1 to 16 5 min Patient-grouped five-fold, and the overlap check 5 min Time-ordered folds, read fold by fold 5 min What happened next: months 17 to 20 4 min Five tasks: the scheme and the reason 6 min ✱ Stretch: A gap of one month between training and validation",
+      "text": "Lab 2.3 · 25 min One model, three schemes Score one model under random, patient-grouped and time-ordered splits, compare each estimate with what happened in the following months, and choose the scheme for five described tasks. Open in Colab Random five-fold on months 1 to 16 5 min Patient-grouped five-fold, and the overlap check 5 min Time-ordered folds, read fold by fold 5 min What happened next: months 17 to 20 4 min Five tasks: the scheme and the reason 6 min ✱ Stretch: A gap of one month between training and validation",
       "href": "../slides/day2.html#lab-2-3"
     },
     {
@@ -852,7 +852,7 @@
       "n": 44,
       "session": 4,
       "title": "Three planted leaks",
-      "text": "Lab 2.4 · 25 min Three planted leaks Find the three planted leaks in a received pipeline with timestamps, duplicate checks and feature importance, remove each and write the audit note. D2_4_leakage.ipynb Run the received pipeline; write down its score 3 min Time stamps: the column recorded after the visit 5 min Importance: the aggregate that reads the future 7 min Overlap: patients on both sides of the split 6 min The leakage audit note 4 min ✱ Stretch: A shuffled-target run as a sanity check",
+      "text": "Lab 2.4 · 25 min Three planted leaks Find the three planted leaks in a received pipeline with timestamps, duplicate checks and feature importance, remove each and write the audit note. Open in Colab Run the received pipeline; write down its score 3 min Time stamps: the column recorded after the visit 5 min Importance: the aggregate that reads the future 7 min Overlap: patients on both sides of the split 6 min The leakage audit note 4 min ✱ Stretch: A shuffled-target run as a sanity check",
       "href": "../slides/day2.html#lab-2-4"
     },
     {
@@ -987,7 +987,7 @@
       "n": 13,
       "session": 1,
       "title": "Three thresholds and a curve",
-      "text": "Lab 3.1 · 25 min Three thresholds and a curve Compute precision, recall and F1 at three thresholds and the area under the precision-recall curve, for two models on the same validation rows. D3_1_metrics.ipynb The confusion matrix at 0.5, from four counts 5 min Precision, recall and F1 at three thresholds 7 min The precision-recall curve and its area 6 min Two models on the same curve 4 min What the desk's capacity picks on the curve 3 min ✱ Stretch: Precision in the daily top twenty",
+      "text": "Lab 3.1 · 25 min Three thresholds and a curve Compute precision, recall and F1 at three thresholds and the area under the precision-recall curve, for two models on the same validation rows. Open in Colab The confusion matrix at 0.5, from four counts 5 min Precision, recall and F1 at three thresholds 7 min The precision-recall curve and its area 6 min Two models on the same curve 4 min What the desk's capacity picks on the curve 3 min ✱ Stretch: Precision in the daily top twenty",
       "href": "../slides/day3.html#lab-3-1"
     },
     {
@@ -1077,7 +1077,7 @@
       "n": 23,
       "session": 2,
       "title": "Calibrate and choose a threshold",
-      "text": "Lab 3.2 · 25 min Calibrate and choose a threshold Draw a calibration plot, calibrate the boosted model that was trained with class weights and choose the threshold with the lowest expected cost. D3_2_calibration_threshold.ipynb Calibration table and plot for two models 6 min Calibrate on one block, check on the next 7 min Expected saving across thresholds 5 min Choose the threshold; compare with break-even 4 min The operating note for the desk 3 min ✱ Stretch: Sigmoid against isotonic calibration",
+      "text": "Lab 3.2 · 25 min Calibrate and choose a threshold Draw a calibration plot, calibrate the boosted model that was trained with class weights and choose the threshold with the lowest expected cost. Open in Colab Calibration table and plot for two models 6 min Calibrate on one block, check on the next 7 min Expected saving across thresholds 5 min Choose the threshold; compare with break-even 4 min The operating note for the desk 3 min ✱ Stretch: Sigmoid against isotonic calibration",
       "href": "../slides/day3.html#lab-3-2"
     },
     {
@@ -1185,7 +1185,7 @@
       "n": 35,
       "session": 3,
       "title": "Errors by slice, and one fix",
-      "text": "Lab 3.3 · 25 min Errors by slice, and one fix Break errors down by clinic, age band and booking channel, put an interval on the weakest slices, name the worst one, then test two candidate changes one at a time and report their effect on all slices. D3_3_slices.ipynb A slice table for three families 6 min Intervals for the weakest slices; name the worst 6 min Two suspects, tested one at a time 7 min The effect on every slice 4 min The fix report: keep or drop each change 2 min ✱ Stretch: Is the district a proxy for nationality group?",
+      "text": "Lab 3.3 · 25 min Errors by slice, and one fix Break errors down by clinic, age band and booking channel, put an interval on the weakest slices, name the worst one, then test two candidate changes one at a time and report their effect on all slices. Open in Colab A slice table for three families 6 min Intervals for the weakest slices; name the worst 6 min Two suspects, tested one at a time 7 min The effect on every slice 4 min The fix report: keep or drop each change 2 min ✱ Stretch: Is the district a proxy for nationality group?",
       "href": "../slides/day3.html#lab-3-3"
     },
     {
@@ -1257,7 +1257,7 @@
       "n": 43,
       "session": 4,
       "title": "Labels you can trust",
-      "text": "Lab 3.4 · 25 min Labels you can trust Measure how far two coders agree on 600 relabelled appointments, find the events they disagree on, estimate the noise ceiling on every reported score and write the label note. D3_4_label_quality.ipynb The events behind the labels 4 min Agreement and Cohen's kappa by hand 6 min Where the coders part; the written guideline 4 min The noise ceiling: what a perfect model would score 6 min The label note: guideline, relabelling, re-check 5 min ✱ Stretch: How many audit rows would a kappa of 0.8 need?",
+      "text": "Lab 3.4 · 25 min Labels you can trust Measure how far two coders agree on 600 relabelled appointments, find the events they disagree on, estimate the noise ceiling on every reported score and write the label note. Open in Colab The events behind the labels 4 min Agreement and Cohen's kappa by hand 6 min Where the coders part; the written guideline 4 min The noise ceiling: what a perfect model would score 6 min The label note: guideline, relabelling, re-check 5 min ✱ Stretch: How many audit rows would a kappa of 0.8 need?",
       "href": "../slides/day3.html#lab-3-4"
     },
     {
@@ -1392,7 +1392,7 @@
       "n": 13,
       "session": 1,
       "title": "A paired bootstrap",
-      "text": "Lab 4.1 · 25 min A paired bootstrap Run a paired bootstrap over validation folds, report the difference between challenger and baseline with a 95% interval and judge it against the clinic's minimum effect. D4_1_paired_bootstrap.ipynb Fold scores of both models and their differences 5 min Paired bootstrap of the ranking difference 7 min The same for the saving in SAR 5 min Against the minimum effect: the verdict 4 min The one-page comparison memo 4 min ✱ Stretch: Resample patients in place of rows",
+      "text": "Lab 4.1 · 25 min A paired bootstrap Run a paired bootstrap over validation folds, report the difference between challenger and baseline with a 95% interval and judge it against the clinic's minimum effect. Open in Colab Fold scores of both models and their differences 5 min Paired bootstrap of the ranking difference 7 min The same for the saving in SAR 5 min Against the minimum effect: the verdict 4 min The one-page comparison memo 4 min ✱ Stretch: Resample patients in place of rows",
       "href": "../slides/day4.html#lab-4-1"
     },
     {
@@ -1455,7 +1455,7 @@
       "n": 20,
       "session": 2,
       "title": "Challengers from a tool and a vendor",
-      "text": "Lab 4.2 · 25 min Challengers from a tool and a vendor Run a stand-in automated tool with its defaults, score its blend on the champion's months with a paired interval, check a vendor's claim on the clinic's own months and write the challenger note. D4_2_challenger.ipynb The automated challenger with its defaults 5 min The same rows, features and metric as the champion 6 min A paired interval for the difference 4 min A vendor's claim, checked on your months 6 min The challenger note 4 min ✱ Stretch: Give the tool the same budget as the champion's search",
+      "text": "Lab 4.2 · 25 min Challengers from a tool and a vendor Run a stand-in automated tool with its defaults, score its blend on the champion's months with a paired interval, check a vendor's claim on the clinic's own months and write the challenger note. Open in Colab The automated challenger with its defaults 5 min The same rows, features and metric as the champion 6 min A paired interval for the difference 4 min A vendor's claim, checked on your months 6 min The challenger note 4 min ✱ Stretch: Give the tool the same budget as the champion's search",
       "href": "../slides/day4.html#lab-4-2"
     },
     {
@@ -1518,7 +1518,7 @@
       "n": 27,
       "session": 3,
       "title": "Champion and challenger in use",
-      "text": "Lab 4.3 · 25 min Champion and challenger in use Compare the two models through a volunteer pilot and through a mirrored run on the same appointments, read the rows they disagree on, see how calls bend outcomes and write the comparison note. D4_3_mirrored.ipynb A pilot in volunteer clinics 5 min Mirrored: both models on the same rows 6 min The rows where they disagree 5 min Calls change outcomes: a random hold-back group 5 min The comparison note 4 min ✱ Stretch: A blind review of disagreement rows",
+      "text": "Lab 4.3 · 25 min Champion and challenger in use Compare the two models through a volunteer pilot and through a mirrored run on the same appointments, read the rows they disagree on, see how calls bend outcomes and write the comparison note. Open in Colab A pilot in volunteer clinics 5 min Mirrored: both models on the same rows 6 min The rows where they disagree 5 min Calls change outcomes: a random hold-back group 5 min The comparison note 4 min ✱ Stretch: A blind review of disagreement rows",
       "href": "../slides/day4.html#lab-4-3"
     },
     {
@@ -1617,7 +1617,7 @@
       "n": 38,
       "session": 4,
       "title": "Reproduce, review, model card",
-      "text": "Lab 4.4 · 25 min Reproduce, review, model card Check the environment against the lock file, re-run from a clean clone, review a received notebook in order, open the test set once and write the model card of this version, then choose the capstone dataset. D4_4_reproduce_model_card.ipynb The environment against the lock file 3 min Run twice, then from a clean clone 5 min Review a received notebook in order 5 min Open the test set once; the model card of this version 9 min Choose the capstone dataset 3 min ✱ Stretch: Change the seed: how far do the numbers move?",
+      "text": "Lab 4.4 · 25 min Reproduce, review, model card Check the environment against the lock file, re-run from a clean clone, review a received notebook in order, open the test set once and write the model card of this version, then choose the capstone dataset. Open in Colab The environment against the lock file 3 min Run twice, then from a clean clone 5 min Review a received notebook in order 5 min Open the test set once; the model card of this version 9 min Choose the capstone dataset 3 min ✱ Stretch: Change the seed: how far do the numbers move?",
       "href": "../slides/day4.html#lab-4-4"
     },
     {

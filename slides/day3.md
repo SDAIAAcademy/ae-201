@@ -154,7 +154,7 @@ Lab 3.1 · 25 min
 
 Compute precision, recall and F1 at three thresholds and the area under the precision-recall curve, for two models on the same validation rows.
 
-[D3_1_metrics.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_1_metrics.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_1_metrics.ipynb)
 
 - [ ] The confusion matrix at 0.5, from four counts (5 min)
 - [ ] Precision, recall and F1 at three thresholds (7 min)
@@ -271,7 +271,7 @@ Lab 3.2 · 25 min
 
 Draw a calibration plot, calibrate the boosted model that was trained with class weights and choose the threshold with the lowest expected cost.
 
-[D3_2_calibration_threshold.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_2_calibration_threshold.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_2_calibration_threshold.ipynb)
 
 - [ ] Calibration table and plot for two models (6 min)
 - [ ] Calibrate on one block, check on the next (7 min)
@@ -415,7 +415,7 @@ Lab 3.3 · 25 min
 
 Break errors down by clinic, age band and booking channel, put an interval on the weakest slices, name the worst one, then test two candidate changes one at a time and report their effect on all slices.
 
-[D3_3_slices.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_3_slices.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_3_slices.ipynb)
 
 - [ ] A slice table for three families (6 min)
 - [ ] Intervals for the weakest slices; name the worst (6 min)
@@ -511,7 +511,7 @@ Lab 3.4 · 25 min
 
 Measure how far two coders agree on 600 relabelled appointments, find the events they disagree on, estimate the noise ceiling on every reported score and write the label note.
 
-[D3_4_label_quality.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_4_label_quality.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-201/blob/main/labs/D3_4_label_quality.ipynb)
 
 - [ ] The events behind the labels (4 min)
 - [ ] Agreement and Cohen's kappa by hand (6 min)
