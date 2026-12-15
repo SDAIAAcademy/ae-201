@@ -452,7 +452,7 @@
             ],
             "stretch": "A shuffled-target run as a sanity check"
           },
-          "summary": "Leakage recalled from FN-105, then the audit of a received notebook: three leaks, and three moves that find them."
+          "summary": "Where leakage enters, then the audit of a received notebook: three leaks, and three moves that find them."
         }
       ],
       "subtitle": "Two model families, a search that does not fool you, three ways to validate, and three leaks to find"
