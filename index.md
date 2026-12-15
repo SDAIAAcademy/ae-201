@@ -229,4 +229,4 @@ A tabular prediction project on one of three supplied synthetic datasets or an a
 
 SDAIA Academy · AI Engineering Track · Machine Learning Foundations and Model Evaluation
 
-Course version 2027.3.0 · engine 1.0.3 · built 2026-12-15 · commit ee035fa
+Course version 2027.3.0 · engine 1.0.4 · built 2026-12-15 · commit ee035fa
