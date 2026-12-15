@@ -1,7 +1,7 @@
 ---
 course: "Machine Learning Foundations and Model Evaluation"
 code: "AE-201"
-version: "2027.4.1"
+version: "2027.5.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -27,7 +27,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Today*
 
-- **Session 1 · Metrics that match the decision**: Precision and recall from FN-105; then class F1, curves under imbalance, a recall floor and a per-class release gate.
+- **Session 1 · Metrics that match the decision**: From the four counts to class F1, curves under imbalance, a recall floor and a per-class release gate.
 - **Session 2 · Calibration by bands and thresholds**: Whether a predicted 30% means 30%, band by band; how class weights break that; how costs set the threshold.
 - **Session 3 · Errors by slice, and one fix**: An average hides groups: errors by clinic, age band and channel with intervals, then one change measured on every slice.
 - **Session 4 · Labels you can trust**: The target is a record made by people: agreement beyond chance, the ceiling that label noise sets, and a rule that removes the ambiguity.
@@ -47,10 +47,10 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Today*
 
-1. **Frame and prepare**: Decision, task type, baseline, pipeline, history (Day 1)
-2. **Models and validation**: Linear, boosted, honest search, schemes, leaks (Day 2)
-3. **Metrics, errors and labels**: Curves, calibration, slices, label agreement (Day 3)
-4. **Compare, adopt and report**: Intervals, challengers, use, model card (Day 4)
+1. **Frame and prepare** (Day 1)
+2. **Models and validation** (Day 2)
+3. **Metrics, errors and labels** (Day 3)
+4. **Compare, adopt and report** (Day 4)
 
 All of today runs on supplied predictions for months 17 to 20: nobody waits for a model to train.
 
@@ -64,9 +64,13 @@ All of today runs on supplied predictions for months 17 to 20: nobody waits for 
 - Read ROC and precision-recall curves and say when each misleads
 - Set a threshold from a recall floor, and a release gate on per-class metrics
 
-#### [day3#four-counts] From FN-105: the four counts, precision and recall, now on the desk's no-shows
+Course map: Day 3 of 4, session 1 of 4
 
-*Recall from FN-105*
+#### [day3#four-counts] The four counts and the two ratios, on the desk's no-shows
+
+*From a ranking to a list*
+
+> **Recap.** A threshold turns a probability into a flag; flags against outcomes give four counts, the confusion matrix.
 
 | Threshold 0.5 | Flagged | Not flagged |
 | --- | --- | --- |
@@ -74,7 +78,7 @@ All of today runs on supplied predictions for months 17 to 20: nobody waits for 
 | Came | **122** false positives | **7,111** true negatives |
 
 - Precision 243 / 365 = **0.666**; recall 243 / 1,755 = **0.138**
-- New here, **F1**, their harmonic mean: 2 × 0.666 × 0.138 / 0.804 = **0.229**
+- F1, their harmonic mean: 2 × 0.666 × 0.138 / 0.804 = **0.229**
 - With several classes, each class gets its own F1 from its own row and column
 
 #### [day3#threshold-trade] A lower threshold buys recall and pays in precision
@@ -95,10 +99,10 @@ All of today runs on supplied predictions for months 17 to 20: nobody waits for 
 
 | Curve | Plots | Area here | Misleads when |
 | --- | --- | --- | --- |
-| **ROC** | Recall against the share of attending patients flagged | 0.737 (floor 0.5) | Positives are rare: a small false-alarm rate is still many calls |
-| **Precision-recall** | Precision against recall | 0.442 (floor 0.195) | Compared across datasets: its floor is the base rate |
+| **ROC curve** | Recall against the share of attending patients flagged | 0.737 (floor 0.5) | Positives are rare: a small false-alarm rate is still many calls |
+| **Precision-recall curve** | Precision against recall | 0.442 (floor 0.195) | Compared across datasets: its floor is the base rate |
 
-ROC AUC is stable when the base rate changes: use it to compare slices and months. Average precision looks at the top of the list, where the desk works.
+ROC AUC is stable when the base rate changes: use it to compare groups and months. Average precision looks at the top of the list, where the desk works.
 
 #### [day3#decision-picks-metric] The decision picks the metric, not the other way round
 
@@ -108,7 +112,7 @@ ROC AUC is stable when the base rate changes: use it to compare slices and month
 | --- | --- |
 | A desk with fixed capacity calls the riskiest patients | Precision at the capacity; average precision |
 | Screening: a miss is very costly, a check is cheap | Recall above a floor, then precision |
-| An action is taken when the risk passes a level | Calibration, then expected cost |
+| An action is taken when the risk passes a level | Probabilities that mean what they say, then expected cost |
 | Compare a model across groups or months | ROC AUC per group |
 
 > **One ranking metric and one decision metric,** fixed before the models are compared: average precision and the saving in SAR.
@@ -125,7 +129,7 @@ ROC AUC is stable when the base rate changes: use it to compare slices and month
 
 With several classes the gate is per class: an average can pass while one class fails.
 
-#### [day3#capacity-point] At the desk's capacity, the calls now pay
+#### [day3#capacity-point] The model's top quarter, called
 
 *The desk's point on the curve*
 
@@ -135,7 +139,7 @@ With several classes the gate is per class: an average can pass while one class 
 | The boosted model | 38.8% | 49.6% | SAR 1,361 |
 
 - The top quarter: every probability from 0.225 up
-- A call pays above a hit rate of 26.7%; the list reaches 38.8%
+- A call pays above a hit rate of 26.7%; the list reaches 38.8%: the calls now pay
 
 #### [day3#check-metric] Compute it from the four counts
 
@@ -173,6 +177,8 @@ Compute precision, recall and F1 at three thresholds and the area under the prec
 - Calibrate a model's probabilities on held-out rows
 - Choose an operating threshold from the cost of each error
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#what-calibration-is] Calibrated: of the patients given 30%, about 30% do not come
 
 *A second property*
@@ -183,7 +189,7 @@ Compute precision, recall and F1 at three thresholds and the area under the prec
 
 - **Calibration by bands.** Sort by predicted probability, cut into ten equal bands, compare each band's mean prediction with its observed rate.
 
-#### [day3#calibration-table] The boosted model's probabilities are close to what happened
+#### [day3#calibration-table] Predicted and observed, band by band
 
 *The bands, as a table*
 
@@ -192,9 +198,9 @@ Compute precision, recall and F1 at three thresholds and the area under the prec
 | Mean predicted | 0.046 | 0.087 | 0.126 | 0.179 | 0.226 | 0.311 | 0.497 |
 | Observed no-show rate | 0.036 | 0.089 | 0.164 | 0.215 | 0.234 | 0.306 | 0.544 |
 
-Slightly low in the middle: mean prediction 0.179, observed 0.195. The rate rose after the training months.
+Close to what happened, slightly low in the middle: mean prediction 0.179, observed 0.195. The rate rose after the training months.
 
-#### [day3#class-weights] Class weights leave the ranking alone and break the probabilities
+#### [day3#class-weights] What does weighting the rare class change?
 
 *A popular trick*
 
@@ -205,8 +211,8 @@ Slightly low in the middle: mean prediction 0.179, observed 0.195. The rate rose
 | Observed no-show rate | 0.195 | 0.195 |
 | Top band: predicted, observed | 0.497, 0.544 | 0.804, 0.549 |
 
-- "Balanced" weights tell the model no-shows are half the world
-- Same order; every probability inflated. Oversampling does the same
+- Class weights count each no-show more; "balanced" ones make no-shows half the world
+- Same ranking; every probability inflated. Oversampling (repeating no-show rows) does the same
 
 #### [day3#calibrate] Calibrate on one held-out block, check on the next
 
@@ -215,6 +221,8 @@ Slightly low in the middle: mean prediction 0.179, observed 0.195. The rate rose
 1. **1 · Train** The model, on months 1 to 16
 2. **2 · Calibrate** A map from score to observed rate, on months 17 and 18
 3. **3 · Check** The mapped probabilities, on months 19 and 20
+
+The Brier score is the mean squared gap between probability and outcome.
 
 | Brier score on months 19 and 20 (lower is better) |  |
 | --- | --- |
@@ -239,14 +247,14 @@ Slightly low in the middle: mean prediction 0.179, observed 0.195. The rate rose
 - Saving per 1,000 appointments, months 19 and 20, calibrated scores
 - Break-even: 12 / (0.30 × 150) = 0.267; measured optimum 0.25
 
-#### [day3#threshold-needs-calibration] A cost-based threshold on uncalibrated scores calls almost everyone
+#### [day3#threshold-needs-calibration] The cost threshold on scores that are not probabilities
 
 *The same threshold, the wrong numbers*
 
 - **20%** called at 0.25 on calibrated scores: saving SAR 1,486 per 1,000
 - **84%** called at 0.25 on the weighted model as trained: a loss of SAR 1,578
 
-> **What goes wrong.** A threshold from the cost table, applied to scores that are not probabilities.
+> **What goes wrong.** On inflated scores the cost threshold calls almost everyone, and loses money.
 
 #### [day3#operating-note] An operating note states the cut, its cost and when to revisit it
 
@@ -290,12 +298,15 @@ Draw a calibration plot, calibrate the boosted model that was trained with class
 - Test one change aimed at the worst slice against the unchanged model
 - Report the effect of a change on every slice, not only the target
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#average-hides] An average of 0.737 says nothing about any one clinic
 
-*Recall from FN-105*
+*Behind the average*
 
-- A model can be excellent for most and useless for a few
-- **Error analysis by slice** breaks the score down by groups that matter
+> **Recap.** One overall score can hide the groups a model serves worse; report errors by group, with their counts.
+
+- A slice is a group that matters: a clinic, a channel, an age band. Error analysis scores each one
 
 - **At the operating point.** Threshold 0.267: 42.5% of no-shows get a call; 13.6% of attending patients a needless one. Two averages too.
 
@@ -361,7 +372,7 @@ Overall: 0.737. Only C4-2's whole interval lies far below the rest.
 | A patient's first appointment | 28.9% | 7.3% | 4.9% |
 | Aged 65 and over | 16.1% | 16.4% | 16.9% |
 
-The training months hold six times more first appointments than use. Report slices, or weight to the mix at use.
+The training months are not representative of use: six times more first appointments. Report slices, or weight to the mix at use.
 
 #### [day3#two-suspects] A failing slice is a question: two suspects at C4-2
 
@@ -372,7 +383,7 @@ The training months hold six times more first appointments than use. Report slic
 
 > **What goes wrong.** A bigger model on the whole table. The failure is local: change one thing, then score every slice again.
 
-#### [day3#change-b] The obvious suspect is not the cause; the missing column is
+#### [day3#change-b] Which suspect was the cause?
 
 *One change at a time*
 
@@ -434,6 +445,8 @@ Break errors down by clinic, age band and booking channel, put an interval on th
 - Estimate the noise ceiling that label errors put on any reported score
 - Write a labelling rule and a relabelling plan for the ambiguous cases
 
+Course map: Day 3 of 4, session 4 of 4
+
 #### [day3#label-is-a-rule] A label is a rule someone applied, and rules are applied unevenly
 
 *The other half of every score*
@@ -448,7 +461,7 @@ Break errors down by clinic, age band and booking channel, put an interval on th
 - The two highlighted events are coded both ways
 - Every score so far was measured against these labels
 
-#### [day3#kappa] Two coders agree on 91.8% of rows; kappa says that is only 0.74
+#### [day3#kappa] Two coders agree on 91.8% of rows: how much of that is more than chance?
 
 *Agreement beyond chance*
 
@@ -459,7 +472,7 @@ Break errors down by clinic, age band and booking channel, put an interval on th
 
 - Observed: (458 + 93) / 600 = 0.918
 - Chance: 0.80 × 0.808 + 0.20 × 0.192 = 0.685
-- Kappa: (0.918 − 0.685) / (1 − 0.685) = **0.741**
+- Cohen's kappa, the share of possible agreement beyond chance: (0.918 − 0.685) / (1 − 0.685) = **0.741**
 
 #### [day3#where-coders-part] Disagreement sits in two kinds of event; a written rule removes it
 
@@ -474,17 +487,17 @@ Break errors down by clinic, age band and booking channel, put an interval on th
 
 - **The written rule.** A no-show is a slot lost without two hours' notice. Same 600 rows, recoded: agreement 99.0%, kappa **0.971**.
 
-#### [day3#noise-ceiling] Late cancellations recorded as attended: a perfect model's precision is 0.869
+#### [day3#noise-ceiling] Late cancellations recorded as attended: what can a perfect model score?
 
-*The noise ceiling*
+*What the labels allow*
 
 | Scored against | Rows | ROC AUC, recorded | ROC AUC, adjudicated |
 | --- | --- | --- | --- |
 | The two desks | 100 | 0.745 | 0.702 |
 | The other ten clinics | 500 | 0.746 | 0.745 |
 
-- 17 of 600 recorded labels differ from the adjudicated event
-- A model that knew every true event: precision 0.869, recall 1.0 on the recorded labels
+- 17 of 600 recorded labels differ from the adjudicated event, settled from the register
+- A model that knew every true event scores precision 0.869, recall 1.0 on the recorded labels: the noise ceiling
 
 #### [day3#label-note] A label note: the rule, the relabelling and the check
 
@@ -532,7 +545,7 @@ Measure how far two coders agree on 600 relabelled appointments, find the events
 
 *Next*
 
-Is the boosted model with the hour really better, would a tool or a vendor do better, and how is a challenger tried in use without fooling ourselves?
+Is the boosted model with the hour really better, would a tool or a vendor do better, and how is a new model tried in use without fooling ourselves?
 
-- Keep `artifacts/`: the fix report and the label note go into the model card
+- Keep `artifacts/`: the fix report and the label note go into the model's documentation
 - Read the three capstone briefs in `labs/capstone/README.md`; you choose one tomorrow

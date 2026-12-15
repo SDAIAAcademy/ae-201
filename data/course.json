@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.6",
+  "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T15:00:47Z",
-    "version": "2027.4.1",
-    "commit": "6b2bace"
+    "at": "2026-12-15T23:22:25Z",
+    "version": "2027.5.0",
+    "commit": "ac0b8fe"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ae-201",
     "code": "AE-201",
-    "version": "2027.4.1",
+    "version": "2027.5.0",
     "title": "Machine Learning Foundations and Model Evaluation",
     "tagline": "Build a tabular prediction model and evaluate it the way it will be used: the task and its framing, a baseline, a pipeline, honest validation, labels you can trust, a threshold from costs, and a comparison with an interval",
     "description": "Participants build and evaluate a tabular prediction model the way it will be used. The course serves both the AI Engineering and the Data Science badges. On synthetic appointment data from a fictional clinic network they frame the prediction and choose the kind of task, prepare features inside one pipeline used for training and serving, set a baseline, move to regularised linear models and boosted trees tuned without fooling themselves, choose a validation scheme that matches time and patient grouping, find and remove planted leakage, pick metrics and a threshold from the cost of each error, analyse errors by slice, test whether the labels can be trusted, and compare models, including automated and pretrained challengers, with an interval rather than a single score, before and after a model is in use. Every result is reproduced from a script with a fixed seed and each version gets a model card.",
@@ -457,7 +457,7 @@
             "n": 4,
             "label": "Session 4",
             "title": "Hunting leakage",
-            "summary": "Leakage recalled from FN-105, then the audit of a received notebook: three leaks, and three moves that find them.",
+            "summary": "Where leakage enters, then the audit of a received notebook: three leaks, and three moves that find them.",
             "outcomes": [
               "Name where each kind of leakage enters a received notebook",
               "Find leaks with time stamps, an overlap check and feature importance",
@@ -517,7 +517,7 @@
             "n": 1,
             "label": "Session 1",
             "title": "Metrics that match the decision",
-            "summary": "Precision and recall from FN-105; then class F1, curves under imbalance, a recall floor and a per-class release gate.",
+            "summary": "From the four counts to class F1, curves under imbalance, a recall floor and a per-class release gate.",
             "outcomes": [
               "Compute precision, recall and class F1 from a confusion matrix by hand",
               "Read ROC and precision-recall curves and say when each misleads",

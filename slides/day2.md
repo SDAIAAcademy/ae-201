@@ -1,7 +1,7 @@
 ---
 course: "Machine Learning Foundations and Model Evaluation"
 code: "AE-201"
-version: "2027.4.1"
+version: "2027.5.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -30,7 +30,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 1 · Linear models and regularisation**: Logistic regression as a weighted sum, and the penalty that keeps the weights honest.
 - **Session 2 · Boosted trees and an honest search**: Many shallow trees against one deep one, what trees do outside the training range, and a search scored on folds it never saw.
 - **Session 3 · The validation scheme decides the score**: Random, grouped and time-ordered validation answer different questions; the task decides which one is asked, and a small holdout needs more than one look.
-- **Session 4 · Hunting leakage**: Leakage recalled from FN-105, then the audit of a received notebook: three leaks, and three moves that find them.
+- **Session 4 · Hunting leakage**: Where leakage enters, then the audit of a received notebook: three leaks, and three moves that find them.
 
 #### [day2#review-day1] What did the leakage test of Lab 1.3 prove?
 
@@ -47,10 +47,10 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Today*
 
-1. **Frame and prepare**: Decision, task type, baseline, pipeline, history (Day 1)
-2. **Models and validation**: Linear, boosted, honest search, schemes, leaks (Day 2)
-3. **Metrics, errors and labels**: Curves, calibration, slices, label agreement (Day 3)
-4. **Compare, adopt and report**: Intervals, challengers, use, model card (Day 4)
+1. **Frame and prepare** (Day 1)
+2. **Models and validation** (Day 2)
+3. **Metrics, errors and labels** (Day 3)
+4. **Compare, adopt and report** (Day 4)
 
 ### Session 1: Linear models and regularisation
 
@@ -62,11 +62,13 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Fit a model at several regularisation strengths and read the validation curve
 - Choose a strength from validation folds, not from the training score
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#logistic-sum] Logistic regression is a weighted sum, squeezed into a probability
 
 *The linear model*
 
-1. **1 · Weigh** Each prepared column times its coefficient
+1. **1 · Weigh** Each prepared column times its weight, or coefficient
 2. **2 · Add** The products and a constant make a score
 3. **3 · Squeeze** The score becomes a probability
 
@@ -91,24 +93,28 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Too many columns*
 
+> **Recap.** A model that learns the noise of its training rows overfits; one too simple for the pattern underfits.
+
 - A district with 160 rows may show 30% by chance; the model believes it
-- **Regularisation** charges a price for every large coefficient
+- Regularisation charges a price for every large coefficient
 
 - **One setting: `C`.** The inverse of the price. Small `C`: strong penalty, weights shrink. Large `C`: they grow.
 
-> **What goes wrong.** Reading `C` the wrong way round. Smaller `C`, simpler model.
+> **What goes wrong.** Reading `C` the wrong way round.
 
 #### [day2#strength-curve] Too strong underfits, too weak overfits, and the curve is flat between
 
 *Five strengths*
 
-| `C` | Penalty | Log loss, validation | Average precision, validation |
+| `C` | Penalty | Log loss, validation (lower is better) | Average precision, validation |
 | --- | --- | --- | --- |
 | 0.0001 | very strong | 0.4418 | 0.381 |
 | 0.001 |  | 0.4201 | 0.385 |
 | 0.01 |  | 0.4169 | 0.389 |
 | 0.1 |  | 0.4184 | 0.386 |
 | 10 | almost none | 0.4200 | 0.382 |
+
+Log loss charges each probability given to what did not happen; confident and wrong costs most.
 
 > **Choose on validation folds.** The training score improves with every loosening and would always pick the largest `C`. When settings tie, a rule fixed in advance picks the simplest.
 
@@ -162,6 +168,8 @@ Fit logistic regression at five regularisation strengths, plot validation score 
 - Explain why a tree model cannot extrapolate beyond the range of its training data
 - Tune with nested validation and explain why the best score of a search, or of repeated looks at a test set, is optimistic
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#one-tree] A tree asks yes-or-no questions until the rows in a leaf look alike
 
 *A different family*
@@ -186,6 +194,8 @@ Fit logistic regression at five regularisation strengths, plot validation score 
 
 *Many trees, in sequence*
 
+> **Recap.** A random forest averages many deep trees, each grown on a random sample of the rows.
+
 | Trees | Training | Validation |
 | --- | --- | --- |
 | 25 | 0.361 | 0.437 |
@@ -199,7 +209,7 @@ Fit logistic regression at five regularisation strengths, plot validation score 
 - Training keeps rising; validation peaks and falls
 - The number of trees is the setting to watch
 
-#### [day2#beyond-the-range] A tree cannot predict beyond what its leaves have seen
+#### [day2#beyond-the-range] What does each model predict for a busier day than any it was trained on?
 
 *Outside the training range*
 
@@ -209,9 +219,9 @@ Fit logistic regression at five regularisation strengths, plot validation score 
 | Linear, trained on loads up to 10 | 19.4 | 23.0 | 24.8 | 28.4 | 30.2 |
 | Boosted, trained on loads up to 10 | 19.5 | 22.6 | 24.1 | 24.1 | 24.1 |
 
-Beyond the last split, every tree answers with its last leaf: flat. A line keeps going, right or wrong.
+Predicting outside the training range is extrapolation. Past the last split a tree answers with its last leaf: flat. A line keeps going, right or wrong.
 
-#### [day2#same-folds-table] Three methods on the same five folds: the model family adds little here
+#### [day2#same-folds-table] Three methods on the same five folds: how much does the model family add?
 
 *The results table*
 
@@ -240,7 +250,7 @@ Both beat the card by 0.17. Boosted against linear: +0.007, better in every fold
 *Rows that chose are spent*
 
 - **Tuning on the test set.** "We tuned and report the best score": the one figure known to be flattering.
-- **Re-reading the test set.** Each look that changes a feature or a threshold turns the test set into validation.
+- **Re-reading the test set.** Each look that changes a feature or a setting turns the test set into validation.
 
 > **The rule.** The estimate comes from rows that took no part in any choice. The test months stay closed until Lab 4.4, and are opened once.
 
@@ -303,6 +313,8 @@ Compare one deep tree with a boosted model, put the baseline, the linear and the
 - Score one model under the three schemes and explain each gap
 - State which scheme a described task requires, and when a small holdout needs repeated folds
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#validation-imitates] A validation score is a rehearsal: it must imitate the way the model is used
 
 *The question behind every score*
@@ -312,7 +324,7 @@ Compare one deep tree with a boosted model, put the baseline, the linear and the
 
 - **Two facts about the data.** 60,000 appointments of 12,164 patients: rows repeat people. 24 months in which the clinics changed.
 
-#### [day2#three-schemes] Random, grouped and time-ordered splits ask three different questions
+#### [day2#three-schemes] Three ways to hold rows out ask three different questions
 
 *Three schemes*
 
@@ -385,7 +397,7 @@ For the call list, time order: close, and it showed the break. For a new clinic,
 | A random holdout of 3,000 rows | 0.414 and 0.472 |
 | The mean of five folds of 300 | 0.417 and 0.496 |
 
-With few rows and no time order, repeat k-fold with new shuffles and report the mean and spread. In time order, use more and shorter validation blocks.
+With few rows and no time order, use repeated k-fold: new shuffles each time; report the mean and spread. In time order, use more and shorter validation blocks.
 
 #### [day2#choose-scheme] Two questions choose the scheme
 
@@ -433,9 +445,13 @@ Score one model under random, patient-grouped and time-ordered splits, compare e
 - Find leaks with time stamps, an overlap check and feature importance
 - Report the score before and after removing each leak
 
-#### [day2#what-leakage-is] FN-105 showed each kind of leak once; today you audit a notebook you did not write
+Course map: Day 2 of 4, session 4 of 4
 
-*Recall from FN-105*
+#### [day2#what-leakage-is] Today you audit a notebook you did not write
+
+*The audit*
+
+> **Recap.** Leakage: the model trains on what it will not have in use. Nothing crashes; the only symptom is a score that is too good.
 
 - **The received notebook.** The analyst's first model reports ROC AUC **0.998**. Your honest models are near 0.72. Which number does the director believe?
 
@@ -450,14 +466,14 @@ Score one model under random, patient-grouped and time-ordered splits, compare e
 | **Contamination across the split** | Random folds, `patient_code` as a feature |
 | Preparation fitted on all rows | Closed by the pipeline of Lab 1.3 |
 
-The first two are **target leakage**; the third is **train-test contamination**.
+The first two are target leakage; the third is train-test contamination.
 
 #### [day2#three-moves] Three moves find most leaks
 
 *How to look*
 
 - **1 · Time stamps.** When is each feature recorded? After the moment: it goes.
-- **2 · Importance.** One feature with most of the gain is a suspect. Read its code.
+- **2 · Importance.** How much each feature improves the fit. One feature with most of it is a suspect: read its code.
 - **3 · Overlap.** Validation rows whose entity is in training, against use.
 
 > **One at a time, with the score before and after.**
@@ -473,7 +489,7 @@ The first two are **target leakage**; the third is **train-test contamination**.
 | Without the patient rate | 0.680 |
 
 - The bill is found in a minute; 0.902 still looks excellent
-- Then `patient_no_show_rate` holds 88.5% of the gain
+- Then `patient_no_show_rate` holds 88.5% of the importance
 - Removing it costs 0.222
 
 #### [day2#leak-three] The third leak is in the split, not in a column

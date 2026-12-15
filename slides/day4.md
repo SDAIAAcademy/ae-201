@@ -1,7 +1,7 @@
 ---
 course: "Machine Learning Foundations and Model Evaluation"
 code: "AE-201"
-version: "2027.4.1"
+version: "2027.5.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -47,10 +47,10 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Today*
 
-1. **Frame and prepare**: Decision, task type, baseline, pipeline, history (Day 1)
-2. **Models and validation**: Linear, boosted, honest search, schemes, leaks (Day 2)
-3. **Metrics, errors and labels**: Curves, calibration, slices, label agreement (Day 3)
-4. **Compare, adopt and report**: Intervals, challengers, use, model card (Day 4)
+1. **Frame and prepare** (Day 1)
+2. **Models and validation** (Day 2)
+3. **Metrics, errors and labels** (Day 3)
+4. **Compare, adopt and report** (Day 4)
 
 The test months, 21 to 24, are opened once today, in the last lab, after every choice is made.
 
@@ -64,9 +64,13 @@ The test months, 21 to 24, are opened once today, in the last lab, after every c
 - Put a bootstrap interval on a difference
 - Judge a difference against a stated minimum effect
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#two-means] Two means and their spreads say almost nothing about the difference
 
 *The naive comparison*
+
+The model to beat is the baseline; the new candidate is the challenger.
 
 | Model, five time-ordered folds | Mean average precision | Spread over folds |
 | --- | --- | --- |
@@ -100,7 +104,7 @@ The test months, 21 to 24, are opened once today, in the last lab, after every c
 
 No model is refitted. It works for any score: average precision, SAR, a recall.
 
-#### [day4#two-intervals] The difference is real, in ranking and in riyals
+#### [day4#two-intervals] Is the difference real, in ranking and in riyals?
 
 *The result*
 
@@ -109,11 +113,13 @@ No model is refitted. It works for any score: average precision, SAR, a recall.
 | Average precision, mean of folds | +0.0124 | +0.0059 to +0.0198 |
 | Saving per 1,000 appointments, top quarter called | SAR +116 | SAR +46 to +201 |
 
-Neither interval contains zero. The one in SAR is the one a manager can use.
+Neither interval contains zero: the difference is real. The one in SAR is the one a manager can use.
 
-#### [day4#minimum-effect] A minimum effect, stated in advance, gives three verdicts
+#### [day4#minimum-effect] A line drawn in advance turns an interval into one of three verdicts
 
 *Better by enough?*
+
+The minimum effect: the smallest gain worth a change of model, set by the owner before the comparison.
 
 - **Adopt.** The whole interval is above the minimum.
 - **Undecided.** The interval contains the minimum.
@@ -128,13 +134,13 @@ Neither interval contains zero. The one in SAR is the one a manager can use.
 | Section | What it says for the no-show model |
 | --- | --- |
 | **Question** | Does the challenger beat the baseline by at least SAR 150 per 1,000? |
-| **Method** | Same features, same 21,351 rows of five folds; paired bootstrap, 400 resamples, seed 201 |
+| **Method** | Same features, same 21,351 rows of five folds; paired bootstrap, 400 resamples, random seed 201 |
 | **Result and verdict** | SAR +116, interval +46 to +201: better; undecided against the minimum |
 | **Limits** | Rows of one patient resampled independently; one comparison planned and run |
 
 > **What goes wrong.** Ten comparisons run, the clearest one reported. Say how many were run.
 
-#### [day4#check-interval] What is the verdict?
+#### [day4#check-interval] Which verdict do you report?
 
 *Checkpoint*
 
@@ -170,6 +176,8 @@ Run a paired bootstrap over validation folds, report the difference between chal
 - Explain why a tool's own validation score can differ from the score on future months
 - Check a vendor's performance claim on the clinic's own months before adoption
 
+Course map: Day 4 of 4, session 2 of 4
+
 #### [day4#two-challengers] A tool's leaderboard and a vendor's brochure are claims, not comparisons
 
 *Challengers you did not build*
@@ -191,9 +199,9 @@ Run a paired bootstrap over validation folds, report the difference between chal
 | Logistic, C = 0.1 | 0.334 |
 
 - Own score: a random fifth of months 1 to 16, mixed across time and patients
-- The champion's 0.447 is on months 17 to 20: other rows, other base rate
+- The champion, the model in use, scores 0.447 on months 17 to 20: other rows, other base rate
 
-#### [day4#equal-terms] On the same rows the blend is ahead by 0.007: real, and small
+#### [day4#equal-terms] The blend and the champion on the same rows
 
 *On equal terms*
 
@@ -203,7 +211,7 @@ Run a paired bootstrap over validation folds, report the difference between chal
 | Automated blend | 0.4531 |
 | Difference, 95% paired interval | +0.0066 (+0.0015 to +0.0118) |
 
-About half the gain of Lab 4.1, which did not clear SAR 150; three models to run and explain against one.
+Real, and small: about half the gain of Lab 4.1, which did not clear SAR 150; three models to run and explain against one.
 
 #### [day4#vendor-claim] The brochure says 0.85; on the clinic's months the vendor scores 0.60
 
@@ -254,6 +262,8 @@ Run a stand-in automated tool with its defaults, score its blend on the champion
 - Compare two models in a mirrored run on the same rows, with a hold-back group when decisions change outcomes
 - Review the rows on which two models disagree
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#pilot-trap] A pilot in volunteer clinics compares clinics as much as models
 
 *After the comparison, use*
@@ -301,7 +311,7 @@ The pilot's verdict: the challenger loses SAR 159. The volunteers simply have fe
 
 A random hold-back keeps untouched outcomes. Its price: no calls for 10% of patients, and a wide interval.
 
-#### [day4#check-mirrored] What is wrong with this pilot?
+#### [day4#check-mirrored] Where does this pilot go wrong?
 
 *Checkpoint*
 
@@ -337,6 +347,8 @@ Compare the two models through a volunteer pilot and through a mirrored run on t
 - Review someone else's notebook in a fixed order: rows, split, preparation, tuning, metric
 - Write a model card per version that states use, limits, changes and who is harmed by each error
 
+Course map: Day 4 of 4, session 4 of 4
+
 #### [day4#what-a-result-is] A result that cannot be re-run is an anecdote
 
 *The last habit*
@@ -350,10 +362,10 @@ Compare the two models through a volunteer pilot and through a mirrored run on t
 
 #### [day4#seed-and-lock] Fix the randomness and the versions, and say which you fixed
 
-*Two sources of drift*
+*Two reasons a result moves*
 
 - **The seed.** One value, set in one place, passed to every sampler and the bootstrap. Two runs then agree to the last digit.
-- **The lock file.** `uv sync --locked` installs the versions in `uv.lock`. A library release can move a result with no change to your code.
+- **The lock file.** It lists the exact version of every package; `uv sync --locked` installs the versions in `uv.lock`. A library release can move a result with no change to your code.
 
 #### [day4#clean-clone] Clone into an empty folder and run it there
 
@@ -380,7 +392,7 @@ uv run --locked python reproduce.py --out artifacts/clean.json
 | --- | --- | --- |
 | **1 · Rows** | Rows and columns that exist at the moment? | Same-day bookings; `billed_sar` |
 | **2 · Split** | Like the rows at use? | Random |
-| **3 · Preparation** | Learnt from training rows only? | Scaler and SMOTE before the split |
+| **3 · Preparation** | Learnt from training rows only? | Scaler and synthetic oversampling (SMOTE) before the split |
 | **4 · Tuning** | Chosen on rows that do not report? | Grid chosen on the test rows |
 | **5 · Metric** | Answers the decision? | Accuracy 0.94 on 50/50 rows |
 
@@ -426,7 +438,7 @@ model = joblib.load("artifacts/noshow.joblib")   # 287 KB
 model.predict_proba(tomorrow)[:, 1]              # raw rows in, probabilities out
 ```
 
-No second copy of the imputation to drift. Load only files you produced: unpickling runs code.
+No second copy of the imputation to drift. Load only files you produced: loading one runs the code inside it.
 
 #### [day4#check-reproduce] Why does the reviewer get other numbers?
 

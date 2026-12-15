@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.6",
+  "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T15:00:47Z",
-    "version": "2027.4.1",
-    "commit": "6b2bace"
+    "at": "2026-12-15T23:22:25Z",
+    "version": "2027.5.0",
+    "commit": "ac0b8fe"
   },
   "lang": "en",
   "dir": "ltr",
@@ -29,71 +29,89 @@
     },
     {
       "deck": "day1",
-      "id": "four-days",
+      "id": "course-map",
       "n": 3,
       "session": 0,
+      "title": "The course at a glance",
+      "text": "Machine Learning Foundations and Model Evaluation The course at a glance Day 1 You are here Frame and prepare Frame the decision, then the task Lab 1.1 Baselines before models Lab 1.2 Features in a pipeline Lab 1.3 Time, history and one implementation Lab 1.4 Day 2 Models and validation Linear models and regularisation Lab 2.1 Boosted trees and an honest search Lab 2.2 The validation scheme decides the score Lab 2.3 Hunting leakage Lab 2.4 Day 3 Metrics, errors and labels Metrics that match the decision Lab 3.1 Calibration by bands and thresholds Lab 3.2 Errors by slice, and one fix Lab 3.3 Labels you can trust Lab 3.4 Day 4 Compare, adopt and report Is the challenger better Lab 4.1 Automated and pretrained challengers Lab 4.2 Champion and challenger in use Lab 4.3 Reproduce, review and a model card Lab 4.4 Capstone A prediction project and its defence",
+      "href": "../slides/day1.html#course-map"
+    },
+    {
+      "deck": "day1",
+      "id": "four-days",
+      "n": 4,
+      "session": 0,
       "title": "Four days from a desk's question to a result anyone can re-run",
-      "text": "The course Four days from a desk's question to a result anyone can re-run Frame and prepare Decision, task type, baseline, pipeline, history Day 1 Models and validation Linear, boosted, honest search, schemes, leaks Day 2 Metrics, errors and labels Curves, calibration, slices, label agreement Day 3 Compare, adopt and report Intervals, challengers, use, model card Day 4 Day 5 is yours: a prediction project on another dataset, defended live.",
+      "text": "The course Four days from a desk's question to a result anyone can re-run Day 5 is yours: a prediction project on another dataset, defended live.",
       "href": "../slides/day1.html#four-days"
     },
     {
       "deck": "day1",
       "id": "case-clinic-network",
-      "n": 4,
+      "n": 5,
       "session": 0,
       "title": "A private network of family clinics wants to know whom to remind",
-      "text": "The case study A private network of family clinics wants to know whom to remind The network A fictional network of 12 family clinics in four cities. 60,000 synthetic appointments over 24 months. The problem One appointment in six is missed without notice. The reminder desk can call about a quarter of tomorrow's patients. The model The no-show model ranks tomorrow's appointments by risk. You build it and defend its numbers. Synthetic, and treated as sensitive. No row describes a real person; every lab handles the data as health data.",
+      "text": "The case study A private network of family clinics wants to know whom to remind The network 12 fictional family clinics in four cities; 60,000 synthetic appointments over 24 months. The problem One appointment in six is missed without notice; the desk can call a quarter of tomorrow's. The model Ranks tomorrow's appointments by no-show risk. You build it and defend it. Synthetic, handled as health data. No row describes a real person.",
       "href": "../slides/day1.html#case-clinic-network"
     },
     {
       "deck": "day1",
       "id": "s1",
-      "n": 5,
+      "n": 6,
       "session": 1,
       "title": "Frame the decision, then the task",
-      "text": "Session 1 Frame the decision, then the task State the target, the unit and the moment of a prediction from the decision it serves Separate the columns known at the moment of prediction from those recorded later, and justify the ones kept Choose classification, regression or ranking from what the decision needs, and compute MAE and MAPE by hand 01",
+      "text": "Session 1 Frame the decision, then the task State the target, the unit and the moment of a prediction from the decision it serves Separate the columns known at the moment of prediction from those recorded later, and justify the ones kept Choose classification, regression or ranking from what the decision needs, and compute MAE and MAPE by hand 01 Day 1 Frame and prepare You are here Day 2 Models and validation Day 3 Metrics, errors and labels Day 4 Compare, adopt and report Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
       "deck": "day1",
+      "id": "course-assumes",
+      "n": 7,
+      "session": 1,
+      "title": "What this course assumes you know",
+      "text": "Refresher What this course assumes you know A feature is a column the model reads; the label, or target, is what it predicts. Held-out rows score a model: in cross-validation, folds take turns as the validation set, to choose; the test set reports once. A linear model adds weighted columns; a decision tree splits rows by yes-or-no questions. Precision: the share of flagged rows that are positive. Recall: the share of positives flagged. Leakage: the model trains on what it will not have in use, so its score promises too much. More depth: FN-105.",
+      "href": "../slides/day1.html#course-assumes"
+    },
+    {
+      "deck": "day1",
       "id": "decision-first",
-      "n": 6,
+      "n": 8,
       "session": 1,
       "title": "A prediction is worth what the decision it changes is worth",
-      "text": "Start at the end A prediction is worth what the decision it changes is worth 1 · The decision Whom does the desk call this evening? → 2 · The prediction How likely is each patient not to come? → 3 · The data What is known about each appointment this evening? What goes wrong. Teams start at step 3 and predict a column. The model answers a question nobody asked.",
+      "text": "Start at the end A prediction is worth what the decision it changes is worth 1 · The decision Whom does the desk call this evening? → 2 · The prediction How likely is each patient not to come? → 3 · The data What is known about each appointment by then? What goes wrong. Teams start at step 3: the model answers a question nobody asked.",
       "href": "../slides/day1.html#decision-first"
     },
     {
       "deck": "day1",
       "id": "target-unit-moment",
-      "n": 7,
+      "n": 9,
       "session": 1,
       "title": "Three lines fix the task before any code",
-      "text": "The framing Three lines fix the task before any code Target no_show: 1 when the patient did not come and did not cancel. Unit One appointment, not one patient: the same patient is safe on Sunday and a risk on Thursday. Moment The evening before, when the call list is built. Everything the model reads must exist by then. Change any of the three and you have a different project.",
+      "text": "The framing Three lines fix the task before any code Target no_show: 1 when the patient did not come and did not cancel. Unit One appointment, not one patient: one patient can be safe on Sunday, a risk on Thursday. Moment The evening before, when the list is built: all the model reads must exist by then. Change one and it is a different project.",
       "href": "../slides/day1.html#target-unit-moment"
     },
     {
       "deck": "day1",
       "id": "known-at-the-moment",
-      "n": 8,
+      "n": 10,
       "session": 1,
       "title": "Every column starts to exist at some time",
-      "text": "The moment decides the columns Every column starts to exist at some time Recorded Columns in the export The evening before At registration age, district, insurer, distance_km, … known At booking clinic, service, booking_channel, booked_at, … known After the appointment no_show, billed_sar, waiting_minutes does not exist yet The bill is the answer, written a day late. A model given billed_sar scores near 100% on old data: target leakage.",
+      "text": "When columns exist Every column starts to exist at some time Recorded Columns in the export The evening before At registration age, district, insurer, distance_km, … known At booking clinic, service, booking_channel, booked_at, … known After the appointment no_show, billed_sar, waiting_minutes does not exist yet The bill is the answer, written a day late. A model given billed_sar scores near 100% on old data: leakage.",
       "href": "../slides/day1.html#known-at-the-moment"
     },
     {
       "deck": "day1",
       "id": "population",
-      "n": 9,
+      "n": 11,
       "session": 1,
       "title": "A fifth of the export cannot be scored the evening before",
-      "text": "Which rows A fifth of the export cannot be scored the evening before All 60,000 16.4% Booked ahead: 48,359 18.0% Same day: 11,641 9.8% Same-day bookings allow no call the evening before They leave this model's population The rate of the rows you score is 18.0%",
+      "text": "Which rows A fifth of the export cannot be scored the evening before All 60,000 16.4% Booked ahead: 48,359 18.0% Same day: 11,641 9.8% Same-day bookings allow no call the evening before They leave this model's population The rows you score: 18.0% no-shows",
       "href": "../slides/day1.html#population"
     },
     {
       "deck": "day1",
       "id": "cost-of-errors",
-      "n": 10,
+      "n": 12,
       "session": 1,
       "title": "The two errors do not cost the same",
       "text": "Two ways to be wrong The two errors do not cost the same Error What happens Cost Missed no-show Nobody called; the slot stays empty SAR 150 Needless call A patient who was coming is called SAR 12 Break-even. A call saves the slot three times in ten, so it pays when p × 0.30 × 150 > 12: above a no-show probability of 0.267.",
@@ -102,43 +120,43 @@
     {
       "deck": "day1",
       "id": "minimisation",
-      "n": 11,
+      "n": 13,
       "session": 1,
       "title": "Known is not the same as justified",
-      "text": "Responsible use Known is not the same as justified Data minimisation: use only the personal data the purpose needs nationality_group and sex are known and left out patient_id joins a history; it is never a feature district stays, and is checked on Day 3 as a possible proxy Who decides The engineer proposes a reason per column. The data protection officer signs.",
+      "text": "Responsible use Known is not the same as justified Data minimisation: use only the personal data the purpose needs nationality_group and sex are known and left out patient_id joins a history; it is never a feature district stays; Day 3 checks whether it stands in for a left-out column Who decides The engineer proposes a reason per column. The data protection officer signs.",
       "href": "../slides/day1.html#minimisation"
     },
     {
       "deck": "day1",
       "id": "task-choice",
-      "n": 12,
+      "n": 14,
       "session": 1,
       "title": "The decision says what to predict: a class, a number or an order",
-      "text": "Which kind of task The decision says what to predict: a class, a number or an order The decision needs Task A question at the clinics A yes or no per row Classification Send an automatic text to this patient? A number per row Regression How many minutes will this patient wait? An order, under a capacity Ranking Whom does the desk call first, with 200 calls? Groups, with no outcome column Clustering (no label) Which patients behave alike? The no-show model predicts a class and is used as a ranking: the desk calls a quarter.",
+      "text": "Which kind of task The decision says what to predict: a class, a number or an order The decision needs Task At the clinics A yes or no per row Classification Text this patient automatically? A number per row Regression How many minutes will this patient wait? An order, under a capacity Ranking Whom to call first, with 200 calls? Groups, with no outcome column Clustering (no label) Which patients behave alike? The no-show model predicts a class, used as a ranking.",
       "href": "../slides/day1.html#task-choice"
     },
     {
       "deck": "day1",
       "id": "mae-mape",
-      "n": 13,
+      "n": 15,
       "session": 1,
-      "title": "For a number, MAE answers in minutes and MAPE in percent",
-      "text": "Errors in the unit of the decision For a number, MAE answers in minutes and MAPE in percent Appointment 1 2 3 4 5 Actual wait, minutes 12 25 3 40 18 Miss against the clinic's median, 19 7 6 16 21 1 Miss as a share of actual 58% 24% 533% 53% 6% MAE = 51 / 5 = 10.2 minutes. MAPE = 135%, or 35% without appointment 3.",
+      "title": "How far off is a predicted number, in minutes or in percent?",
+      "text": "Errors for a number How far off is a predicted number, in minutes or in percent? Appointment 1 2 3 4 5 Actual wait, minutes 12 25 3 40 18 Miss against the median, 19 7 6 16 21 1 Miss as a share of actual 58% 24% 533% 53% 6% Mean absolute error (MAE) = 51 / 5 = 10.2 minutes. Mean absolute percentage error (MAPE) = 135%, or 35% without appointment 3.",
       "href": "../slides/day1.html#mae-mape"
     },
     {
       "deck": "day1",
       "id": "check-framing",
-      "n": 14,
+      "n": 16,
       "session": 1,
       "title": "Which framing serves the desk?",
-      "text": "Checkpoint Which framing serves the desk? The desk builds tomorrow's call list each evening and can call a quarter of the patients. Which framing fits? One row per patient: will this patient miss any appointment this year? One row per appointment, at check-in: has the patient arrived? One row per appointment, the evening before: will the patient not come? One row per clinic day: how many patients will not come?",
+      "text": "Checkpoint Which framing serves the desk? The desk builds tomorrow's call list each evening and calls a quarter of the patients. Which framing fits? One row per patient: will this patient miss any appointment this year? One row per appointment, at check-in: has the patient arrived? One row per appointment, the evening before: will the patient not come? One row per clinic day: how many patients will not come?",
       "href": "../slides/day1.html#check-framing"
     },
     {
       "deck": "day1",
       "id": "lab-1-1",
-      "n": 15,
+      "n": 17,
       "session": 1,
       "title": "Frame the no-show task",
       "text": "Lab 1.1 · 25 min Frame the no-show task Write the target, unit and prediction time, mark the columns known then, decide which the clinic can justify, then name four task types and compute MAE and MAPE by hand. Open in Colab Read the export and its data dictionary 3 min Write the target, the unit and the moment 4 min Keep the rows the model can score at that moment 4 min Mark the columns known at that moment 5 min Data minimisation: which known columns to use 4 min Task type, and MAE and MAPE by hand 5 min ✱ Stretch: The break-even probability of a reminder call",
@@ -147,61 +165,61 @@
     {
       "deck": "day1",
       "id": "s2",
-      "n": 16,
+      "n": 18,
       "session": 2,
       "title": "Baselines before models",
-      "text": "Session 2 Baselines before models Build a majority-class baseline and say what its accuracy hides Write a rule baseline from two columns and score it as a ranking Price a call list with the desk's cost table 02",
+      "text": "Session 2 Baselines before models Build a majority-class baseline and say what its accuracy hides Write a rule baseline from two columns and score it as a ranking Price a call list with the desk's cost table 02 Day 1 Frame and prepare You are here Day 2 Models and validation Day 3 Metrics, errors and labels Day 4 Compare, adopt and report Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
       "deck": "day1",
       "id": "majority-trap",
-      "n": 17,
+      "n": 19,
       "session": 2,
       "title": "\"Everyone comes\" is right four times in five and finds nobody",
-      "text": "Before any model: a baseline \"Everyone comes\" is right four times in five and finds nobody 80.5% accuracy of predicting \"comes\" for every appointment of months 17 to 20 0% of no-shows found: the desk gets an empty list What goes wrong. Accuracy rewards the common class: the wrong yardstick when the decision is about the rare one.",
+      "text": "Before any model \"Everyone comes\" is right four times in five and finds nobody 80.5% accuracy (share right) of \"comes\" for every appointment, months 17 to 20 0% of no-shows found: the desk gets an empty list The score every new model must beat, first from a simple rule, is the baseline. What goes wrong. Accuracy rewards the common class; the decision is about the rare one.",
       "href": "../slides/day1.html#majority-trap"
     },
     {
       "deck": "day1",
       "id": "holdout-in-time",
-      "n": 18,
+      "n": 20,
       "session": 2,
       "title": "Hold out the latest months: the model will be used on later ones",
-      "text": "Where the holdout comes from Hold out the latest months: the model will be used on later ones Months 1 to 16: 29,431 rows 16.5% Months 17 to 20: 8,988 rows 19.5% The no-show rate rose between the blocks; a random split would hide it Months 21 to 24 are the test set: closed until Lab 4.4",
+      "text": "Where the holdout comes from Hold out the latest months: the model will be used on later ones Months 1 to 16: 29,431 rows 16.5% Months 17 to 20: 8,988 rows 19.5% The rate rose between the blocks; a random split would hide it Months 21 to 24 are the test set: closed until Lab 4.4",
       "href": "../slides/day1.html#holdout-in-time"
     },
     {
       "deck": "day1",
       "id": "rule-card",
-      "n": 19,
+      "n": 21,
       "session": 2,
       "title": "A card with fifteen rates is already a ranking",
-      "text": "A rule baseline A card with fifteen rates is already a ranking No-show rate in months 1 to 16, % 1-2 days ahead 3-7 8-14 15 or more App 13.2 16.0 17.7 30.5 Phone 14.5 17.0 18.1 21.0 Front desk 6.7 14.3 14.8 none Referral 14.2 13.4 17.0 18.1 Each appointment gets its cell's rate: no model, and a supervisor can read it.",
+      "text": "A rule baseline A card with fifteen rates is already a ranking No-show rate in months 1 to 16, % 1-2 days ahead 3-7 8-14 15 or more App 13.2 16.0 17.7 30.5 Phone 14.5 17.0 18.1 21.0 Front desk 6.7 14.3 14.8 none Referral 14.2 13.4 17.0 18.1 Each appointment gets its cell's rate: no model, readable by a supervisor.",
       "href": "../slides/day1.html#rule-card"
     },
     {
       "deck": "day1",
       "id": "ranking-scores",
-      "n": 20,
+      "n": 22,
       "session": 2,
       "title": "Two ranking scores, two different floors",
-      "text": "Scoring a ranking Two ranking scores, two different floors Score Question it answers Floor (random order) ROC AUC How often is a no-show ranked above a patient who came? 0.50 Average precision How pure is the top of the list, at every depth? the base rate: 0.195 here Read a score next to its floor. An average precision of 0.23 is weak at a base rate of 0.195, strong at 0.02.",
+      "text": "Scoring a ranking Two ranking scores, two different floors Score Question it answers Floor (random order) ROC AUC area under the receiver operating characteristic curve How often is a no-show ranked above a patient who came? 0.50 Average precision How pure is the top of the list, at every depth? the base rate, the share of no-shows: 0.195 here Read a score next to its floor: 0.23 is weak at a base rate of 0.195, strong at 0.02.",
       "href": "../slides/day1.html#ranking-scores"
     },
     {
       "deck": "day1",
       "id": "capacity-and-saving",
-      "n": 21,
+      "n": 23,
       "session": 2,
-      "title": "The card ranks better than chance, and its calls still lose money",
-      "text": "Scoring a decision The card ranks better than chance, and its calls still lose money Call list for months 17 to 20 Average precision No-shows reached Calls that hit Saving per 1,000 Call nobody 0.195 0% SAR 0 A random quarter 0.203 26% 20% SAR -707 The card's top quarter 0.232 30% 24% SAR -321 The bar for the no-show model. A call pays above a 26.7% hit rate; the card reaches 24%.",
+      "title": "Scoring the card as a call list",
+      "text": "Scoring a decision Scoring the card as a call list Call list for months 17 to 20 Average precision No-shows reached Calls that hit Saving per 1,000 Call nobody 0.195 0% SAR 0 A random quarter 0.203 26% 20% SAR -707 The card's top quarter 0.232 30% 24% SAR -321 The bar. A call pays above a 26.7% hit rate; the card reaches 24%.",
       "href": "../slides/day1.html#capacity-and-saving"
     },
     {
       "deck": "day1",
       "id": "check-accuracy",
-      "n": 22,
+      "n": 24,
       "session": 2,
       "title": "What does 82% accuracy tell the director?",
       "text": "Checkpoint What does 82% accuracy tell the director? A vendor's no-show model is 82% accurate on months 17 to 20, where 19.5% of appointments were missed. What is the fair reading? Almost nothing: predicting \"comes\" for everyone scores 80.5% It finds 82% of the no-shows It is far better than chance, which is 50% 82% of its reminder calls reach a no-show",
@@ -210,7 +228,7 @@
     {
       "deck": "day1",
       "id": "lab-1-2",
-      "n": 23,
+      "n": 25,
       "session": 2,
       "title": "Two baselines on a holdout",
       "text": "Lab 1.2 · 25 min Two baselines on a holdout Build a majority-class and a simple rule baseline and score both on a time-ordered holdout: ranking, and the saving when the desk calls a quarter. Open in Colab Split off a time-ordered holdout; read the base rate 4 min The majority baseline and what it hides 5 min A rule baseline: rate by channel and lead time 7 min Score both: ranking and saving 5 min The number to beat, in one line 4 min ✱ Stretch: A \"missed before\" rule from the patient's history",
@@ -219,43 +237,43 @@
     {
       "deck": "day1",
       "id": "s3",
-      "n": 24,
+      "n": 26,
       "session": 3,
       "title": "Features in a pipeline",
-      "text": "Session 3 Features in a pipeline Run data checks for invalid values and missing values, and test whether missingness carries information Assemble imputation with indicator flags, encoding for nominal and ordered categories that accepts unseen ones, and scaling into one pipeline Run the pipeline inside cross-validation and pass a leakage test 03",
+      "text": "Session 3 Features in a pipeline Run data checks for invalid values and missing values, and test whether missingness carries information Assemble imputation with indicator flags, encoding for nominal and ordered categories that accepts unseen ones, and scaling into one pipeline Run the pipeline inside cross-validation and pass a leakage test 03 Day 1 Frame and prepare You are here Day 2 Models and validation Day 3 Metrics, errors and labels Day 4 Compare, adopt and report Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
       "deck": "day1",
       "id": "checks-first",
-      "n": 25,
+      "n": 27,
       "session": 3,
       "title": "Five minutes of checks save a week of wrong models",
-      "text": "Before training Five minutes of checks save a week of wrong models Check In the appointments What you do Impossible values 45 ages above 110 Turn into missing; tell the owner of the form Negative durations, repeated identifiers 0 and 0 Nothing; keep the checks Missing shares distance 9.9%, age 5.7%, insurer 4.2%, district 2.2% Impute inside the pipeline Number of categories district 216, doctor 132, insurer 37 Group rare values",
+      "text": "Before training Five minutes of checks save a week of wrong models Check In the appointments What you do Impossible values 45 ages above 110 Set to missing; tell the form's owner Negative durations, repeated identifiers 0 and 0 Nothing; keep the checks Missing shares distance 9.9%, age 5.7%, insurer 4.2%, district 2.2% Fill in later, from training rows Number of categories district 216, doctor 132, insurer 37 Group rare values",
       "href": "../slides/day1.html#checks-first"
     },
     {
       "deck": "day1",
       "id": "missing-not-random",
-      "n": 26,
+      "n": 28,
       "session": 3,
-      "title": "Values are rarely missing at random",
-      "text": "Missing values Values are rarely missing at random Eleven clinics 5% to 8% C4-2 63% Share of rows without distance_km, by clinic One clinic's registration form does not ask for the address \"Missing\" there means \"patient of C4-2\", not \"unknown\"",
+      "title": "Values are rarely missing by chance",
+      "text": "Missing values Values are rarely missing by chance Eleven clinics 5% to 8% C4-2 63% Share of rows without distance_km, by clinic One clinic's registration form does not ask for the address \"Missing\" there means \"patient of C4-2\", not \"unknown\"",
       "href": "../slides/day1.html#missing-not-random"
     },
     {
       "deck": "day1",
       "id": "missing-flag-decision",
-      "n": 27,
+      "n": 29,
       "session": 3,
-      "title": "Compare the outcome where a value is missing with where it is present",
-      "text": "Is the gap a signal? Compare the outcome where a value is missing with where it is present Column, share missing No-show if present If missing Gap, 95% interval last_hba1c 28.6%: no test in a year 0.167 0.346 +0.16 to +0.20 weight_kg 15.6%: scale skipped 0.219 0.217 -0.02 to +0.02 A flag earns its column when the gap carries the outcome and its cause persists at the moment of prediction.",
+      "title": "Compare the outcome with the value missing and present",
+      "text": "Is the gap a signal? Compare the outcome with the value missing and present Column, share missing No-show if present If missing Gap, 95% interval last_hba1c 28.6%: no test in a year 0.167 0.346 +0.16 to +0.20 weight_kg 15.6%: scale skipped 0.219 0.217 -0.02 to +0.02 A 95% interval is built to hold the true gap 95 times in 100. A flag earns its column when the gap carries the outcome and its cause persists at prediction time.",
       "href": "../slides/day1.html#missing-flag-decision"
     },
     {
       "deck": "day1",
       "id": "impute-encode-scale",
-      "n": 28,
+      "n": 30,
       "session": 3,
       "title": "Each preparation learns something from the data",
       "text": "Three preparations Each preparation learns something from the data Impute Fill a missing number with the median, add a 0/1 flag. Learns: the median. Encode One-hot: one 0/1 column per category; rare values share one. Learns: the categories. Scale Subtract the mean, divide by the spread. Learns: the mean and the spread. Trees do not need scaling. Linear models with a penalty do (Day 2).",
@@ -264,7 +282,7 @@
     {
       "deck": "day1",
       "id": "high-cardinality",
-      "n": 29,
+      "n": 31,
       "session": 3,
       "title": "216 districts need more care than four booking channels",
       "text": "Many categories 216 districts need more care than four booking channels Option What it does Risk Integer codes Each district gets a number, 1 to 216 Invents an order and distances One-hot, every value 216 columns, most almost empty Noise Group rare values Values seen under 150 times share one column Loses detail in small districts Target encoding Each district becomes its training no-show rate Leaks unless fitted inside each fold The course groups: 90 columns reach the model in fold 1.",
@@ -273,16 +291,16 @@
     {
       "deck": "day1",
       "id": "ordered-categories",
-      "n": 30,
+      "n": 32,
       "session": 3,
-      "title": "Integer codes suit a category with a real order, given in that order",
-      "text": "Ordered categories Integer codes suit a category with a real order, given in that order Lead-time band, days 1-2 3-7 8-14 15+ No-show rate, months 1-16 0.114 0.160 0.177 0.261 Codes in order 0 1 2 3 Codes sorted as text (default) 0 2 3 1 Linear model One weight: each band adds the same step. On the text codes, 15+ gets 0.158, not 0.261. Tree A split such as \"code ≤ 2\" uses only the order. A wrong order needs extra splits.",
+      "title": "Integer codes suit an ordered category, given in its order",
+      "text": "Ordered categories Integer codes suit an ordered category, given in its order Lead-time band, days 1-2 3-7 8-14 15+ No-show rate, months 1-16 0.114 0.160 0.177 0.261 Codes in order 0 1 2 3 Codes sorted as text (default) 0 2 3 1 Linear model One weight: each band adds the same step. On the text codes, 15+ gets 0.158, not 0.261. Tree A split such as \"code ≤ 2\" uses only the order. A wrong order needs extra splits.",
       "href": "../slides/day1.html#ordered-categories"
     },
     {
       "deck": "day1",
       "id": "serving-shape",
-      "n": 31,
+      "n": 33,
       "session": 3,
       "title": "Columns made from tomorrow's batch do not match the model's columns",
       "text": "At serving time Columns made from tomorrow's batch do not match the model's columns X_train = pd.get_dummies(train[LOW]) # months 1 to 16: 29 columns model.fit(X_train, train.no_show) X_batch = pd.get_dummies(batch[LOW]) # one clinic, one day: 7 rows, 7 columns model.predict_proba(X_batch) # ValueError: The feature names should match those that were passed during fit. Fitted encoder OneHotEncoder(handle_unknown=\"ignore\"): the same batch gives 29 columns. An unseen category A new channel kiosk: still 29 columns; its block is all zeros.",
@@ -291,7 +309,7 @@
     {
       "deck": "day1",
       "id": "fit-on-train-only",
-      "n": 32,
+      "n": 34,
       "session": 3,
       "title": "Whatever is learnt from data is learnt from training rows only",
       "text": "The one rule Whatever is learnt from data is learnt from training rows only 1 · Split Training and held-out rows of one fold → 2 · Fit Median, categories, scale, model: on training rows → 3 · Apply The fitted steps score the held-out rows The shortcut. Prepare the whole table, then split: every held-out row has shaped its own preparation.",
@@ -300,16 +318,16 @@
     {
       "deck": "day1",
       "id": "pipeline-code",
-      "n": 33,
+      "n": 35,
       "session": 3,
-      "title": "A pipeline makes the rule impossible to break by accident",
-      "text": "In code A pipeline makes the rule impossible to break by accident prepare = ColumnTransformer([ (\"num\", Pipeline([ (\"impute\", SimpleImputer(strategy=\"median\", add_indicator=True)), (\"scale\", StandardScaler())]), NUMERIC), (\"low\", Pipeline([(\"fill\", fill), (\"onehot\", OneHotEncoder(handle_unknown=\"ignore\"))]), LOW), (\"high\", Pipeline([(\"fill\", fill), (\"onehot\", OneHotEncoder(handle_unknown=\"infrequent_if_exist\", min_frequency=150))]), HIGH), ]) pipe = Pipeline([(\"prepare\", prepare), (\"model\", LogisticRegression(C=0.1))]) pipe.fit(train, train.no_show) # every statistic comes from train",
+      "title": "One object makes the rule impossible to break by accident",
+      "text": "In code One object makes the rule impossible to break by accident prepare = ColumnTransformer([ (\"num\", Pipeline([ (\"impute\", SimpleImputer(strategy=\"median\", add_indicator=True)), (\"scale\", StandardScaler())]), NUMERIC), (\"low\", Pipeline([(\"fill\", fill), (\"onehot\", OneHotEncoder(handle_unknown=\"ignore\"))]), LOW), (\"high\", Pipeline([(\"fill\", fill), (\"onehot\", OneHotEncoder(handle_unknown=\"infrequent_if_exist\", min_frequency=150))]), HIGH), ]) pipe = Pipeline([(\"prepare\", prepare), (\"model\", LogisticRegression(C=0.1))]) pipe.fit(train, train.no_show) # every statistic comes from train A pipeline fits the preparation and the model as one object.",
       "href": "../slides/day1.html#pipeline-code"
     },
     {
       "deck": "day1",
       "id": "leak-test",
-      "n": 34,
+      "n": 36,
       "session": 3,
       "title": "Spoil some held-out rows; the other predictions must not move",
       "text": "A test, not a promise Spoil some held-out rows; the other predictions must not move The shortcut An untouched held-out prediction moves by up to 0.455. The pipeline Largest change: 0.000000. The test passes. Keep the test. U.leakage_test runs in seconds.",
@@ -318,16 +336,16 @@
     {
       "deck": "day1",
       "id": "fold-scores",
-      "n": 35,
+      "n": 37,
       "session": 3,
       "title": "Five folds give a mean and a spread, and a floor per fold",
-      "text": "First model in the pipeline Five folds give a mean and a spread, and a floor per fold Fold Validation months Training rows Base rate Average precision 1 11-12 17,068 0.165 0.247 2 13-14 20,967 0.138 0.224 3 15-16 25,175 0.188 0.257 4 17-18 29,431 0.194 0.279 5 19-20 33,791 0.197 0.300 Logistic regression, booking columns: mean 0.262, spread 0.029.",
+      "text": "First model in the pipeline Five folds give a mean and a spread, and a floor per fold Fold Validation months Training rows Base rate Average precision 1 11-12 17,068 0.165 0.247 2 13-14 20,967 0.138 0.224 3 15-16 25,175 0.188 0.257 4 17-18 29,431 0.194 0.279 5 19-20 33,791 0.197 0.300 A linear model, booking columns: mean 0.262, spread 0.029.",
       "href": "../slides/day1.html#fold-scores"
     },
     {
       "deck": "day1",
       "id": "check-scaler",
-      "n": 36,
+      "n": 38,
       "session": 3,
       "title": "Where does the median come from?",
       "text": "Checkpoint Where does the median come from? You validate on months 19 and 20 and train on months 1 to 18. A validation row has no age. Which median fills it? The median age of all 20 months The median age of months 19 and 20 None: rows without an age are dropped The median age of months 1 to 18",
@@ -336,7 +354,7 @@
     {
       "deck": "day1",
       "id": "lab-1-3",
-      "n": 37,
+      "n": 39,
       "session": 3,
       "title": "One pipeline inside cross-validation",
       "text": "Lab 1.3 · 25 min One pipeline inside cross-validation Assemble imputation, encoding and scaling into one pipeline, run it inside time-ordered folds and pass the provided leakage test that the usual shortcut fails. Open in Colab Data checks: missing shares and impossible values 4 min The shortcut, and the leakage test that catches it 4 min Assemble the pipeline: impute, encode, scale 8 min Run it inside the folds 5 min Pass the leakage test; record the fold scores 4 min ✱ Stretch: Target encoding for the district, inside the pipeline",
@@ -345,25 +363,25 @@
     {
       "deck": "day1",
       "id": "s4",
-      "n": 38,
+      "n": 40,
       "session": 4,
       "title": "Time, history and one implementation",
-      "text": "Session 4 Time, history and one implementation Derive calendar features from two time stamps Compute history features from earlier rows only and prove with a time-travel test that they do not read the future Detect train-serve skew with a parity test between two implementations of a feature 04",
+      "text": "Session 4 Time, history and one implementation Derive calendar features from two time stamps Compute history features from earlier rows only and prove with a time-travel test that they do not read the future Detect train-serve skew with a parity test between two implementations of a feature 04 Day 1 Frame and prepare You are here Day 2 Models and validation Day 3 Metrics, errors and labels Day 4 Compare, adopt and report Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
       "deck": "day1",
       "id": "calendar-features",
-      "n": 39,
+      "n": 41,
       "session": 4,
       "title": "A time stamp is several features, all known at booking",
-      "text": "From two time stamps A time stamp is several features, all known at booking Feature From Why it may matter lead_days appointment date minus booking date Old bookings are forgotten weekday day of the appointment Weekends differ hour slot of the appointment Early and late slots differ A model cannot read a date. You decide what it becomes.",
+      "text": "From two time stamps A time stamp is several features, all known at booking Feature From Why it may matter lead_days appointment date minus booking date Old bookings are forgotten weekday day of the appointment Weekends differ hour slot of the appointment Early and late slots differ A model cannot read a date. You turn it into calendar features.",
       "href": "../slides/day1.html#calendar-features"
     },
     {
       "deck": "day1",
       "id": "history-idea",
-      "n": 40,
+      "n": 42,
       "session": 4,
       "title": "What a patient did before is the strongest signal you have",
       "text": "The patient's past What a patient did before is the strongest signal you have prior_visits Appointments before this one. prior_no_show_rate The share of those missed, smoothed. days_since_last Missing for a first visit. History features aggregate earlier rows of the same patient.",
@@ -372,7 +390,7 @@
     {
       "deck": "day1",
       "id": "future-in-feature",
-      "n": 41,
+      "n": 43,
       "session": 4,
       "title": "One line of pandas puts the future into every row",
       "text": "The tempting line One line of pandas puts the future into every row # the patient's no-show rate ... over ALL of the patient's rows df[\"patient_rate\"] = df.groupby(\"patient_id\").no_show.transform(\"mean\") The rate contains the row's own outcome and every later one Brilliant on old data; tomorrow it cannot be computed",
@@ -381,7 +399,7 @@
     {
       "deck": "day1",
       "id": "past-only",
-      "n": 42,
+      "n": 44,
       "session": 4,
       "title": "Sort by time, accumulate, and stop one row early",
       "text": "The honest version Sort by time, accumulate, and stop one row early d = df.sort_values(\"appointment_at\") g = d.groupby(\"patient_id\").no_show seen = g.cumcount() # appointments before this one missed = g.cumsum() - d.no_show # misses before this one overall = (d.no_show.cumsum() - d.no_show) / np.maximum(1, np.arange(len(d))) rate = (missed + 3 * overall) / (seen + 3) Subtract the row's own outcome. A cumulative sum includes the current row; the feature must not.",
@@ -390,7 +408,7 @@
     {
       "deck": "day1",
       "id": "smoothing",
-      "n": 43,
+      "n": 45,
       "session": 4,
       "title": "One missed appointment out of one is not a 100% habit",
       "text": "Short histories One missed appointment out of one is not a 100% habit History Raw rate Smoothed, overall rate 16% No earlier appointment undefined 16% 1 earlier, missed 100% 37% 10 earlier, 5 missed 50% 42% 30 earlier, 15 missed 50% 47% (missed + 3 × overall) / (seen + 3)",
@@ -399,43 +417,43 @@
     {
       "deck": "day1",
       "id": "time-travel-test",
-      "n": 44,
+      "n": 46,
       "session": 4,
       "title": "Change the future; the past must not notice",
-      "text": "A second test Change the future; the past must not notice 1 · Compute The features as they are → 2 · Rewrite the future Flip outcomes from month 13 on → 3 · Compare Months 1 to 12 must not change The tempting line fails it. The honest version passes on all three features.",
+      "text": "A second test Change the future; the past must not notice 1 · Compute The features as they are → 2 · Rewrite the future Flip outcomes from month 13 on → 3 · Compare Months 1 to 12 must not change The tempting line fails. The honest version passes on all three features.",
       "href": "../slides/day1.html#time-travel-test"
     },
     {
       "deck": "day1",
       "id": "history-gain",
-      "n": 45,
+      "n": 47,
       "session": 4,
-      "title": "Three history columns lift every fold",
-      "text": "What the features are worth Three history columns lift every fold Booking columns only 0.262 With history 0.386 Mean average precision, five folds, same model 24% of rows are first appointments: no history",
+      "title": "What do three history columns add?",
+      "text": "History, measured What do three history columns add? Booking columns only 0.262 With history 0.386 Mean average precision, five folds, same model Higher in every fold 24% of rows are first appointments: no history",
       "href": "../slides/day1.html#history-gain"
     },
     {
       "deck": "day1",
       "id": "train-serve-skew",
-      "n": 46,
+      "n": 48,
       "session": 4,
       "title": "Two correct implementations of one feature are one bug",
-      "text": "Training and serving Two correct implementations of one feature are one bug The booking app sends Rows that differ Average precision Above break-even Training code for both inputs 0.439 17% lead_days as whole 24-hour periods 48% 0.438 17% prior_no_show_rate as a percentage 100% 0.247 100% Train-serve skew. One implementation, called by training and serving; a parity test on real requests before release and every month.",
+      "text": "Training and serving Two correct implementations of one feature are one bug The booking app sends Rows that differ Average precision Above break-even Training code for both inputs 0.439 17% lead_days as whole 24-hour periods 48% 0.438 17% prior_no_show_rate as a percentage 100% 0.247 100% Train-serve skew: one feature computed two ways, in training and in serving. Fix: one shared implementation, and a parity test (same values from both) on real requests before release and monthly.",
       "href": "../slides/day1.html#train-serve-skew"
     },
     {
       "deck": "day1",
       "id": "check-history",
-      "n": 47,
+      "n": 49,
       "session": 4,
       "title": "Which feature can the model use the evening before?",
-      "text": "Checkpoint Which feature can the model use the evening before? Four candidate features for an appointment on 14 May. Which one exists when the call list is made on 13 May? The patient's no-show rate over all appointments in the export The patient's no-show rate over appointments before 13 May The share of the clinic's patients who missed their slot on 14 May Whether the patient missed the follow-up visit booked for June",
+      "text": "Checkpoint Which feature can the model use the evening before? Four candidate features for an appointment on 14 May. Which exists when the list is made on 13 May? The patient's no-show rate over all appointments in the export The patient's no-show rate over appointments before 13 May The share of the clinic's patients who missed their slot on 14 May Whether the patient missed the follow-up visit booked for June",
       "href": "../slides/day1.html#check-history"
     },
     {
       "deck": "day1",
       "id": "lab-1-4",
-      "n": 48,
+      "n": 50,
       "session": 4,
       "title": "Three history features and a parity test",
       "text": "Lab 1.4 · 25 min Three history features and a parity test Add three history features computed only from past appointments, pass the provided time-travel test, measure what the features are worth, then find the train-serve skew between two implementations of one feature. Open in Colab Calendar features from the two time stamps 3 min The tempting feature and the time-travel test 3 min Prior visits and days since the last visit 5 min Prior no-show rate: past only, smoothed 6 min Pass the test and measure the gain 3 min One feature, two implementations: a parity test 5 min ✱ Stretch: A lag feature: missed the previous appointment",
@@ -444,19 +462,19 @@
     {
       "deck": "day1",
       "id": "wrap-up",
-      "n": 49,
+      "n": 51,
       "session": 4,
       "title": "Three things to keep",
-      "text": "Day 1 Three things to keep The decision rules Target, unit, moment and kind of task come from the decision. A number to beat The card's calls lose SAR 321 per 1,000 appointments. Tests, not promises A leakage test, a time-travel test and a parity test.",
+      "text": "Day 1 Three things to keep The decision rules Target, unit, moment and kind of task come from the decision. A number to beat The card's calls lose SAR 321 per 1,000 appointments. Tests, not promises Leakage, time-travel and parity tests.",
       "href": "../slides/day1.html#wrap-up"
     },
     {
       "deck": "day1",
       "id": "next",
-      "n": 50,
+      "n": 52,
       "session": 4,
       "title": "Day 2 · Models and validation",
-      "text": "Next Day 2 · Models and validation A linear and a boosted model on today's features, an honest search, and the question behind every score: how you split. Read the five task descriptions in data/validation_tasks.json",
+      "text": "Next Day 2 · Models and validation Two kinds of model, an honest search, and the question behind every score: how you split. Read the five task descriptions in data/validation_tasks.json",
       "href": "../slides/day1.html#next"
     },
     {
@@ -474,7 +492,7 @@
       "n": 2,
       "session": 0,
       "title": "Models and validation",
-      "text": "Today Models and validation Session 1 · Linear models and regularisation Logistic regression as a weighted sum, and the penalty that keeps the weights honest. Session 2 · Boosted trees and an honest search Many shallow trees against one deep one, what trees do outside the training range, and a search scored on folds it never saw. Session 3 · The validation scheme decides the score Random, grouped and time-ordered validation answer different questions; the task decides which one is asked, and a small holdout needs more than one look. Session 4 · Hunting leakage Leakage recalled from FN-105, then the audit of a received notebook: three leaks, and three moves that find them.",
+      "text": "Today Models and validation Session 1 · Linear models and regularisation Logistic regression as a weighted sum, and the penalty that keeps the weights honest. Session 2 · Boosted trees and an honest search Many shallow trees against one deep one, what trees do outside the training range, and a search scored on folds it never saw. Session 3 · The validation scheme decides the score Random, grouped and time-ordered validation answer different questions; the task decides which one is asked, and a small holdout needs more than one look. Session 4 · Hunting leakage Where leakage enters, then the audit of a received notebook: three leaks, and three moves that find them.",
       "href": "../slides/day2.html#agenda"
     },
     {
@@ -492,7 +510,7 @@
       "n": 4,
       "session": 0,
       "title": "The features are fixed; today the model and the split change",
-      "text": "Today The features are fixed; today the model and the split change Frame and prepare Decision, task type, baseline, pipeline, history Day 1 Models and validation Linear, boosted, honest search, schemes, leaks Day 2 Metrics, errors and labels Curves, calibration, slices, label agreement Day 3 Compare, adopt and report Intervals, challengers, use, model card Day 4",
+      "text": "Today The features are fixed; today the model and the split change Frame and prepare Day 1 Models and validation Day 2 Metrics, errors and labels Day 3 Compare, adopt and report Day 4",
       "href": "../slides/day2.html#where-we-are"
     },
     {
@@ -501,7 +519,7 @@
       "n": 5,
       "session": 1,
       "title": "Linear models and regularisation",
-      "text": "Session 1 Linear models and regularisation Explain what a logistic regression's coefficients say after scaling Fit a model at several regularisation strengths and read the validation curve Choose a strength from validation folds, not from the training score 01",
+      "text": "Session 1 Linear models and regularisation Explain what a logistic regression's coefficients say after scaling Fit a model at several regularisation strengths and read the validation curve Choose a strength from validation folds, not from the training score 01 Day 1 Frame and prepare Day 2 Models and validation You are here Day 3 Metrics, errors and labels Day 4 Compare, adopt and report Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -510,7 +528,7 @@
       "n": 6,
       "session": 1,
       "title": "Logistic regression is a weighted sum, squeezed into a probability",
-      "text": "The linear model Logistic regression is a weighted sum, squeezed into a probability 1 · Weigh Each prepared column times its coefficient → 2 · Add The products and a constant make a score → 3 · Squeeze The score becomes a probability Each column acts by itself: no \"late slots matter only in one clinic\" That limit is also its strength: a table anyone can read",
+      "text": "The linear model Logistic regression is a weighted sum, squeezed into a probability 1 · Weigh Each prepared column times its weight, or coefficient → 2 · Add The products and a constant make a score → 3 · Squeeze The score becomes a probability Each column acts by itself: no \"late slots matter only in one clinic\" That limit is also its strength: a table anyone can read",
       "href": "../slides/day2.html#logistic-sum"
     },
     {
@@ -528,7 +546,7 @@
       "n": 8,
       "session": 1,
       "title": "With 253 columns, some weights fit the noise of the training months",
-      "text": "Too many columns With 253 columns, some weights fit the noise of the training months A district with 160 rows may show 30% by chance; the model believes it Regularisation charges a price for every large coefficient One setting: C The inverse of the price. Small C: strong penalty, weights shrink. Large C: they grow. What goes wrong. Reading C the wrong way round. Smaller C, simpler model.",
+      "text": "Too many columns With 253 columns, some weights fit the noise of the training months Recap. A model that learns the noise of its training rows overfits; one too simple for the pattern underfits. A district with 160 rows may show 30% by chance; the model believes it Regularisation charges a price for every large coefficient One setting: C The inverse of the price. Small C: strong penalty, weights shrink. Large C: they grow. What goes wrong. Reading C the wrong way round.",
       "href": "../slides/day2.html#why-penalty"
     },
     {
@@ -537,7 +555,7 @@
       "n": 9,
       "session": 1,
       "title": "Too strong underfits, too weak overfits, and the curve is flat between",
-      "text": "Five strengths Too strong underfits, too weak overfits, and the curve is flat between C Penalty Log loss, validation Average precision, validation 0.0001 very strong 0.4418 0.381 0.001 0.4201 0.385 0.01 0.4169 0.389 0.1 0.4184 0.386 10 almost none 0.4200 0.382 Choose on validation folds. The training score improves with every loosening and would always pick the largest C. When settings tie, a rule fixed in advance picks the simplest.",
+      "text": "Five strengths Too strong underfits, too weak overfits, and the curve is flat between C Penalty Log loss, validation (lower is better) Average precision, validation 0.0001 very strong 0.4418 0.381 0.001 0.4201 0.385 0.01 0.4169 0.389 0.1 0.4184 0.386 10 almost none 0.4200 0.382 Log loss charges each probability given to what did not happen; confident and wrong costs most. Choose on validation folds. The training score improves with every loosening and would always pick the largest C. When settings tie, a rule fixed in advance picks the simplest.",
       "href": "../slides/day2.html#strength-curve"
     },
     {
@@ -573,7 +591,7 @@
       "n": 13,
       "session": 2,
       "title": "Boosted trees and an honest search",
-      "text": "Session 2 Boosted trees and an honest search Compare one deep tree with a boosted model on training and validation scores Explain why a tree model cannot extrapolate beyond the range of its training data Tune with nested validation and explain why the best score of a search, or of repeated looks at a test set, is optimistic 02",
+      "text": "Session 2 Boosted trees and an honest search Compare one deep tree with a boosted model on training and validation scores Explain why a tree model cannot extrapolate beyond the range of its training data Tune with nested validation and explain why the best score of a search, or of repeated looks at a test set, is optimistic 02 Day 1 Frame and prepare Day 2 Models and validation You are here Day 3 Metrics, errors and labels Day 4 Compare, adopt and report Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -600,7 +618,7 @@
       "n": 16,
       "session": 2,
       "title": "Boosting adds small trees, each correcting the errors so far",
-      "text": "Many trees, in sequence Boosting adds small trees, each correcting the errors so far Trees Training Validation 25 0.361 0.437 50 0.375 0.441 100 0.399 0.446 150 0.415 0.442 300 0.459 0.437 600 0.532 0.426 Small trees (15 leaves), small steps (0.05) Training keeps rising; validation peaks and falls The number of trees is the setting to watch",
+      "text": "Many trees, in sequence Boosting adds small trees, each correcting the errors so far Recap. A random forest averages many deep trees, each grown on a random sample of the rows. Trees Training Validation 25 0.361 0.437 50 0.375 0.441 100 0.399 0.446 150 0.415 0.442 300 0.459 0.437 600 0.532 0.426 Small trees (15 leaves), small steps (0.05) Training keeps rising; validation peaks and falls The number of trees is the setting to watch",
       "href": "../slides/day2.html#boosting"
     },
     {
@@ -608,8 +626,8 @@
       "id": "beyond-the-range",
       "n": 17,
       "session": 2,
-      "title": "A tree cannot predict beyond what its leaves have seen",
-      "text": "Outside the training range A tree cannot predict beyond what its leaves have seen Appointments booked that day 4 8 10 14 16 Actual mean wait, minutes 19.5 22.6 24.1 27.2 26.7 Linear, trained on loads up to 10 19.4 23.0 24.8 28.4 30.2 Boosted, trained on loads up to 10 19.5 22.6 24.1 24.1 24.1 Beyond the last split, every tree answers with its last leaf: flat. A line keeps going, right or wrong.",
+      "title": "What does each model predict for a busier day than any it was trained on?",
+      "text": "Outside the training range What does each model predict for a busier day than any it was trained on? Appointments booked that day 4 8 10 14 16 Actual mean wait, minutes 19.5 22.6 24.1 27.2 26.7 Linear, trained on loads up to 10 19.4 23.0 24.8 28.4 30.2 Boosted, trained on loads up to 10 19.5 22.6 24.1 24.1 24.1 Predicting outside the training range is extrapolation. Past the last split a tree answers with its last leaf: flat. A line keeps going, right or wrong.",
       "href": "../slides/day2.html#beyond-the-range"
     },
     {
@@ -617,8 +635,8 @@
       "id": "same-folds-table",
       "n": 18,
       "session": 2,
-      "title": "Three methods on the same five folds: the model family adds little here",
-      "text": "The results table Three methods on the same five folds: the model family adds little here Method Mean average precision Spread over folds Rule: channel and lead time 0.220 0.027 Logistic regression, C = 0.1 0.386 0.057 Boosted trees, 150 0.393 0.057 Both beat the card by 0.17. Boosted against linear: +0.007, better in every fold, by very little.",
+      "title": "Three methods on the same five folds: how much does the model family add?",
+      "text": "The results table Three methods on the same five folds: how much does the model family add? Method Mean average precision Spread over folds Rule: channel and lead time 0.220 0.027 Logistic regression, C = 0.1 0.386 0.057 Boosted trees, 150 0.393 0.057 Both beat the card by 0.17. Boosted against linear: +0.007, better in every fold, by very little.",
       "href": "../slides/day2.html#same-folds-table"
     },
     {
@@ -636,7 +654,7 @@
       "n": 20,
       "session": 2,
       "title": "A score used to choose can no longer be used to report",
-      "text": "Rows that chose are spent A score used to choose can no longer be used to report Tuning on the test set \"We tuned and report the best score\": the one figure known to be flattering. Re-reading the test set Each look that changes a feature or a threshold turns the test set into validation. The rule. The estimate comes from rows that took no part in any choice. The test months stay closed until Lab 4.4, and are opened once.",
+      "text": "Rows that chose are spent A score used to choose can no longer be used to report Tuning on the test set \"We tuned and report the best score\": the one figure known to be flattering. Re-reading the test set Each look that changes a feature or a setting turns the test set into validation. The rule. The estimate comes from rows that took no part in any choice. The test months stay closed until Lab 4.4, and are opened once.",
       "href": "../slides/day2.html#score-used-twice"
     },
     {
@@ -681,7 +699,7 @@
       "n": 25,
       "session": 3,
       "title": "The validation scheme decides the score",
-      "text": "Session 3 The validation scheme decides the score Distinguish random, grouped and time-ordered validation Score one model under the three schemes and explain each gap State which scheme a described task requires, and when a small holdout needs repeated folds 03",
+      "text": "Session 3 The validation scheme decides the score Distinguish random, grouped and time-ordered validation Score one model under the three schemes and explain each gap State which scheme a described task requires, and when a small holdout needs repeated folds 03 Day 1 Frame and prepare Day 2 Models and validation You are here Day 3 Metrics, errors and labels Day 4 Compare, adopt and report Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -698,8 +716,8 @@
       "id": "three-schemes",
       "n": 27,
       "session": 3,
-      "title": "Random, grouped and time-ordered splits ask three different questions",
-      "text": "Three schemes Random, grouped and time-ordered splits ask three different questions Scheme How rows are held out The question it answers Random Any row, by chance More rows from the same people and months? Grouped All rows of a patient on one side People it has never seen? Time-ordered Train earlier, validate later The months after training? Read the scheme off the task: how do the rows at use differ from the rows in hand?",
+      "title": "Three ways to hold rows out ask three different questions",
+      "text": "Three schemes Three ways to hold rows out ask three different questions Scheme How rows are held out The question it answers Random Any row, by chance More rows from the same people and months? Grouped All rows of a patient on one side People it has never seen? Time-ordered Train earlier, validate later The months after training? Read the scheme off the task: how do the rows at use differ from the rows in hand?",
       "href": "../slides/day2.html#three-schemes"
     },
     {
@@ -744,7 +762,7 @@
       "n": 32,
       "session": 3,
       "title": "A small holdout gives a noisy score; repeated folds steady it",
-      "text": "Few rows A small holdout gives a noisy score; repeated folds steady it One model, months 17 to 20 Average precision: 90% of draws between A random holdout of 300 rows 0.348 and 0.561 A random holdout of 3,000 rows 0.414 and 0.472 The mean of five folds of 300 0.417 and 0.496 With few rows and no time order, repeat k-fold with new shuffles and report the mean and spread. In time order, use more and shorter validation blocks.",
+      "text": "Few rows A small holdout gives a noisy score; repeated folds steady it One model, months 17 to 20 Average precision: 90% of draws between A random holdout of 300 rows 0.348 and 0.561 A random holdout of 3,000 rows 0.414 and 0.472 The mean of five folds of 300 0.417 and 0.496 With few rows and no time order, use repeated k-fold: new shuffles each time; report the mean and spread. In time order, use more and shorter validation blocks.",
       "href": "../slides/day2.html#small-holdout"
     },
     {
@@ -780,7 +798,7 @@
       "n": 36,
       "session": 4,
       "title": "Hunting leakage",
-      "text": "Session 4 Hunting leakage Name where each kind of leakage enters a received notebook Find leaks with time stamps, an overlap check and feature importance Report the score before and after removing each leak 04",
+      "text": "Session 4 Hunting leakage Name where each kind of leakage enters a received notebook Find leaks with time stamps, an overlap check and feature importance Report the score before and after removing each leak 04 Day 1 Frame and prepare Day 2 Models and validation You are here Day 3 Metrics, errors and labels Day 4 Compare, adopt and report Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
@@ -788,8 +806,8 @@
       "id": "what-leakage-is",
       "n": 37,
       "session": 4,
-      "title": "FN-105 showed each kind of leak once; today you audit a notebook you did not write",
-      "text": "Recall from FN-105 FN-105 showed each kind of leak once; today you audit a notebook you did not write The received notebook The analyst's first model reports ROC AUC 0.998. Your honest models are near 0.72. Which number does the director believe?",
+      "title": "Today you audit a notebook you did not write",
+      "text": "The audit Today you audit a notebook you did not write Recap. Leakage: the model trains on what it will not have in use. Nothing crashes; the only symptom is a score that is too good. The received notebook The analyst's first model reports ROC AUC 0.998. Your honest models are near 0.72. Which number does the director believe?",
       "href": "../slides/day2.html#what-leakage-is"
     },
     {
@@ -807,7 +825,7 @@
       "n": 39,
       "session": 4,
       "title": "Three moves find most leaks",
-      "text": "How to look Three moves find most leaks 1 · Time stamps When is each feature recorded? After the moment: it goes. 2 · Importance One feature with most of the gain is a suspect. Read its code. 3 · Overlap Validation rows whose entity is in training, against use. One at a time, with the score before and after.",
+      "text": "How to look Three moves find most leaks 1 · Time stamps When is each feature recorded? After the moment: it goes. 2 · Importance How much each feature improves the fit. One feature with most of it is a suspect: read its code. 3 · Overlap Validation rows whose entity is in training, against use. One at a time, with the score before and after.",
       "href": "../slides/day2.html#three-moves"
     },
     {
@@ -816,7 +834,7 @@
       "n": 40,
       "session": 4,
       "title": "The loudest leak is not the largest",
-      "text": "Leaks 1 and 2 The loudest leak is not the largest As received 0.998 Without billed_sar 0.902 Without the patient rate 0.680 The bill is found in a minute; 0.902 still looks excellent Then patient_no_show_rate holds 88.5% of the gain Removing it costs 0.222",
+      "text": "Leaks 1 and 2 The loudest leak is not the largest As received 0.998 Without billed_sar 0.902 Without the patient rate 0.680 The bill is found in a minute; 0.902 still looks excellent Then patient_no_show_rate holds 88.5% of the importance Removing it costs 0.222",
       "href": "../slides/day2.html#leak-one-two"
     },
     {
@@ -888,7 +906,7 @@
       "n": 2,
       "session": 0,
       "title": "Metrics, errors and labels",
-      "text": "Today Metrics, errors and labels Session 1 · Metrics that match the decision Precision and recall from FN-105; then class F1, curves under imbalance, a recall floor and a per-class release gate. Session 2 · Calibration by bands and thresholds Whether a predicted 30% means 30%, band by band; how class weights break that; how costs set the threshold. Session 3 · Errors by slice, and one fix An average hides groups: errors by clinic, age band and channel with intervals, then one change measured on every slice. Session 4 · Labels you can trust The target is a record made by people: agreement beyond chance, the ceiling that label noise sets, and a rule that removes the ambiguity.",
+      "text": "Today Metrics, errors and labels Session 1 · Metrics that match the decision From the four counts to class F1, curves under imbalance, a recall floor and a per-class release gate. Session 2 · Calibration by bands and thresholds Whether a predicted 30% means 30%, band by band; how class weights break that; how costs set the threshold. Session 3 · Errors by slice, and one fix An average hides groups: errors by clinic, age band and channel with intervals, then one change measured on every slice. Session 4 · Labels you can trust The target is a record made by people: agreement beyond chance, the ceiling that label noise sets, and a rule that removes the ambiguity.",
       "href": "../slides/day3.html#agenda"
     },
     {
@@ -906,7 +924,7 @@
       "n": 4,
       "session": 0,
       "title": "From a ranking to a decision, and from an average to the people behind it",
-      "text": "Today From a ranking to a decision, and from an average to the people behind it Frame and prepare Decision, task type, baseline, pipeline, history Day 1 Models and validation Linear, boosted, honest search, schemes, leaks Day 2 Metrics, errors and labels Curves, calibration, slices, label agreement Day 3 Compare, adopt and report Intervals, challengers, use, model card Day 4 All of today runs on supplied predictions for months 17 to 20: nobody waits for a model to train.",
+      "text": "Today From a ranking to a decision, and from an average to the people behind it Frame and prepare Day 1 Models and validation Day 2 Metrics, errors and labels Day 3 Compare, adopt and report Day 4 All of today runs on supplied predictions for months 17 to 20: nobody waits for a model to train.",
       "href": "../slides/day3.html#where-we-are"
     },
     {
@@ -915,7 +933,7 @@
       "n": 5,
       "session": 1,
       "title": "Metrics that match the decision",
-      "text": "Session 1 Metrics that match the decision Compute precision, recall and class F1 from a confusion matrix by hand Read ROC and precision-recall curves and say when each misleads Set a threshold from a recall floor, and a release gate on per-class metrics 01",
+      "text": "Session 1 Metrics that match the decision Compute precision, recall and class F1 from a confusion matrix by hand Read ROC and precision-recall curves and say when each misleads Set a threshold from a recall floor, and a release gate on per-class metrics 01 Day 1 Frame and prepare Day 2 Models and validation Day 3 Metrics, errors and labels You are here Day 4 Compare, adopt and report Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -923,8 +941,8 @@
       "id": "four-counts",
       "n": 6,
       "session": 1,
-      "title": "From FN-105: the four counts, precision and recall, now on the desk's no-shows",
-      "text": "Recall from FN-105 From FN-105: the four counts, precision and recall, now on the desk's no-shows Threshold 0.5 Flagged Not flagged No-show 243 true positives 1,512 false negatives Came 122 false positives 7,111 true negatives Precision 243 / 365 = 0.666; recall 243 / 1,755 = 0.138 New here, F1, their harmonic mean: 2 × 0.666 × 0.138 / 0.804 = 0.229 With several classes, each class gets its own F1 from its own row and column",
+      "title": "The four counts and the two ratios, on the desk's no-shows",
+      "text": "From a ranking to a list The four counts and the two ratios, on the desk's no-shows Recap. A threshold turns a probability into a flag; flags against outcomes give four counts, the confusion matrix. Threshold 0.5 Flagged Not flagged No-show 243 true positives 1,512 false negatives Came 122 false positives 7,111 true negatives Precision 243 / 365 = 0.666; recall 243 / 1,755 = 0.138 F1, their harmonic mean: 2 × 0.666 × 0.138 / 0.804 = 0.229 With several classes, each class gets its own F1 from its own row and column",
       "href": "../slides/day3.html#four-counts"
     },
     {
@@ -942,7 +960,7 @@
       "n": 8,
       "session": 1,
       "title": "Two curves summarise a ranking; they mislead in different ways",
-      "text": "Every threshold at once Two curves summarise a ranking; they mislead in different ways Curve Plots Area here Misleads when ROC Recall against the share of attending patients flagged 0.737 (floor 0.5) Positives are rare: a small false-alarm rate is still many calls Precision-recall Precision against recall 0.442 (floor 0.195) Compared across datasets: its floor is the base rate ROC AUC is stable when the base rate changes: use it to compare slices and months. Average precision looks at the top of the list, where the desk works.",
+      "text": "Every threshold at once Two curves summarise a ranking; they mislead in different ways Curve Plots Area here Misleads when ROC curve Recall against the share of attending patients flagged 0.737 (floor 0.5) Positives are rare: a small false-alarm rate is still many calls Precision-recall curve Precision against recall 0.442 (floor 0.195) Compared across datasets: its floor is the base rate ROC AUC is stable when the base rate changes: use it to compare groups and months. Average precision looks at the top of the list, where the desk works.",
       "href": "../slides/day3.html#two-curves"
     },
     {
@@ -951,7 +969,7 @@
       "n": 9,
       "session": 1,
       "title": "The decision picks the metric, not the other way round",
-      "text": "Which metric The decision picks the metric, not the other way round The decision The metric A desk with fixed capacity calls the riskiest patients Precision at the capacity; average precision Screening: a miss is very costly, a check is cheap Recall above a floor, then precision An action is taken when the risk passes a level Calibration, then expected cost Compare a model across groups or months ROC AUC per group One ranking metric and one decision metric, fixed before the models are compared: average precision and the saving in SAR.",
+      "text": "Which metric The decision picks the metric, not the other way round The decision The metric A desk with fixed capacity calls the riskiest patients Precision at the capacity; average precision Screening: a miss is very costly, a check is cheap Recall above a floor, then precision An action is taken when the risk passes a level Probabilities that mean what they say, then expected cost Compare a model across groups or months ROC AUC per group One ranking metric and one decision metric, fixed before the models are compared: average precision and the saving in SAR.",
       "href": "../slides/day3.html#decision-picks-metric"
     },
     {
@@ -968,8 +986,8 @@
       "id": "capacity-point",
       "n": 11,
       "session": 1,
-      "title": "At the desk's capacity, the calls now pay",
-      "text": "The desk's point on the curve At the desk's capacity, the calls now pay Calling the top quarter Calls that hit No-shows reached Saving per 1,000 The rule card (Day 1) 24% 30% SAR -321 The boosted model 38.8% 49.6% SAR 1,361 The top quarter: every probability from 0.225 up A call pays above a hit rate of 26.7%; the list reaches 38.8%",
+      "title": "The model's top quarter, called",
+      "text": "The desk's point on the curve The model's top quarter, called Calling the top quarter Calls that hit No-shows reached Saving per 1,000 The rule card (Day 1) 24% 30% SAR -321 The boosted model 38.8% 49.6% SAR 1,361 The top quarter: every probability from 0.225 up A call pays above a hit rate of 26.7%; the list reaches 38.8%: the calls now pay",
       "href": "../slides/day3.html#capacity-point"
     },
     {
@@ -996,7 +1014,7 @@
       "n": 14,
       "session": 2,
       "title": "Calibration by bands and thresholds",
-      "text": "Session 2 Calibration by bands and thresholds Read calibration band by band of predicted probability Calibrate a model's probabilities on held-out rows Choose an operating threshold from the cost of each error 02",
+      "text": "Session 2 Calibration by bands and thresholds Read calibration band by band of predicted probability Calibrate a model's probabilities on held-out rows Choose an operating threshold from the cost of each error 02 Day 1 Frame and prepare Day 2 Models and validation Day 3 Metrics, errors and labels You are here Day 4 Compare, adopt and report Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -1013,8 +1031,8 @@
       "id": "calibration-table",
       "n": 16,
       "session": 2,
-      "title": "The boosted model's probabilities are close to what happened",
-      "text": "The bands, as a table The boosted model's probabilities are close to what happened Band of patients, by risk 1 3 5 7 8 9 10 Mean predicted 0.046 0.087 0.126 0.179 0.226 0.311 0.497 Observed no-show rate 0.036 0.089 0.164 0.215 0.234 0.306 0.544 Slightly low in the middle: mean prediction 0.179, observed 0.195. The rate rose after the training months.",
+      "title": "Predicted and observed, band by band",
+      "text": "The bands, as a table Predicted and observed, band by band Band of patients, by risk 1 3 5 7 8 9 10 Mean predicted 0.046 0.087 0.126 0.179 0.226 0.311 0.497 Observed no-show rate 0.036 0.089 0.164 0.215 0.234 0.306 0.544 Close to what happened, slightly low in the middle: mean prediction 0.179, observed 0.195. The rate rose after the training months.",
       "href": "../slides/day3.html#calibration-table"
     },
     {
@@ -1022,8 +1040,8 @@
       "id": "class-weights",
       "n": 17,
       "session": 2,
-      "title": "Class weights leave the ranking alone and break the probabilities",
-      "text": "A popular trick Class weights leave the ranking alone and break the probabilities Boosted With class weights ROC AUC 0.737 0.735 Mean predicted probability 0.179 0.457 Observed no-show rate 0.195 0.195 Top band: predicted, observed 0.497, 0.544 0.804, 0.549 \"Balanced\" weights tell the model no-shows are half the world Same order; every probability inflated. Oversampling does the same",
+      "title": "What does weighting the rare class change?",
+      "text": "A popular trick What does weighting the rare class change? Boosted With class weights ROC AUC 0.737 0.735 Mean predicted probability 0.179 0.457 Observed no-show rate 0.195 0.195 Top band: predicted, observed 0.497, 0.544 0.804, 0.549 Class weights count each no-show more; \"balanced\" ones make no-shows half the world Same ranking; every probability inflated. Oversampling (repeating no-show rows) does the same",
       "href": "../slides/day3.html#class-weights"
     },
     {
@@ -1032,7 +1050,7 @@
       "n": 18,
       "session": 2,
       "title": "Calibrate on one held-out block, check on the next",
-      "text": "The repair Calibrate on one held-out block, check on the next 1 · Train The model, on months 1 to 16 → 2 · Calibrate A map from score to observed rate, on months 17 and 18 → 3 · Check The mapped probabilities, on months 19 and 20 Brier score on months 19 and 20 (lower is better) Weighted model, as trained 0.2090 Always the base rate 0.1581 Weighted model, calibrated 0.1369 Unweighted model, as trained 0.1366",
+      "text": "The repair Calibrate on one held-out block, check on the next 1 · Train The model, on months 1 to 16 → 2 · Calibrate A map from score to observed rate, on months 17 and 18 → 3 · Check The mapped probabilities, on months 19 and 20 The Brier score is the mean squared gap between probability and outcome. Brier score on months 19 and 20 (lower is better) Weighted model, as trained 0.2090 Always the base rate 0.1581 Weighted model, calibrated 0.1369 Unweighted model, as trained 0.1366",
       "href": "../slides/day3.html#calibrate"
     },
     {
@@ -1049,8 +1067,8 @@
       "id": "threshold-needs-calibration",
       "n": 20,
       "session": 2,
-      "title": "A cost-based threshold on uncalibrated scores calls almost everyone",
-      "text": "The same threshold, the wrong numbers A cost-based threshold on uncalibrated scores calls almost everyone 20% called at 0.25 on calibrated scores: saving SAR 1,486 per 1,000 84% called at 0.25 on the weighted model as trained: a loss of SAR 1,578 What goes wrong. A threshold from the cost table, applied to scores that are not probabilities.",
+      "title": "The cost threshold on scores that are not probabilities",
+      "text": "The same threshold, the wrong numbers The cost threshold on scores that are not probabilities 20% called at 0.25 on calibrated scores: saving SAR 1,486 per 1,000 84% called at 0.25 on the weighted model as trained: a loss of SAR 1,578 What goes wrong. On inflated scores the cost threshold calls almost everyone, and loses money.",
       "href": "../slides/day3.html#threshold-needs-calibration"
     },
     {
@@ -1086,7 +1104,7 @@
       "n": 24,
       "session": 3,
       "title": "Errors by slice, and one fix",
-      "text": "Session 3 Errors by slice, and one fix Break errors down by slice with counts and an interval per slice, and check whom the data represents Test one change aimed at the worst slice against the unchanged model Report the effect of a change on every slice, not only the target 03",
+      "text": "Session 3 Errors by slice, and one fix Break errors down by slice with counts and an interval per slice, and check whom the data represents Test one change aimed at the worst slice against the unchanged model Report the effect of a change on every slice, not only the target 03 Day 1 Frame and prepare Day 2 Models and validation Day 3 Metrics, errors and labels You are here Day 4 Compare, adopt and report Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -1095,7 +1113,7 @@
       "n": 25,
       "session": 3,
       "title": "An average of 0.737 says nothing about any one clinic",
-      "text": "Recall from FN-105 An average of 0.737 says nothing about any one clinic A model can be excellent for most and useless for a few Error analysis by slice breaks the score down by groups that matter At the operating point Threshold 0.267: 42.5% of no-shows get a call; 13.6% of attending patients a needless one. Two averages too.",
+      "text": "Behind the average An average of 0.737 says nothing about any one clinic Recap. One overall score can hide the groups a model serves worse; report errors by group, with their counts. A slice is a group that matters: a clinic, a channel, an age band. Error analysis scores each one At the operating point Threshold 0.267: 42.5% of no-shows get a call; 13.6% of attending patients a needless one. Two averages too.",
       "href": "../slides/day3.html#average-hides"
     },
     {
@@ -1140,7 +1158,7 @@
       "n": 30,
       "session": 3,
       "title": "A score is an average over the rows you hold, in their proportions",
-      "text": "Rows like the rows at use A score is an average over the rows you hold, in their proportions Share of rows Months 1-16 17-20 21-24 Booked in the app 42.2% 52.5% 54.9% A patient's first appointment 28.9% 7.3% 4.9% Aged 65 and over 16.1% 16.4% 16.9% The training months hold six times more first appointments than use. Report slices, or weight to the mix at use.",
+      "text": "Rows like the rows at use A score is an average over the rows you hold, in their proportions Share of rows Months 1-16 17-20 21-24 Booked in the app 42.2% 52.5% 54.9% A patient's first appointment 28.9% 7.3% 4.9% Aged 65 and over 16.1% 16.4% 16.9% The training months are not representative of use: six times more first appointments. Report slices, or weight to the mix at use.",
       "href": "../slides/day3.html#representative"
     },
     {
@@ -1157,8 +1175,8 @@
       "id": "change-b",
       "n": 32,
       "session": 3,
-      "title": "The obvious suspect is not the cause; the missing column is",
-      "text": "One change at a time The obvious suspect is not the cause; the missing column is C4-2, unchanged 0.515 A: distance filled 0.562 B: slot hour added 0.718 A stays inside C4-2's interval (0.449 to 0.576): dropped B: +0.203, far outside it; overall 0.737 to 0.744",
+      "title": "Which suspect was the cause?",
+      "text": "One change at a time Which suspect was the cause? C4-2, unchanged 0.515 A: distance filled 0.562 B: slot hour added 0.718 A stays inside C4-2's interval (0.449 to 0.576): dropped B: +0.203, far outside it; overall 0.737 to 0.744",
       "href": "../slides/day3.html#change-b"
     },
     {
@@ -1194,7 +1212,7 @@
       "n": 36,
       "session": 4,
       "title": "Labels you can trust",
-      "text": "Session 4 Labels you can trust Compute agreement and Cohen's kappa between two labellers by hand Estimate the noise ceiling that label errors put on any reported score Write a labelling rule and a relabelling plan for the ambiguous cases 04",
+      "text": "Session 4 Labels you can trust Compute agreement and Cohen's kappa between two labellers by hand Estimate the noise ceiling that label errors put on any reported score Write a labelling rule and a relabelling plan for the ambiguous cases 04 Day 1 Frame and prepare Day 2 Models and validation Day 3 Metrics, errors and labels You are here Day 4 Compare, adopt and report Capstone",
       "href": "../slides/day3.html#s4"
     },
     {
@@ -1211,8 +1229,8 @@
       "id": "kappa",
       "n": 38,
       "session": 4,
-      "title": "Two coders agree on 91.8% of rows; kappa says that is only 0.74",
-      "text": "Agreement beyond chance Two coders agree on 91.8% of rows; kappa says that is only 0.74 Coder A \\ Coder B Attended No-show Attended 458 22 No-show 27 93 Observed: (458 + 93) / 600 = 0.918 Chance: 0.80 × 0.808 + 0.20 × 0.192 = 0.685 Kappa: (0.918 − 0.685) / (1 − 0.685) = 0.741",
+      "title": "Two coders agree on 91.8% of rows: how much of that is more than chance?",
+      "text": "Agreement beyond chance Two coders agree on 91.8% of rows: how much of that is more than chance? Coder A \\ Coder B Attended No-show Attended 458 22 No-show 27 93 Observed: (458 + 93) / 600 = 0.918 Chance: 0.80 × 0.808 + 0.20 × 0.192 = 0.685 Cohen's kappa, the share of possible agreement beyond chance: (0.918 − 0.685) / (1 − 0.685) = 0.741",
       "href": "../slides/day3.html#kappa"
     },
     {
@@ -1229,8 +1247,8 @@
       "id": "noise-ceiling",
       "n": 40,
       "session": 4,
-      "title": "Late cancellations recorded as attended: a perfect model's precision is 0.869",
-      "text": "The noise ceiling Late cancellations recorded as attended: a perfect model's precision is 0.869 Scored against Rows ROC AUC, recorded ROC AUC, adjudicated The two desks 100 0.745 0.702 The other ten clinics 500 0.746 0.745 17 of 600 recorded labels differ from the adjudicated event A model that knew every true event: precision 0.869, recall 1.0 on the recorded labels",
+      "title": "Late cancellations recorded as attended: what can a perfect model score?",
+      "text": "What the labels allow Late cancellations recorded as attended: what can a perfect model score? Scored against Rows ROC AUC, recorded ROC AUC, adjudicated The two desks 100 0.745 0.702 The other ten clinics 500 0.746 0.745 17 of 600 recorded labels differ from the adjudicated event, settled from the register A model that knew every true event scores precision 0.869, recall 1.0 on the recorded labels: the noise ceiling",
       "href": "../slides/day3.html#noise-ceiling"
     },
     {
@@ -1275,7 +1293,7 @@
       "n": 45,
       "session": 4,
       "title": "Day 4 · Compare, adopt and report",
-      "text": "Next Day 4 · Compare, adopt and report Is the boosted model with the hour really better, would a tool or a vendor do better, and how is a challenger tried in use without fooling ourselves? Keep artifacts/: the fix report and the label note go into the model card Read the three capstone briefs in labs/capstone/README.md; you choose one tomorrow",
+      "text": "Next Day 4 · Compare, adopt and report Is the boosted model with the hour really better, would a tool or a vendor do better, and how is a new model tried in use without fooling ourselves? Keep artifacts/: the fix report and the label note go into the model's documentation Read the three capstone briefs in labs/capstone/README.md; you choose one tomorrow",
       "href": "../slides/day3.html#next"
     },
     {
@@ -1311,7 +1329,7 @@
       "n": 4,
       "session": 0,
       "title": "From \"it scored higher\" to \"it is better, by this much, and here is how to check\"",
-      "text": "Today From \"it scored higher\" to \"it is better, by this much, and here is how to check\" Frame and prepare Decision, task type, baseline, pipeline, history Day 1 Models and validation Linear, boosted, honest search, schemes, leaks Day 2 Metrics, errors and labels Curves, calibration, slices, label agreement Day 3 Compare, adopt and report Intervals, challengers, use, model card Day 4 The test months, 21 to 24, are opened once today, in the last lab, after every choice is made.",
+      "text": "Today From \"it scored higher\" to \"it is better, by this much, and here is how to check\" Frame and prepare Day 1 Models and validation Day 2 Metrics, errors and labels Day 3 Compare, adopt and report Day 4 The test months, 21 to 24, are opened once today, in the last lab, after every choice is made.",
       "href": "../slides/day4.html#where-we-are"
     },
     {
@@ -1320,7 +1338,7 @@
       "n": 5,
       "session": 1,
       "title": "Is the challenger better",
-      "text": "Session 1 Is the challenger better Compute paired differences between two models on the same validation rows Put a bootstrap interval on a difference Judge a difference against a stated minimum effect 01",
+      "text": "Session 1 Is the challenger better Compute paired differences between two models on the same validation rows Put a bootstrap interval on a difference Judge a difference against a stated minimum effect 01 Day 1 Frame and prepare Day 2 Models and validation Day 3 Metrics, errors and labels Day 4 Compare, adopt and report You are here Capstone",
       "href": "../slides/day4.html#s1"
     },
     {
@@ -1329,7 +1347,7 @@
       "n": 6,
       "session": 1,
       "title": "Two means and their spreads say almost nothing about the difference",
-      "text": "The naive comparison Two means and their spreads say almost nothing about the difference Model, five time-ordered folds Mean average precision Spread over folds Baseline: logistic regression 0.386 0.057 Challenger: boosted trees 0.398 0.059 0.012 between two models whose scores each vary by 0.057: indistinguishable? No: both met the same folds.",
+      "text": "The naive comparison Two means and their spreads say almost nothing about the difference The model to beat is the baseline; the new candidate is the challenger. Model, five time-ordered folds Mean average precision Spread over folds Baseline: logistic regression 0.386 0.057 Challenger: boosted trees 0.398 0.059 0.012 between two models whose scores each vary by 0.057: indistinguishable? No: both met the same folds.",
       "href": "../slides/day4.html#two-means"
     },
     {
@@ -1355,8 +1373,8 @@
       "id": "two-intervals",
       "n": 9,
       "session": 1,
-      "title": "The difference is real, in ranking and in riyals",
-      "text": "The result The difference is real, in ranking and in riyals Challenger minus baseline Difference 95% interval Average precision, mean of folds +0.0124 +0.0059 to +0.0198 Saving per 1,000 appointments, top quarter called SAR +116 SAR +46 to +201 Neither interval contains zero. The one in SAR is the one a manager can use.",
+      "title": "Is the difference real, in ranking and in riyals?",
+      "text": "The result Is the difference real, in ranking and in riyals? Challenger minus baseline Difference 95% interval Average precision, mean of folds +0.0124 +0.0059 to +0.0198 Saving per 1,000 appointments, top quarter called SAR +116 SAR +46 to +201 Neither interval contains zero: the difference is real. The one in SAR is the one a manager can use.",
       "href": "../slides/day4.html#two-intervals"
     },
     {
@@ -1364,8 +1382,8 @@
       "id": "minimum-effect",
       "n": 10,
       "session": 1,
-      "title": "A minimum effect, stated in advance, gives three verdicts",
-      "text": "Better by enough? A minimum effect, stated in advance, gives three verdicts Adopt The whole interval is above the minimum. Undecided The interval contains the minimum. Keep the baseline The whole interval is below it. The no-show model. The owner's minimum is SAR 150 per 1,000. The interval, +46 to +201, contains it: undecided.",
+      "title": "A line drawn in advance turns an interval into one of three verdicts",
+      "text": "Better by enough? A line drawn in advance turns an interval into one of three verdicts The minimum effect: the smallest gain worth a change of model, set by the owner before the comparison. Adopt The whole interval is above the minimum. Undecided The interval contains the minimum. Keep the baseline The whole interval is below it. The no-show model. The owner's minimum is SAR 150 per 1,000. The interval, +46 to +201, contains it: undecided.",
       "href": "../slides/day4.html#minimum-effect"
     },
     {
@@ -1374,7 +1392,7 @@
       "n": 11,
       "session": 1,
       "title": "The comparison memo fits on one page",
-      "text": "What you hand over The comparison memo fits on one page Section What it says for the no-show model Question Does the challenger beat the baseline by at least SAR 150 per 1,000? Method Same features, same 21,351 rows of five folds; paired bootstrap, 400 resamples, seed 201 Result and verdict SAR +116, interval +46 to +201: better; undecided against the minimum Limits Rows of one patient resampled independently; one comparison planned and run What goes wrong. Ten comparisons run, the clearest one reported. Say how many were run.",
+      "text": "What you hand over The comparison memo fits on one page Section What it says for the no-show model Question Does the challenger beat the baseline by at least SAR 150 per 1,000? Method Same features, same 21,351 rows of five folds; paired bootstrap, 400 resamples, random seed 201 Result and verdict SAR +116, interval +46 to +201: better; undecided against the minimum Limits Rows of one patient resampled independently; one comparison planned and run What goes wrong. Ten comparisons run, the clearest one reported. Say how many were run.",
       "href": "../slides/day4.html#memo"
     },
     {
@@ -1382,8 +1400,8 @@
       "id": "check-interval",
       "n": 12,
       "session": 1,
-      "title": "What is the verdict?",
-      "text": "Checkpoint What is the verdict? A challenger saves SAR 90 more per 1,000 than the baseline, 95% interval SAR +60 to +120. The owner's minimum effect is SAR 150. What do you report? The challenger is better, and not by enough: keep the baseline Adopt the challenger: the interval does not contain zero Undecided: collect more data There is no difference between the two models",
+      "title": "Which verdict do you report?",
+      "text": "Checkpoint Which verdict do you report? A challenger saves SAR 90 more per 1,000 than the baseline, 95% interval SAR +60 to +120. The owner's minimum effect is SAR 150. What do you report? The challenger is better, and not by enough: keep the baseline Adopt the challenger: the interval does not contain zero Undecided: collect more data There is no difference between the two models",
       "href": "../slides/day4.html#check-interval"
     },
     {
@@ -1401,7 +1419,7 @@
       "n": 14,
       "session": 2,
       "title": "Automated and pretrained challengers",
-      "text": "Session 2 Automated and pretrained challengers Run an automated challenger and score it on the champion's rows, features, metric and budget Explain why a tool's own validation score can differ from the score on future months Check a vendor's performance claim on the clinic's own months before adoption 02",
+      "text": "Session 2 Automated and pretrained challengers Run an automated challenger and score it on the champion's rows, features, metric and budget Explain why a tool's own validation score can differ from the score on future months Check a vendor's performance claim on the clinic's own months before adoption 02 Day 1 Frame and prepare Day 2 Models and validation Day 3 Metrics, errors and labels Day 4 Compare, adopt and report You are here Capstone",
       "href": "../slides/day4.html#s2"
     },
     {
@@ -1419,7 +1437,7 @@
       "n": 16,
       "session": 2,
       "title": "The tool's own score answers a question nobody at the clinic asked",
-      "text": "The tool's leaderboard The tool's own score answers a question nobody at the clinic asked Candidate Own score Boosted, 15 leaves 0.363 Blend of the best three 0.362 Random forest 0.345 Logistic, C = 0.1 0.334 Own score: a random fifth of months 1 to 16, mixed across time and patients The champion's 0.447 is on months 17 to 20: other rows, other base rate",
+      "text": "The tool's leaderboard The tool's own score answers a question nobody at the clinic asked Candidate Own score Boosted, 15 leaves 0.363 Blend of the best three 0.362 Random forest 0.345 Logistic, C = 0.1 0.334 Own score: a random fifth of months 1 to 16, mixed across time and patients The champion, the model in use, scores 0.447 on months 17 to 20: other rows, other base rate",
       "href": "../slides/day4.html#own-score"
     },
     {
@@ -1427,8 +1445,8 @@
       "id": "equal-terms",
       "n": 17,
       "session": 2,
-      "title": "On the same rows the blend is ahead by 0.007: real, and small",
-      "text": "On equal terms On the same rows the blend is ahead by 0.007: real, and small Months 17 to 20, same features Average precision Champion: boosted trees with the slot hour 0.4465 Automated blend 0.4531 Difference, 95% paired interval +0.0066 (+0.0015 to +0.0118) About half the gain of Lab 4.1, which did not clear SAR 150; three models to run and explain against one.",
+      "title": "The blend and the champion on the same rows",
+      "text": "On equal terms The blend and the champion on the same rows Months 17 to 20, same features Average precision Champion: boosted trees with the slot hour 0.4465 Automated blend 0.4531 Difference, 95% paired interval +0.0066 (+0.0015 to +0.0118) Real, and small: about half the gain of Lab 4.1, which did not clear SAR 150; three models to run and explain against one.",
       "href": "../slides/day4.html#equal-terms"
     },
     {
@@ -1464,7 +1482,7 @@
       "n": 21,
       "session": 3,
       "title": "Champion and challenger in use",
-      "text": "Session 3 Champion and challenger in use Explain why a pilot in self-selected units cannot separate the model from the unit Compare two models in a mirrored run on the same rows, with a hold-back group when decisions change outcomes Review the rows on which two models disagree 03",
+      "text": "Session 3 Champion and challenger in use Explain why a pilot in self-selected units cannot separate the model from the unit Compare two models in a mirrored run on the same rows, with a hold-back group when decisions change outcomes Review the rows on which two models disagree 03 Day 1 Frame and prepare Day 2 Models and validation Day 3 Metrics, errors and labels Day 4 Compare, adopt and report You are here Capstone",
       "href": "../slides/day4.html#s3"
     },
     {
@@ -1508,8 +1526,8 @@
       "id": "check-mirrored",
       "n": 26,
       "session": 3,
-      "title": "What is wrong with this pilot?",
-      "text": "Checkpoint What is wrong with this pilot? A new credit model runs in four branches whose managers asked for it; the others keep the old model. After a month the four show 12% fewer missed payments. What is the main problem? A month is too short: run the same pilot for a year Nothing: 12% is well above any minimum effect The new model should first be retrained on the four branches The branches chose themselves, so the gap mixes branches and models",
+      "title": "Where does this pilot go wrong?",
+      "text": "Checkpoint Where does this pilot go wrong? A new credit model runs in four branches whose managers asked for it; the others keep the old model. After a month the four show 12% fewer missed payments. What is the main problem? A month is too short: run the same pilot for a year Nothing: 12% is well above any minimum effect The new model should first be retrained on the four branches The branches chose themselves, so the gap mixes branches and models",
       "href": "../slides/day4.html#check-mirrored"
     },
     {
@@ -1527,7 +1545,7 @@
       "n": 28,
       "session": 4,
       "title": "Reproduce, review and a model card",
-      "text": "Session 4 Reproduce, review and a model card Re-run an experiment from a clean clone with a recorded seed and environment, and open the untouched test set once Review someone else's notebook in a fixed order: rows, split, preparation, tuning, metric Write a model card per version that states use, limits, changes and who is harmed by each error 04",
+      "text": "Session 4 Reproduce, review and a model card Re-run an experiment from a clean clone with a recorded seed and environment, and open the untouched test set once Review someone else's notebook in a fixed order: rows, split, preparation, tuning, metric Write a model card per version that states use, limits, changes and who is harmed by each error 04 Day 1 Frame and prepare Day 2 Models and validation Day 3 Metrics, errors and labels Day 4 Compare, adopt and report You are here Capstone",
       "href": "../slides/day4.html#s4"
     },
     {
@@ -1545,7 +1563,7 @@
       "n": 30,
       "session": 4,
       "title": "Fix the randomness and the versions, and say which you fixed",
-      "text": "Two sources of drift Fix the randomness and the versions, and say which you fixed The seed One value, set in one place, passed to every sampler and the bootstrap. Two runs then agree to the last digit. The lock file uv sync --locked installs the versions in uv.lock. A library release can move a result with no change to your code.",
+      "text": "Two reasons a result moves Fix the randomness and the versions, and say which you fixed The seed One value, set in one place, passed to every sampler and the bootstrap. Two runs then agree to the last digit. The lock file It lists the exact version of every package; uv sync --locked installs the versions in uv.lock. A library release can move a result with no change to your code.",
       "href": "../slides/day4.html#seed-and-lock"
     },
     {
@@ -1563,7 +1581,7 @@
       "n": 32,
       "session": 4,
       "title": "Review in the order the data flows: each stage can spoil the next",
-      "text": "Someone else's notebook Review in the order the data flows: each stage can spoil the next Stage The question In the notebook of Lab 4.4 1 · Rows Rows and columns that exist at the moment? Same-day bookings; billed_sar 2 · Split Like the rows at use? Random 3 · Preparation Learnt from training rows only? Scaler and SMOTE before the split 4 · Tuning Chosen on rows that do not report? Grid chosen on the test rows 5 · Metric Answers the decision? Accuracy 0.94 on 50/50 rows",
+      "text": "Someone else's notebook Review in the order the data flows: each stage can spoil the next Stage The question In the notebook of Lab 4.4 1 · Rows Rows and columns that exist at the moment? Same-day bookings; billed_sar 2 · Split Like the rows at use? Random 3 · Preparation Learnt from training rows only? Scaler and synthetic oversampling (SMOTE) before the split 4 · Tuning Chosen on rows that do not report? Grid chosen on the test rows 5 · Metric Answers the decision? Accuracy 0.94 on 50/50 rows",
       "href": "../slides/day4.html#review-notebook"
     },
     {
@@ -1599,7 +1617,7 @@
       "n": 36,
       "session": 4,
       "title": "Preparation and model leave as one file",
-      "text": "The hand-over Preparation and model leave as one file joblib.dump(pipe, \"artifacts/noshow.joblib\") # preparation and model together model = joblib.load(\"artifacts/noshow.joblib\") # 287 KB model.predict_proba(tomorrow)[:, 1] # raw rows in, probabilities out No second copy of the imputation to drift. Load only files you produced: unpickling runs code.",
+      "text": "The hand-over Preparation and model leave as one file joblib.dump(pipe, \"artifacts/noshow.joblib\") # preparation and model together model = joblib.load(\"artifacts/noshow.joblib\") # 287 KB model.predict_proba(tomorrow)[:, 1] # raw rows in, probabilities out No second copy of the imputation to drift. Load only files you produced: loading one runs the code inside it.",
       "href": "../slides/day4.html#handover"
     },
     {

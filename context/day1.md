@@ -1,7 +1,7 @@
 ---
 course: "Machine Learning Foundations and Model Evaluation"
 code: "AE-201"
-version: "2027.4.1"
+version: "2027.5.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -32,14 +32,13 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 3 · Features in a pipeline**: Checks for invalid and missing values, then imputing, encoding nominal and ordered categories, and scaling in one object fitted on training rows only.
 - **Session 4 · Time, history and one implementation**: Calendar and history features that never read the future, computed by one implementation in training and in serving.
 
+#### [day1#course-map] The course at a glance
+
+*Machine Learning Foundations and Model Evaluation*
+
 #### [day1#four-days] Four days from a desk's question to a result anyone can re-run
 
 *The course*
-
-1. **Frame and prepare**: Decision, task type, baseline, pipeline, history (Day 1)
-2. **Models and validation**: Linear, boosted, honest search, schemes, leaks (Day 2)
-3. **Metrics, errors and labels**: Curves, calibration, slices, label agreement (Day 3)
-4. **Compare, adopt and report**: Intervals, challengers, use, model card (Day 4)
 
 Day 5 is yours: a prediction project on another dataset, defended live.
 
@@ -47,11 +46,11 @@ Day 5 is yours: a prediction project on another dataset, defended live.
 
 *The case study*
 
-- **The network.** A fictional network of 12 family clinics in four cities. 60,000 synthetic appointments over 24 months.
-- **The problem.** One appointment in six is missed without notice. The reminder desk can call about a quarter of tomorrow's patients.
-- **The model.** The no-show model ranks tomorrow's appointments by risk. You build it and defend its numbers.
+- **The network.** 12 fictional family clinics in four cities; 60,000 synthetic appointments over 24 months.
+- **The problem.** One appointment in six is missed without notice; the desk can call a quarter of tomorrow's.
+- **The model.** Ranks tomorrow's appointments by no-show risk. You build it and defend it.
 
-> **Synthetic, and treated as sensitive.** No row describes a real person; every lab handles the data as health data.
+> **Synthetic, handled as health data.** No row describes a real person.
 
 ### Session 1: Frame the decision, then the task
 
@@ -63,29 +62,43 @@ Day 5 is yours: a prediction project on another dataset, defended live.
 - Separate the columns known at the moment of prediction from those recorded later, and justify the ones kept
 - Choose classification, regression or ranking from what the decision needs, and compute MAE and MAPE by hand
 
+Course map: Day 1 of 4, session 1 of 4
+
+#### [day1#course-assumes] What this course assumes you know
+
+*Refresher*
+
+- A feature is a column the model reads; the label, or target, is what it predicts.
+- Held-out rows score a model: in cross-validation, folds take turns as the validation set, to choose; the test set reports once.
+- A **linear model** adds weighted columns; a decision tree splits rows by yes-or-no questions.
+- Precision: the share of flagged rows that are positive. Recall: the share of positives flagged.
+- Leakage: the model trains on what it will not have in use, so its score promises too much.
+
+More depth: FN-105.
+
 #### [day1#decision-first] A prediction is worth what the decision it changes is worth
 
 *Start at the end*
 
 1. **1 · The decision** Whom does the desk call this evening?
 2. **2 · The prediction** How likely is each patient not to come?
-3. **3 · The data** What is known about each appointment this evening?
+3. **3 · The data** What is known about each appointment by then?
 
-> **What goes wrong.** Teams start at step 3 and predict a column. The model answers a question nobody asked.
+> **What goes wrong.** Teams start at step 3: the model answers a question nobody asked.
 
 #### [day1#target-unit-moment] Three lines fix the task before any code
 
 *The framing*
 
 - **Target.** `no_show`: 1 when the patient did not come and did not cancel.
-- **Unit.** One appointment, not one patient: the same patient is safe on Sunday and a risk on Thursday.
-- **Moment.** The evening before, when the call list is built. Everything the model reads must exist by then.
+- **Unit.** One appointment, not one patient: one patient can be safe on Sunday, a risk on Thursday.
+- **Moment.** The evening before, when the list is built: all the model reads must exist by then.
 
-Change any of the three and you have a different project.
+Change one and it is a different project.
 
 #### [day1#known-at-the-moment] Every column starts to exist at some time
 
-*The moment decides the columns*
+*When columns exist*
 
 | Recorded | Columns in the export | The evening before |
 | --- | --- | --- |
@@ -93,7 +106,7 @@ Change any of the three and you have a different project.
 | At booking | `clinic`, `service`, `booking_channel`, `booked_at`, … | known |
 | After the appointment | `no_show`, `billed_sar`, `waiting_minutes` | does not exist yet |
 
-> **The bill is the answer, written a day late.** A model given `billed_sar` scores near 100% on old data: **target leakage**.
+> **The bill is the answer, written a day late.** A model given `billed_sar` scores near 100% on old data: **leakage**.
 
 #### [day1#population] A fifth of the export cannot be scored the evening before
 
@@ -107,7 +120,7 @@ Change any of the three and you have a different project.
 
 - Same-day bookings allow no call the evening before
 - They leave this model's **population**
-- The rate of the rows you score is 18.0%
+- The rows you score: 18.0% no-shows
 
 #### [day1#cost-of-errors] The two errors do not cost the same
 
@@ -127,7 +140,7 @@ Change any of the three and you have a different project.
 - **Data minimisation:** use only the personal data the purpose needs
 - `nationality_group` and `sex` are known and left out
 - `patient_id` joins a history; it is never a feature
-- `district` stays, and is checked on Day 3 as a possible proxy
+- `district` stays; Day 3 checks whether it stands in for a left-out column
 
 - **Who decides.** The engineer proposes a reason per column. The data protection officer signs.
 
@@ -135,32 +148,34 @@ Change any of the three and you have a different project.
 
 *Which kind of task*
 
-| The decision needs | Task | A question at the clinics |
+| The decision needs | Task | At the clinics |
 | --- | --- | --- |
-| A yes or no per row | Classification | Send an automatic text to this patient? |
+| A yes or no per row | Classification | Text this patient automatically? |
 | A number per row | Regression | How many minutes will this patient wait? |
-| An order, under a capacity | Ranking | Whom does the desk call first, with 200 calls? |
+| An order, under a capacity | Ranking | Whom to call first, with 200 calls? |
 | Groups, with no outcome column | Clustering (no label) | Which patients behave alike? |
 
-The no-show model predicts a class and is used as a ranking: the desk calls a quarter.
+The no-show model predicts a class, used as a ranking.
 
-#### [day1#mae-mape] For a number, MAE answers in minutes and MAPE in percent
+#### [day1#mae-mape] How far off is a predicted number, in minutes or in percent?
 
-*Errors in the unit of the decision*
+*Errors for a number*
 
 | Appointment | 1 | 2 | 3 | 4 | 5 |
 | --- | --- | --- | --- | --- | --- |
 | Actual wait, minutes | 12 | 25 | 3 | 40 | 18 |
-| Miss against the clinic's median, 19 | 7 | 6 | 16 | 21 | 1 |
+| Miss against the median, 19 | 7 | 6 | 16 | 21 | 1 |
 | Miss as a share of actual | 58% | 24% | 533% | 53% | 6% |
 
-MAE = 51 / 5 = 10.2 minutes. MAPE = 135%, or 35% without appointment 3.
+Mean absolute error (MAE) = 51 / 5 = 10.2 minutes.
+
+Mean absolute percentage error (MAPE) = 135%, or 35% without appointment 3.
 
 #### [day1#check-framing] Which framing serves the desk?
 
 *Checkpoint*
 
-**Question:** The desk builds tomorrow's call list each evening and can call a quarter of the patients. Which framing fits?
+**Question:** The desk builds tomorrow's call list each evening and calls a quarter of the patients. Which framing fits?
 
 - A. One row per patient: will this patient miss any appointment this year?
 - B. One row per appointment, at check-in: has the patient arrived?
@@ -193,14 +208,18 @@ Write the target, unit and prediction time, mark the columns known then, decide 
 - Write a rule baseline from two columns and score it as a ranking
 - Price a call list with the desk's cost table
 
+Course map: Day 1 of 4, session 2 of 4
+
 #### [day1#majority-trap] "Everyone comes" is right four times in five and finds nobody
 
-*Before any model: a baseline*
+*Before any model*
 
-- **80.5%** accuracy of predicting "comes" for every appointment of months 17 to 20
+- **80.5%** accuracy (share right) of "comes" for every appointment, months 17 to 20
 - **0%** of no-shows found: the desk gets an empty list
 
-> **What goes wrong.** Accuracy rewards the common class: the wrong yardstick when the decision is about the rare one.
+The score every new model must beat, first from a simple rule, is the baseline.
+
+> **What goes wrong.** Accuracy rewards the common class; the decision is about the rare one.
 
 #### [day1#holdout-in-time] Hold out the latest months: the model will be used on later ones
 
@@ -211,7 +230,7 @@ Write the target, unit and prediction time, mark the columns known then, decide 
 | Months 1 to 16: 29,431 rows | 16.5% |
 | Months 17 to 20: 8,988 rows | 19.5% |
 
-- The no-show rate rose between the blocks; a random split would hide it
+- The rate rose between the blocks; a random split would hide it
 - Months 21 to 24 are the **test set**: closed until Lab 4.4
 
 #### [day1#rule-card] A card with fifteen rates is already a ranking
@@ -225,7 +244,7 @@ Write the target, unit and prediction time, mark the columns known then, decide 
 | Front desk | 6.7 | 14.3 | 14.8 | none |
 | Referral | 14.2 | 13.4 | 17.0 | 18.1 |
 
-Each appointment gets its cell's rate: no model, and a supervisor can read it.
+Each appointment gets its cell's rate: no model, readable by a supervisor.
 
 #### [day1#ranking-scores] Two ranking scores, two different floors
 
@@ -233,12 +252,12 @@ Each appointment gets its cell's rate: no model, and a supervisor can read it.
 
 | Score | Question it answers | Floor (random order) |
 | --- | --- | --- |
-| ROC AUC | How often is a no-show ranked above a patient who came? | 0.50 |
-| Average precision | How pure is the top of the list, at every depth? | the base rate: 0.195 here |
+| ROC AUC<br>area under the receiver operating characteristic curve | How often is a no-show ranked above a patient who came? | 0.50 |
+| Average precision | How pure is the top of the list, at every depth? | the base rate, the share of no-shows: 0.195 here |
 
-> **Read a score next to its floor.** An average precision of 0.23 is weak at a base rate of 0.195, strong at 0.02.
+> **Read a score next to its floor:** 0.23 is weak at a base rate of 0.195, strong at 0.02.
 
-#### [day1#capacity-and-saving] The card ranks better than chance, and its calls still lose money
+#### [day1#capacity-and-saving] Scoring the card as a call list
 
 *Scoring a decision*
 
@@ -248,7 +267,7 @@ Each appointment gets its cell's rate: no model, and a supervisor can read it.
 | A random quarter | 0.203 | 26% | 20% | SAR -707 |
 | The card's top quarter | 0.232 | 30% | 24% | SAR -321 |
 
-> **The bar for the no-show model.** A call pays above a 26.7% hit rate; the card reaches 24%.
+> **The bar.** A call pays above a 26.7% hit rate; the card reaches 24%.
 
 #### [day1#check-accuracy] What does 82% accuracy tell the director?
 
@@ -286,18 +305,20 @@ Build a majority-class and a simple rule baseline and score both on a time-order
 - Assemble imputation with indicator flags, encoding for nominal and ordered categories that accepts unseen ones, and scaling into one pipeline
 - Run the pipeline inside cross-validation and pass a leakage test
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#checks-first] Five minutes of checks save a week of wrong models
 
 *Before training*
 
 | Check | In the appointments | What you do |
 | --- | --- | --- |
-| Impossible values | 45 ages above 110 | Turn into missing; tell the owner of the form |
+| Impossible values | 45 ages above 110 | Set to missing; tell the form's owner |
 | Negative durations, repeated identifiers | 0 and 0 | Nothing; keep the checks |
-| Missing shares | distance 9.9%, age 5.7%, insurer 4.2%, district 2.2% | Impute inside the pipeline |
+| Missing shares | distance 9.9%, age 5.7%, insurer 4.2%, district 2.2% | Fill in later, from training rows |
 | Number of categories | district 216, doctor 132, insurer 37 | Group rare values |
 
-#### [day1#missing-not-random] Values are rarely missing at random
+#### [day1#missing-not-random] Values are rarely missing by chance
 
 *Missing values*
 
@@ -310,7 +331,7 @@ Build a majority-class and a simple rule baseline and score both on a time-order
 - One clinic's registration form does not ask for the address
 - "Missing" there means "patient of C4-2", not "unknown"
 
-#### [day1#missing-flag-decision] Compare the outcome where a value is missing with where it is present
+#### [day1#missing-flag-decision] Compare the outcome with the value missing and present
 
 *Is the gap a signal?*
 
@@ -319,7 +340,9 @@ Build a majority-class and a simple rule baseline and score both on a time-order
 | `last_hba1c` 28.6%: no test in a year | 0.167 | 0.346 | +0.16 to +0.20 |
 | `weight_kg` 15.6%: scale skipped | 0.219 | 0.217 | -0.02 to +0.02 |
 
-A flag earns its column when the gap carries the outcome and its cause persists at the moment of prediction.
+A 95% interval is built to hold the true gap 95 times in 100.
+
+A flag earns its column when the gap carries the outcome and its cause persists at prediction time.
 
 #### [day1#impute-encode-scale] Each preparation learns something from the data
 
@@ -344,7 +367,7 @@ A flag earns its column when the gap carries the outcome and its cause persists 
 
 The course groups: 90 columns reach the model in fold 1.
 
-#### [day1#ordered-categories] Integer codes suit a category with a real order, given in that order
+#### [day1#ordered-categories] Integer codes suit an ordered category, given in its order
 
 *Ordered categories*
 
@@ -383,7 +406,7 @@ model.predict_proba(X_batch)
 
 > **The shortcut.** Prepare the whole table, then split: every held-out row has shaped its own preparation.
 
-#### [day1#pipeline-code] A pipeline makes the rule impossible to break by accident
+#### [day1#pipeline-code] One object makes the rule impossible to break by accident
 
 *In code*
 
@@ -402,6 +425,8 @@ prepare = ColumnTransformer([
 pipe = Pipeline([("prepare", prepare), ("model", LogisticRegression(C=0.1))])
 pipe.fit(train, train.no_show)        # every statistic comes from train
 ```
+
+A pipeline fits the preparation and the model as one object.
 
 #### [day1#leak-test] Spoil some held-out rows; the other predictions must not move
 
@@ -424,7 +449,7 @@ pipe.fit(train, train.no_show)        # every statistic comes from train
 | 4 | 17-18 | 29,431 | 0.194 | 0.279 |
 | 5 | 19-20 | 33,791 | 0.197 | 0.300 |
 
-Logistic regression, booking columns: mean 0.262, spread 0.029.
+A linear model, booking columns: mean 0.262, spread 0.029.
 
 #### [day1#check-scaler] Where does the median come from?
 
@@ -462,6 +487,8 @@ Assemble imputation, encoding and scaling into one pipeline, run it inside time-
 - Compute history features from earlier rows only and prove with a time-travel test that they do not read the future
 - Detect train-serve skew with a parity test between two implementations of a feature
 
+Course map: Day 1 of 4, session 4 of 4
+
 #### [day1#calendar-features] A time stamp is several features, all known at booking
 
 *From two time stamps*
@@ -472,7 +499,7 @@ Assemble imputation, encoding and scaling into one pipeline, run it inside time-
 | `weekday` | day of the appointment | Weekends differ |
 | `hour` | slot of the appointment | Early and late slots differ |
 
-> **A model cannot read a date.** You decide what it becomes.
+> **A model cannot read a date.** You turn it into calendar features.
 
 #### [day1#history-idea] What a patient did before is the strongest signal you have
 
@@ -482,7 +509,7 @@ Assemble imputation, encoding and scaling into one pipeline, run it inside time-
 - **`prior_no_show_rate`.** The share of those missed, smoothed.
 - **`days_since_last`.** Missing for a first visit.
 
-**History** features aggregate earlier rows of the same patient.
+History features aggregate earlier rows of the same patient.
 
 #### [day1#future-in-feature] One line of pandas puts the future into every row
 
@@ -534,11 +561,11 @@ rate = (missed + 3 * overall) / (seen + 3)
 2. **2 · Rewrite the future** Flip outcomes from month 13 on
 3. **3 · Compare** Months 1 to 12 must not change
 
-> **The tempting line fails it.** The honest version passes on all three features.
+> **The tempting line fails.** The honest version passes on all three features.
 
-#### [day1#history-gain] Three history columns lift every fold
+#### [day1#history-gain] What do three history columns add?
 
-*What the features are worth*
+*History, measured*
 
 | Item | Value |
 | --- | --- |
@@ -546,6 +573,7 @@ rate = (missed + 3 * overall) / (seen + 3)
 | With history | 0.386 |
 
 - Mean average precision, five folds, same model
+- Higher in every fold
 - 24% of rows are first appointments: no history
 
 #### [day1#train-serve-skew] Two correct implementations of one feature are one bug
@@ -558,13 +586,13 @@ rate = (missed + 3 * overall) / (seen + 3)
 | `lead_days` as whole 24-hour periods | 48% | 0.438 | 17% |
 | `prior_no_show_rate` as a percentage | 100% | 0.247 | 100% |
 
-> **Train-serve skew.** One implementation, called by training and serving; a parity test on real requests before release and every month.
+> Train-serve skew: one feature computed two ways, in training and in serving. Fix: one shared implementation, and a parity test (same values from both) on real requests before release and monthly.
 
 #### [day1#check-history] Which feature can the model use the evening before?
 
 *Checkpoint*
 
-**Question:** Four candidate features for an appointment on 14 May. Which one exists when the call list is made on 13 May?
+**Question:** Four candidate features for an appointment on 14 May. Which exists when the list is made on 13 May?
 
 - A. The patient's no-show rate over all appointments in the export
 - B. The patient's no-show rate over appointments before 13 May
@@ -593,12 +621,12 @@ Add three history features computed only from past appointments, pass the provid
 
 - **The decision rules.** Target, unit, moment and kind of task come from the decision.
 - **A number to beat.** The card's calls lose SAR 321 per 1,000 appointments.
-- **Tests, not promises.** A leakage test, a time-travel test and a parity test.
+- **Tests, not promises.** Leakage, time-travel and parity tests.
 
 #### [day1#next] Day 2 · Models and validation
 
 *Next*
 
-A linear and a boosted model on today's features, an honest search, and the question behind every score: how you split.
+Two kinds of model, an honest search, and the question behind every score: how you split.
 
 - Read the five task descriptions in `data/validation_tasks.json`

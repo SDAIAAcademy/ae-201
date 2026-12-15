@@ -6,13 +6,13 @@
     "code": "AE-201",
     "title": "Machine Learning Foundations and Model Evaluation",
     "lang": "en",
-    "version": "2027.4.1"
+    "version": "2027.5.0"
   },
   "questions": [
     {
       "id": "check-framing-q1",
       "type": "single",
-      "prompt": "The desk builds tomorrow's call list each evening and can call a quarter of the patients. Which framing fits?",
+      "prompt": "The desk builds tomorrow's call list each evening and calls a quarter of the patients. Which framing fits?",
       "options": [
         "One row per patient: will this patient miss any appointment this year?",
         "One row per appointment, at check-in: has the patient arrived?",
@@ -52,7 +52,7 @@
       "correct": [
         0
       ],
-      "explanation": "The majority baseline is the floor of accuracy. Ask for a ranking score next to the base rate, and for the saving.",
+      "explanation": "The majority baseline is the floor of accuracy: ask for a ranking score against the base rate, and the saving.",
       "misconceptions": [
         "",
         "Reads accuracy as recall: 82% correct overall says nothing about how many no-shows were found",
@@ -82,7 +82,7 @@
       "correct": [
         3
       ],
-      "explanation": "The imputer is fitted on the training rows of the fold and applied, unchanged, to the held-out rows.",
+      "explanation": "The imputer is fitted on the fold's training rows and applied, unchanged, to held-out rows.",
       "misconceptions": [
         "Uses every row for a better estimate: the held-out rows then shape the value they are judged with",
         "Fits the preparation on the rows being scored: tomorrow's patients are not available as a batch when one is scored",
@@ -102,7 +102,7 @@
     {
       "id": "check-history-q1",
       "type": "single",
-      "prompt": "Four candidate features for an appointment on 14 May. Which one exists when the call list is made on 13 May?",
+      "prompt": "Four candidate features for an appointment on 14 May. Which exists when the list is made on 13 May?",
       "options": [
         "The patient's no-show rate over all appointments in the export",
         "The patient's no-show rate over appointments before 13 May",
@@ -112,7 +112,7 @@
       "correct": [
         1
       ],
-      "explanation": "A history feature stops before the moment of prediction. Everything else is the future, however natural the column looks.",
+      "explanation": "A history feature stops before the moment of prediction; everything else is the future.",
       "misconceptions": [
         "Averages over the whole table: the average contains 14 May itself and everything after it",
         "",

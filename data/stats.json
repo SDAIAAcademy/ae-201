@@ -1,26 +1,26 @@
 {
   "v": 1,
-  "engine": "1.0.6",
+  "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T15:00:47Z",
-    "version": "2027.4.1",
-    "commit": "6b2bace"
+    "at": "2026-12-15T23:22:25Z",
+    "version": "2027.5.0",
+    "commit": "ac0b8fe"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
-    "slides": 196,
-    "words": 12980,
-    "notes": 176,
+    "slides": 198,
+    "words": 13162,
+    "notes": 178,
     "notes_ratio": 0.9,
     "activities": 19,
-    "styles": 48,
+    "styles": 47,
     "slide_minutes": null,
     "components": {
       "cards": 66,
       "pills": 0,
-      "callouts": 52,
+      "callouts": 57,
       "tables": 64,
       "code": 6,
       "tokens": 0,
@@ -35,14 +35,14 @@
       "chats": 0,
       "tools": 0,
       "traces": 0,
-      "ladders": 4,
+      "ladders": 3,
       "figures": 0,
       "matrices": 0,
       "timers": 3,
       "columns": 76,
       "images": 0,
       "drawings": 16,
-      "fragments": 0
+      "fragments": 366
     },
     "minutes": 800
   },
@@ -52,12 +52,12 @@
       "kind": "day",
       "label": "Day 1",
       "title": "Frame and prepare",
-      "slides": 50,
-      "words": 3329,
-      "notes": 45,
+      "slides": 52,
+      "words": 3359,
+      "notes": 47,
       "notes_ratio": 0.9,
       "activities": 4,
-      "styles": 10,
+      "styles": 9,
       "slide_minutes": null,
       "components": {
         "cards": 22,
@@ -77,14 +77,14 @@
         "chats": 0,
         "tools": 0,
         "traces": 0,
-        "ladders": 1,
+        "ladders": 0,
         "figures": 0,
         "matrices": 0,
         "timers": 0,
         "columns": 18,
         "images": 0,
         "drawings": 4,
-        "fragments": 0
+        "fragments": 107
       },
       "minutes": 200,
       "sessions": [
@@ -92,10 +92,10 @@
           "n": 1,
           "label": "Session 1",
           "title": "Frame the decision, then the task",
-          "slides": 11,
-          "words": 803,
-          "notes": 10,
-          "notes_ratio": 0.91,
+          "slides": 12,
+          "words": 872,
+          "notes": 11,
+          "notes_ratio": 0.92,
           "activities": 1,
           "styles": 3,
           "slide_minutes": null,
@@ -124,7 +124,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 37
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -134,7 +134,7 @@
           "label": "Session 2",
           "title": "Baselines before models",
           "slides": 8,
-          "words": 537,
+          "words": 539,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
@@ -165,7 +165,7 @@
             "columns": 3,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 10
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -175,7 +175,7 @@
           "label": "Session 3",
           "title": "Features in a pipeline",
           "slides": 14,
-          "words": 921,
+          "words": 935,
           "notes": 13,
           "notes_ratio": 0.93,
           "activities": 1,
@@ -206,7 +206,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 29
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -216,7 +216,7 @@
           "label": "Session 4",
           "title": "Time, history and one implementation",
           "slides": 13,
-          "words": 750,
+          "words": 745,
           "notes": 12,
           "notes_ratio": 0.92,
           "activities": 1,
@@ -247,7 +247,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 27
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -260,7 +260,7 @@
       "label": "Day 2",
       "title": "Models and validation",
       "slides": 46,
-      "words": 3028,
+      "words": 3096,
       "notes": 41,
       "notes_ratio": 0.89,
       "activities": 5,
@@ -269,7 +269,7 @@
       "components": {
         "cards": 13,
         "pills": 0,
-        "callouts": 14,
+        "callouts": 17,
         "tables": 13,
         "code": 0,
         "tokens": 0,
@@ -291,7 +291,7 @@
         "columns": 19,
         "images": 0,
         "drawings": 4,
-        "fragments": 0
+        "fragments": 92
       },
       "minutes": 200,
       "sessions": [
@@ -300,7 +300,7 @@
           "label": "Session 1",
           "title": "Linear models and regularisation",
           "slides": 8,
-          "words": 512,
+          "words": 548,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
@@ -309,7 +309,7 @@
           "components": {
             "cards": 1,
             "pills": 0,
-            "callouts": 3,
+            "callouts": 4,
             "tables": 2,
             "code": 0,
             "tokens": 0,
@@ -331,7 +331,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 14
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -341,7 +341,7 @@
           "label": "Session 2",
           "title": "Boosted trees and an honest search",
           "slides": 12,
-          "words": 849,
+          "words": 879,
           "notes": 11,
           "notes_ratio": 0.92,
           "activities": 1,
@@ -350,7 +350,7 @@
           "components": {
             "cards": 4,
             "pills": 0,
-            "callouts": 4,
+            "callouts": 5,
             "tables": 5,
             "code": 0,
             "tokens": 0,
@@ -372,7 +372,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 25
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -382,7 +382,7 @@
           "label": "Session 3",
           "title": "The validation scheme decides the score",
           "slides": 11,
-          "words": 750,
+          "words": 752,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
@@ -413,7 +413,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 32
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -423,7 +423,7 @@
           "label": "Session 4",
           "title": "Hunting leakage",
           "slides": 11,
-          "words": 617,
+          "words": 640,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
@@ -432,7 +432,7 @@
           "components": {
             "cards": 7,
             "pills": 0,
-            "callouts": 3,
+            "callouts": 4,
             "tables": 2,
             "code": 0,
             "tokens": 0,
@@ -454,7 +454,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 21
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -467,7 +467,7 @@
       "label": "Day 3",
       "title": "Metrics, errors and labels",
       "slides": 45,
-      "words": 3055,
+      "words": 3102,
       "notes": 40,
       "notes_ratio": 0.89,
       "activities": 5,
@@ -476,7 +476,7 @@
       "components": {
         "cards": 12,
         "pills": 0,
-        "callouts": 10,
+        "callouts": 12,
         "tables": 17,
         "code": 0,
         "tokens": 0,
@@ -498,7 +498,7 @@
         "columns": 21,
         "images": 0,
         "drawings": 4,
-        "fragments": 0
+        "fragments": 72
       },
       "minutes": 200,
       "sessions": [
@@ -507,7 +507,7 @@
           "label": "Session 1",
           "title": "Metrics that match the decision",
           "slides": 9,
-          "words": 634,
+          "words": 659,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -516,7 +516,7 @@
           "components": {
             "cards": 0,
             "pills": 0,
-            "callouts": 3,
+            "callouts": 4,
             "tables": 6,
             "code": 0,
             "tokens": 0,
@@ -538,7 +538,7 @@
             "columns": 3,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 18
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -548,7 +548,7 @@
           "label": "Session 2",
           "title": "Calibration by bands and thresholds",
           "slides": 10,
-          "words": 651,
+          "words": 666,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,
@@ -579,7 +579,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 20
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -589,7 +589,7 @@
           "label": "Session 3",
           "title": "Errors by slice, and one fix",
           "slides": 12,
-          "words": 804,
+          "words": 814,
           "notes": 11,
           "notes_ratio": 0.92,
           "activities": 1,
@@ -598,7 +598,7 @@
           "components": {
             "cards": 3,
             "pills": 0,
-            "callouts": 3,
+            "callouts": 4,
             "tables": 5,
             "code": 0,
             "tokens": 0,
@@ -620,7 +620,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 22
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -630,7 +630,7 @@
           "label": "Session 4",
           "title": "Labels you can trust",
           "slides": 10,
-          "words": 619,
+          "words": 639,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,
@@ -661,7 +661,7 @@
             "columns": 7,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 12
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -674,7 +674,7 @@
       "label": "Day 4",
       "title": "Compare, adopt and report",
       "slides": 41,
-      "words": 2868,
+      "words": 2905,
       "notes": 36,
       "notes_ratio": 0.88,
       "activities": 5,
@@ -705,7 +705,7 @@
         "columns": 14,
         "images": 0,
         "drawings": 4,
-        "fragments": 0
+        "fragments": 70
       },
       "minutes": 200,
       "sessions": [
@@ -714,7 +714,7 @@
           "label": "Session 1",
           "title": "Is the challenger better",
           "slides": 9,
-          "words": 570,
+          "words": 611,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -745,7 +745,7 @@
             "columns": 3,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 18
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -755,7 +755,7 @@
           "label": "Session 2",
           "title": "Automated and pretrained challengers",
           "slides": 7,
-          "words": 522,
+          "words": 525,
           "notes": 6,
           "notes_ratio": 0.86,
           "activities": 1,
@@ -786,7 +786,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 8
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -827,7 +827,7 @@
             "columns": 2,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 13
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -837,7 +837,7 @@
           "label": "Session 4",
           "title": "Reproduce, review and a model card",
           "slides": 14,
-          "words": 987,
+          "words": 1002,
           "notes": 13,
           "notes_ratio": 0.93,
           "activities": 1,
@@ -868,7 +868,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 31
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -912,7 +912,7 @@
         "columns": 4,
         "images": 0,
         "drawings": 0,
-        "fragments": 0
+        "fragments": 25
       },
       "minutes": null,
       "sessions": []
