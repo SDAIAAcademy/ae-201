@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ae-201",
   "code": "AE-201",
-  "version": "2027.3.0",
+  "version": "2027.4.0",
   "lang": "en",
   "title": {
     "en": "Machine Learning Foundations and Model Evaluation",
@@ -191,7 +191,7 @@
           "title": "Features in a pipeline",
           "outcomes": [
             "Run data checks for invalid values and missing values, and test whether missingness carries information",
-            "Assemble imputation with indicator flags, encoding that accepts unseen categories, and scaling into one pipeline",
+            "Assemble imputation with indicator flags, encoding for nominal and ordered categories that accepts unseen ones, and scaling into one pipeline",
             "Run the pipeline inside cross-validation and pass a leakage test"
           ],
           "lo": [
@@ -227,7 +227,7 @@
             ],
             "stretch": "Target encoding for the district, inside the pipeline"
           },
-          "summary": "Checks for invalid and missing values, then imputation, encoding and scaling in one object that learns from training rows only and accepts unseen categories."
+          "summary": "Checks for invalid and missing values, then imputation, encoding of nominal and ordered categories, and scaling in one object that learns from training rows only and accepts unseen categories."
         },
         {
           "title": "Time, history and one implementation",
@@ -415,7 +415,7 @@
         {
           "title": "Hunting leakage",
           "outcomes": [
-            "Name the kinds of leakage and where each enters",
+            "Name where each kind of leakage enters a received notebook",
             "Find leaks with time stamps, an overlap check and feature importance",
             "Report the score before and after removing each leak"
           ],
@@ -452,7 +452,7 @@
             ],
             "stretch": "A shuffled-target run as a sanity check"
           },
-          "summary": "Three ways the answer reaches the model, and three moves that find them."
+          "summary": "Leakage recalled from FN-105, then the audit of a received notebook: three leaks, and three moves that find them."
         }
       ],
       "subtitle": "Two model families, a search that does not fool you, three ways to validate, and three leaks to find"
@@ -503,7 +503,7 @@
             ],
             "stretch": "Precision in the daily top twenty"
           },
-          "summary": "From four counts to precision, recall and two curves; a recall floor, and a release gate per class."
+          "summary": "Precision and recall recalled from FN-105, then F1 by class, two curves under imbalance, a recall floor and a release gate per class."
         },
         {
           "title": "Calibration by bands and thresholds",

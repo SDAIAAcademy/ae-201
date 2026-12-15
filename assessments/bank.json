@@ -1222,6 +1222,35 @@
       "weight": 1
     },
     {
+      "id": "q-lo2-ordered-bands",
+      "type": "single",
+      "prompt": "A water utility predicts whether a customer will pay the next bill late. The predicted probability sets each customer's deposit. One column holds unpaid months as bands, coded in their real order: none = 0, 1 month = 1, 2-3 months = 2, 4 or more = 3. In training, 6%, 19%, 24% and 52% of customers in these bands paid late. The team trains a logistic regression and a boosted tree model. Which statement about the codes is right?",
+      "options": [
+        "Both models can use the codes, because the bands have a real order and the codes follow it",
+        "The tree model can use the codes; the logistic regression needs one-hot columns to fit the uneven steps",
+        "Both models need one-hot columns, because any integer code invents equal distances between the bands",
+        "The logistic regression can use the codes; the tree model needs one-hot columns, because tree splits ignore any order"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A tree splits at thresholds such as code ≤ 2, so codes in the right order give it every useful split, and the spacing between codes does not matter. A logistic regression gives the column one weight, so each band adds the same step to its weighted sum. The late rates rise by uneven steps: 19 - 6 = 13, 24 - 19 = 5 and 52 - 24 = 28 percentage points. One weight cannot give each band its own probability, so the deposits would be wrong; one-hot columns give each band its own weight.",
+      "misconceptions": [
+        "Treats a real order as enough for a linear model: one weight gives every band the same step, but the late rates rise by 13, 5 and 28 points",
+        "",
+        "Applies the rule for unordered categories to an ordered one: a tree uses only the order of the codes, never the distances between them",
+        "Reverses how the two models read a code: a tree split uses exactly the order, while a linear weight assumes equal steps"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 3,
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
       "id": "q-lo3-tolerance-rule",
       "type": "single",
       "prompt": "An engineer fits a logistic regression at five penalty settings and records the mean log loss over five time-ordered folds (lower is better; a smaller C means a stronger penalty):\nC = 0.001: validation 0.3521; training 0.3515.\nC = 0.01: validation 0.3488; training 0.3460.\nC = 0.1: validation 0.3481; training 0.3431.\nC = 1: validation 0.3479; training 0.3410.\nC = 10: validation 0.3492; training 0.3398.\nThe team's rule, fixed in advance: among settings within 0.001 of the best validation score, take the strongest penalty. Which setting does the rule choose?",

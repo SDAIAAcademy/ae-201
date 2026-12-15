@@ -438,30 +438,24 @@
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
 <section class="slide" id="what-leakage-is" data-lo="LO4">
-  <div class="kicker">The definition</div>
-  <h2>Leakage: the model reads something at training that it cannot have in use</h2>
-  <div class="cols cols-2">
-    <ul class="bullets">
-      <li>Nothing crashes: the only symptom is a score that is too good</li>
-      <li>It is found in production, by the people who trusted the number</li>
-    </ul>
-    <div class="card c-coral"><h4>The received notebook</h4><p class="small mb0">The analyst's first model reports ROC AUC <b>0.998</b>. Your honest models are near 0.72. Which number does the director believe?</p></div>
-  </div>
-  <aside class="notes"><p>The validation score is then about a task that does not exist. Every team produces leakage; careful teams look for it. Be kind to the analyst in the story: each of the three mistakes is a natural line of code, and the room has probably written all three. The audit is about the pipeline, not the person.</p></aside>
+  <div class="kicker">Recall from FN-105</div>
+  <h2>FN-105 showed each kind of leak once; today you audit a notebook you did not write</h2>
+  <div class="card c-coral"><h4>The received notebook</h4><p class="small mb0">The analyst's first model reports ROC AUC <b>0.998</b>. Your honest models are near 0.72. Which number does the director believe?</p></div>
+  <aside class="notes"><p>A recall, not a lesson: FN-105 defined leakage (the model reads at training something it cannot have in use), showed a target, a duplicate and a temporal leak once each, and gave the one question that stops them: was this value known at the moment of prediction? Nothing crashes: the only symptom is a score that is too good, and it is found in production by the people who trusted the number. What is new here is the audit of someone else's pipeline. Every team produces leakage; careful teams look for it. Be kind to the analyst in the story: each of the three mistakes is a natural line of code, and the room has probably written all three. The audit is about the pipeline, not the person.</p></aside>
 </section>
 
 <section class="slide" id="leak-kinds" data-lo="LO4">
   <div class="kicker">Where it enters</div>
   <h2>Four doors, and you have already closed one</h2>
   <table class="t small">
-    <tr><th>Kind</th><th>What happens</th><th>In the received notebook</th></tr>
-    <tr><td><b>A column from after the outcome</b></td><td>Written once the target is known</td><td><code>billed_sar</code></td></tr>
-    <tr><td><b>A future aggregate</b></td><td>Summarises rows that include the outcome</td><td><code>patient_no_show_rate</code> over all rows</td></tr>
-    <tr><td><b>Contamination across the split</b></td><td>The same entity on both sides</td><td>Random folds, <code>patient_code</code> as a feature</td></tr>
-    <tr><td>Preparation fitted on all rows</td><td>A statistic computed before the split</td><td>Closed by the pipeline of Lab 1.3</td></tr>
+    <tr><th>Kind</th><th>In the received notebook</th></tr>
+    <tr><td><b>A column from after the outcome</b></td><td><code>billed_sar</code></td></tr>
+    <tr><td><b>A future aggregate</b></td><td><code>patient_no_show_rate</code> over all rows</td></tr>
+    <tr><td><b>Contamination across the split</b></td><td>Random folds, <code>patient_code</code> as a feature</td></tr>
+    <tr><td>Preparation fitted on all rows</td><td>Closed by the pipeline of Lab 1.3</td></tr>
   </table>
   <p class="lead mt">The first two are <b>target leakage</b>; the third is <b>train-test contamination</b>.</p>
-  <aside class="notes"><p>The terms vary between books; the doors do not. For each one the question is the same: at the moment of prediction, for a row the model has never seen, would this value exist?</p></aside>
+  <aside class="notes"><p>What happens at each door: a column written once the target is known; an aggregate that summarises rows including the outcome; the same entity on both sides of the split; a statistic computed before the split. The terms vary between books (FN-105 calls the aggregate a temporal leak and the overlap a duplicate leak); the doors do not. For each one the question is the same: at the moment of prediction, for a row the model has never seen, would this value exist?</p></aside>
 </section>
 
 <section class="slide" id="three-moves" data-lo="LO4">

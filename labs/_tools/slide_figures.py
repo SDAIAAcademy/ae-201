@@ -1,10 +1,12 @@
-"""Print the figures of five teaching segments that no lab computes (trainer tool; run from labs/ in full mode).
+"""Print the figures of six teaching segments that no lab computes (trainer tool; run from labs/ in full mode).
 
     uv run python _tools/slide_figures.py
 
 missing    Day 1, session 3, slide missing-flag-decision: a synthetic table of the clinic network's chronic-care desk, where one
            column's absence carries the outcome and another's does not
 unseen     Day 1, session 3, slide serving-shape: columns made from tomorrow's batch against a fitted encoder
+ordinal    Day 1, session 3, slide ordered-categories: the rule card's lead-time band as integer codes, in its order and
+           sorted as text, read by a logistic regression and by a tree
 extrapolation  Day 2, session 2, slide beyond-the-range: waiting time against booked load, outside the training range
 small_holdout  Day 2, session 3, slide small-holdout: one model's score on random holdouts of 300 and 3,000 rows
 representativeness  Day 3, session 3, slide representative: shares of rows by month block
@@ -105,6 +107,38 @@ def unseen() -> None:
           "services", train.service.nunique())
 
 
+def ordinal() -> None:
+    """The lead-time band of the rule card (Lab 1.2) is an ordered category. Codes in its order, and the codes that
+    OrdinalEncoder gives by default (categories sorted as text), read by a logistic regression and by shallow trees."""
+    from sklearn.preprocessing import OrdinalEncoder
+    from sklearn.tree import DecisionTreeClassifier
+    order = ["1-2", "3-7", "8-14", "15+"]
+    dev, _ = U.dev_test(U.modelling_table(history=False))
+    train, _ = U.last_block(dev)
+
+    def band(d):
+        return pd.cut(d.lead_days, [0, 2, 7, 14, 61], labels=order).astype(str).to_frame("lead_band")
+
+    tb = band(train)
+    print(f"\n== ordinal: training months 1 to 16, {len(train)} rows")
+    print("no-show rate by band:", train.groupby(tb.lead_band).no_show.mean().reindex(order).round(3).to_dict())
+    one = pd.DataFrame({"lead_band": order})
+    for name, enc in [("in order", OrdinalEncoder(categories=[order])), ("sorted as text", OrdinalEncoder())]:
+        enc.fit(tb)
+        print(f"codes {name}:", dict(zip(order, enc.transform(one).ravel().astype(int).tolist())))
+        X, Q = enc.transform(tb), enc.transform(one)
+        lin = LogisticRegression().fit(X, train.no_show)
+        print(f"  logistic regression on the codes {name}: fitted", dict(zip(order, lin.predict_proba(Q)[:, 1].round(3).tolist())))
+        for depth in (1, 2):
+            tree = DecisionTreeClassifier(max_depth=depth, random_state=U.SEED).fit(X, train.no_show)
+            print(f"  tree of depth {depth} on the codes {name}: fitted",
+                  dict(zip(order, tree.predict_proba(Q)[:, 1].round(3).tolist())))
+    oh = OneHotEncoder().fit(tb)
+    lin = LogisticRegression().fit(oh.transform(tb), train.no_show)
+    print("logistic regression on one-hot columns: fitted",
+          dict(zip(order, lin.predict_proba(oh.transform(one))[:, 1].round(3).tolist())))
+
+
 def extrapolation() -> None:
     """Waiting time against the day's booked load: fit on days with at most 10 appointments booked ahead, then ask
     both kinds of model about the busier days that the training rows never showed."""
@@ -158,6 +192,7 @@ if __name__ == "__main__":
     assert not U.QUICK, "run in full mode"
     missing()
     unseen()
+    ordinal()
     extrapolation()
     small_holdout()
     representativeness()

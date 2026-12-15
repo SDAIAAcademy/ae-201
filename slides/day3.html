@@ -38,8 +38,8 @@
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
 <section class="slide" id="four-counts" data-lo="LO5">
-  <div class="kicker">Everything starts here</div>
-  <h2>A threshold turns probabilities into four counts</h2>
+  <div class="kicker">Recall from FN-105</div>
+  <h2>From FN-105: the four counts, precision and recall, now on the desk's no-shows</h2>
   <div class="cols cols-2 mid">
     <table class="t">
       <tr><th>Threshold 0.5</th><th class="num">Flagged</th><th class="num">Not flagged</th></tr>
@@ -47,23 +47,12 @@
       <tr><td>Came</td><td class="num"><b>122</b> false positives</td><td class="num"><b>7,111</b> true negatives</td></tr>
     </table>
     <ul class="bullets">
-      <li>8,988 appointments of months 17 to 20, boosted model</li>
-      <li>A false negative is an empty slot; a false positive, a needless call</li>
+      <li>Precision 243 / 365 = <b>0.666</b>; recall 243 / 1,755 = <b>0.138</b></li>
+      <li>New here, <b>F1</b>, their harmonic mean: 2 × 0.666 × 0.138 / 0.804 = <b>0.229</b></li>
+      <li>With several classes, each class gets its own F1 from its own row and column</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 3.1. Flagged means a probability at or above the threshold. Every metric of this session is a ratio of these four numbers, computed by hand, because the supervised check asks for exactly that. Accuracy here is (243 + 7,111) / 8,988 = 81.8%, against 80.5% for flagging nobody.</p></aside>
-</section>
-
-<section class="slide" id="precision-recall" data-lo="LO5">
-  <div class="kicker">Two ratios</div>
-  <h2>Precision asks about your list; recall asks about the no-shows</h2>
-  <div class="cols cols-3">
-    <div class="card c-teal"><h4>Precision</h4><p class="small mb0">Of the flagged, how many were no-shows?<br>243 / (243 + 122) = <b>0.666</b></p></div>
-    <div class="card c-coral"><h4>Recall</h4><p class="small mb0">Of the no-shows, how many were flagged?<br>243 / (243 + 1,512) = <b>0.138</b></p></div>
-    <div class="card c-purple"><h4>F1</h4><p class="small mb0">Their harmonic mean.<br>2 × 0.666 × 0.138 / 0.804 = <b>0.229</b></p></div>
-  </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> Swapping the denominators: precision divides by what you flagged, recall by what was there to find.</div>
-  <aside class="notes"><p>Have the room compute the three numbers on paper first. At 0.5 the list is pure and tiny: two calls in three hit, and six no-shows in seven are never called. F1 treats the two errors as equally bad, which is rarely what a decision needs.</p></aside>
+  <aside class="notes"><p>A recall, not a lesson: FN-105 built the confusion matrix, precision and recall by hand on the after-sales tickets, and chose a threshold from a cost table. Two minutes here. From Lab 3.1: 8,988 appointments of months 17 to 20, boosted model; flagged means a probability at or above the threshold. A false negative is an empty slot; a false positive, a needless call. Accuracy is (243 + 7,111) / 8,988 = 81.8%, against 80.5% for flagging nobody. If someone hesitates, the usual slip is swapping the denominators: precision divides by what you flagged (365), recall by what was there to find (1,755). F1 is new in this course. It treats the two errors as equally bad, which is rarely what a decision needs; the release gate later in the session applies it class by class. At 0.5 the list is pure and tiny: two calls in three hit, and six no-shows in seven are never called. The rest of the session is this course's own: thresholds, the two curves under imbalance, a recall floor and the desk's capacity.</p></aside>
 </section>
 
 <section class="slide" id="threshold-trade" data-lo="LO5">

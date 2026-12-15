@@ -1,5 +1,12 @@
 # Changes
 
+## 2027.4.0 (2026-12-15)
+
+- Day 1, session 3: new slide `ordered-categories`, integer codes for an ordered category (the rule card's lead-time band) in its order and sorted as text, and how a logistic regression and a tree read them. Its figures come from the new `ordinal` segment of `labs/_tools/slide_figures.py`. The session outcome and summary name nominal and ordered categories. To keep Day 1 within 2,600 words on screen, detail moved to the notes on `checks-first`, `missing-not-random`, `missing-flag-decision`, `leak-test` and `known-at-the-moment`, and `case-clinic-network`, `majority-trap`, `rule-card`, `ranking-scores`, `high-cardinality`, `calendar-features` and `next` are worded more briefly.
+- Day 2, session 4: `what-leakage-is` is now a recall of FN-105 (what leakage is, and its kinds) beside the received notebook; `leak-kinds` keeps the map of each kind to the notebook, and the definitions move to its notes. The session summary and first outcome name the audit of a received notebook.
+- Day 3, session 1: `four-counts` and `precision-recall` are merged into one recall slide, `four-counts`, that cites FN-105 for the confusion matrix, precision and recall; F1 and F1 by class stay. The thresholds, the two curves under imbalance, the release gate and the desk's capacity are unchanged. The session summary says so.
+- Bank: `q-lo2-ordered-bands`, an exam-style practice question on ordered codes for a linear model and a tree.
+
 ## 2027.3.0 (2026-12-14)
 
 One shared course on the AI Engineering and Data Science paths: AE-201 absorbs DS-204. Sixteen teaching sessions kept; overlapping sessions merged to make room.
