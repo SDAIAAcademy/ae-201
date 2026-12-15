@@ -1193,6 +1193,35 @@
       "weight": 1
     },
     {
+      "id": "q-lo2-region-codes",
+      "type": "single",
+      "prompt": "An insurer's claims team builds a logistic regression that predicts, when a motor claim is filed, whether it will need a site inspection. Auditors require a linear model whose coefficients can be read. The training table holds 48,000 claims from 14 regions. An analyst encoded the region as region_code, an integer from 1 to 14 in alphabetical order, and the model gives it one coefficient, +0.06. Inspection rates by region range from 8% to 31% and do not rise or fall with the code. Next quarter a 15th region joins and will send about 9% of claims. The claims director wants the model released next month and asks what must change first. What should the analyst recommend?",
+      "options": [
+        "Keep region_code as it is: a coefficient of +0.06 shows that the invented order does little harm",
+        "Keep region_code, and leave the new region's claims unscored until a year of its outcomes is collected",
+        "Replace region_code by each region's inspection rate, computed on all 48,000 claims before the data are split",
+        "One-hot encode the region in the pipeline, map unseen regions to zeros, and monitor the new region's share"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "An integer code forces one slope across an alphabetical order, so a region's effect can only rise or fall with its code. With rates from 8% to 31% that do not follow the code, the small coefficient means the regional signal is lost. One-hot encoding gives each region its own coefficient, which auditors can still read. An encoder fitted inside the pipeline that ignores unseen values scores the 15th region without an error, and its share is watched.",
+      "misconceptions": [
+        "Reads a small slope as a small problem: the code forces one slope across an alphabetical order, so the regional signal is lost",
+        "Keeps the invented order and drops 9% of claims from the decision, although a fitted encoder can score an unseen region",
+        "Target encoding fitted before the split puts each held-out claim's own outcome into its feature",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 3,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
       "id": "q-lo3-tolerance-rule",
       "type": "single",
       "prompt": "An engineer fits a logistic regression at five penalty settings and records the mean log loss over five time-ordered folds (lower is better; a smaller C means a stronger penalty):\nC = 0.001: validation 0.3521; training 0.3515.\nC = 0.01: validation 0.3488; training 0.3460.\nC = 0.1: validation 0.3481; training 0.3431.\nC = 1: validation 0.3479; training 0.3410.\nC = 10: validation 0.3492; training 0.3398.\nThe team's rule, fixed in advance: among settings within 0.001 of the best validation score, take the strongest penalty. Which setting does the rule choose?",
@@ -1298,6 +1327,35 @@
         "The 50 folds share rows, so their spread understates the uncertainty; the gap is suggestive, not certain",
         "Mixes a noisy figure into a steadier one; the average inherits the holdout's noise",
         ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day2",
+      "session": 3,
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo1-new-pharmacies",
+      "type": "single",
+      "prompt": "A pharmacy chain predicts, each evening, which medicines will run out of stock the next day at each pharmacy. It has three years of daily records from 28 pharmacies. Next quarter it opens 12 new pharmacies, and the operations director needs an estimate of the model's ROC AUC there before agreeing to use it at the new sites. The analyst reports three validation schemes:\nRandom five-fold over all rows: 0.88.\nTime-ordered, trained on the first 30 months, validated on the last 6: 0.84.\nGrouped and time-ordered, trained on the first 30 months of 21 pharmacies, validated on the last 6 months of the other 7: 0.79.\nWhich figure should the analyst give the director?",
+      "options": [
+        "0.79: the new sites are later in time and unseen, like the seven held-out pharmacies",
+        "0.84: the model will be used on later days, so time order alone matches the way it is used",
+        "0.86: the mean of the random and time-ordered figures, since both use all 28 pharmacies",
+        "0.88: random folds use every row for both training and validation, so this estimate is the steadiest"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "At the new sites every pharmacy is unseen and every day is later than training, so validation must hold out both whole pharmacies and later months. Random folds let the model meet the same pharmacies and days; time order alone still lets it meet the same pharmacies. The 0.09 between 0.88 and 0.79 is what knowing the pharmacy and the period was worth.",
+      "misconceptions": [
+        "",
+        "Answers the question for the existing pharmacies: the new sites are also pharmacies the model has never seen",
+        "Averages two estimates that both include known pharmacies; neither describes the new sites",
+        "Prefers a steady number to a relevant one: random folds score pharmacies and days the model has already met"
       ],
       "lo": [
         "LO1"
@@ -1426,19 +1484,48 @@
       "weight": 1
     },
     {
+      "id": "q-lo5-meter-visits",
+      "type": "single",
+      "prompt": "A water utility sends a technician to check meters that a model flags as likely to be faulty. A visit costs SAR 90. A faulty meter left unchecked loses SAR 600 of unbilled water before the next reading, and a visit to a faulty meter always fixes it. The model's probabilities were calibrated last month on held-out meters and checked on the month after. This month's 6,000 meters, by band of calibrated probability:\nAbove 0.30: 420 meters; mean probability 0.46.\n0.15 to 0.30: 780 meters; mean probability 0.21.\n0.10 to 0.15: 900 meters; mean probability 0.12.\nBelow 0.10: 3,900 meters; mean probability 0.04.\nThe field manager has crews for at most 1,000 visits this month. Which meters should be visited?",
+      "options": [
+        "Only the 420 meters above 0.30, because below one half a visit is more likely to be wasted",
+        "1,000 meters drawn at random from the 2,100 above 0.10, so that every band gets some visits",
+        "The 1,000 highest-scored meters: all 420 above 0.30 and the top 580 of the next band",
+        "All 1,200 meters above the break-even probability of 0.15, with overtime crews added this month"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A visit pays when p × 600 > 90, that is above p = 0.15. That holds for 420 + 780 = 1,200 meters, more than the 1,000 visits available, so the crews take the highest probabilities first: all 420 above 0.30 (0.46 × 600 − 90 = SAR 186 expected per visit) and 580 of the 780 in the next band (0.21 × 600 − 90 = SAR 36). A visit between 0.10 and 0.15 loses about SAR 18 (0.12 × 600 − 90).",
+      "misconceptions": [
+        "Treats 0.5 as the cut: a visit at 0.21 still gains SAR 36, because a missed fault costs far more than a visit",
+        "Spreads visits for balance: about a third go to meters below 0.30, and those between 0.10 and 0.15 lose money",
+        "",
+        "Ignores the stated capacity: the manager has crews for 1,000 visits, not 1,200"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day3",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
       "id": "q-lo6-next-year-mix",
       "type": "single",
-      "prompt": "A distributor's analyst predicts how many days late each invoice will be paid. On this year's 14,040 invoices the mean absolute error (MAE) is 4.4 days. By region:\nCapital: 12,600 invoices; MAE 4.0 days.\nRegion B: 900 invoices; MAE 9.0 days.\nRegion C: 540 invoices; MAE 6.0 days.\nNext year the company expects 50% of invoices from the capital, 30% from region B and 20% from region C. The finance director wants one planning figure for next year's error, to set the collection budget, and asks that any region with a weak estimate be named. What should the analyst report?",
+      "prompt": "A distributor's analyst predicts how many days late each invoice will be paid. On this year's 14,040 invoices the mean absolute error (MAE) is 4.4 days. By region:\nCapital: 12,600 invoices; MAE 4.0 days.\nRegion B: 900 invoices; MAE 9.0 days.\nRegion C: 540 invoices; MAE 6.0 days.\nNext year the company expects 50% of invoices from the capital, 30% from region B and 20% from region C. The finance director wants one planning figure for next year's error, to set the collection budget, and asks which region adds most to it. What should the analyst report?",
       "options": [
         "4.4 days: the error measured this year on all 14,040 invoices, the largest sample available",
         "About 6.3 days: the plain average of the three regional errors",
         "4.0 days: the capital's error, because it rests on the most invoices",
-        "About 5.9 days: regional errors weighted by next year's mix, naming region B as the risk"
+        "About 5.9 days: regional errors weighted by next year's mix, with region B adding the most"
       ],
       "correct": [
         3
       ],
-      "explanation": "A score is an average over the rows in their proportions. This year: (12,600 × 4.0 + 900 × 9.0 + 540 × 6.0) / 14,040 = 4.4 days. Next year: 0.5 × 4.0 + 0.3 × 9.0 + 0.2 × 6.0 = 5.9 days. Region B's error rests on only 900 invoices, so it is also the least certain figure.",
+      "explanation": "A score is an average over the rows in their proportions. This year: (12,600 × 4.0 + 900 × 9.0 + 540 × 6.0) / 14,040 = 4.4 days. Next year: 0.5 × 4.0 + 0.3 × 9.0 + 0.2 × 6.0 = 5.9 days, of which region B adds 2.7. Region C's figure rests on only 540 invoices, so it is the least certain one and worth checking as its invoices arrive.",
       "misconceptions": [
         "Weights the regions by this year's mix, in which region B is only 6% of invoices",
         "Gives each region a third of the weight, which matches neither year's mix",
